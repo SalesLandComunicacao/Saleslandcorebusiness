@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="robots" content="index,follow" />
+
+<title>Ecossistema FNB — Ives Gabriel</title>
+<meta name="description" content="Ecossistema FNB: aplique para ingressar no mercado de I.A. e leve I.A. para dentro da sua empresa com a Sales Land." />
+
+<link rel="canonical" href="https://ivesgabriel.com/" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Ecossistema FNB — Ives Gabriel" />
+<meta property="og:description" content="Ingresse no mercado de I.A. com a FNB ou aplique I.A. dentro da sua empresa com a Sales Land." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./logo.png" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ecossistema FNB — Ives Gabriel" />
+<meta name="twitter:description" content="Ingresse no mercado de I.A. com a FNB ou aplique I.A. dentro da sua empresa com a Sales Land." />
+<meta name="twitter:image" content="./logo.png" />
+
+<link rel="icon" type="image/png" href="./logo.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+/>
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #5a5a5a;
+    --hairline: #e6e6e6;
+    --primary: #000000;
+    --primary-fg: #ffffff;
+    --radius: 14px;
+    --max-w: 460px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --muted: #a8a8a8;
+      --hairline: #1f1f1f;
+      --primary: #ffffff;
+      --primary-fg: #000000;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 6vw, 48px) 20px;
+    padding-top: max(env(safe-area-inset-top), 32px);
+    padding-bottom: max(env(safe-area-inset-bottom), 32px);
+  }
+
+  /* subtle grain to remove sterile "AI page" feel */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: .6;
+    z-index: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--max-w);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  /* ---------- Brand block ---------- */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .logo {
+    width: clamp(120px, 32vw, 156px);
+    height: clamp(120px, 32vw, 156px);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    overflow: hidden;
+    animation: rise .9s var(--ease) both;
+  }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    /* logo is black on white → invert for dark mode */
+    .logo img { filter: invert(1); }
+  }
+
+  .wordmark {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 5.6vw, 26px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+    animation: rise 1s .08s var(--ease) both;
+  }
+
+  .handle {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    letter-spacing: .01em;
+    animation: rise 1s .14s var(--ease) both;
+  }
+
+  .tagline {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 4px 0 0;
+    max-width: 36ch;
+    animation: rise 1s .2s var(--ease) both;
+  }
+
+  /* ---------- Links ---------- */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link {
+    --bd: var(--fg);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 20px;
+    border: 1.5px solid var(--bd);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.25;
+    transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
+    overflow: hidden;
+    animation: rise .9s var(--ease) both;
+    will-change: transform;
+  }
+  .link:nth-of-type(1) { animation-delay: .28s; }
+  .link:nth-of-type(2) { animation-delay: .36s; }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    transform: translateX(-101%);
+    transition: transform .35s var(--ease);
+    z-index: 0;
+  }
+
+  .link > * { position: relative; z-index: 1; }
+
+  .link:hover { transform: translateY(-2px); box-shadow: 0 8px 30px -12px rgba(0,0,0,.4); }
+  .link:hover { color: var(--primary-fg); }
+  .link:hover::after { transform: translateX(0); }
+  .link:active { transform: translateY(0); }
+  .link:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  .link-mark {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .02em;
+    transition: background .25s var(--ease), color .25s var(--ease);
+  }
+  .link:hover .link-mark {
+    background: var(--primary-fg);
+    color: var(--primary);
+  }
+
+  .link-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  .link-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .25s var(--ease);
+  }
+  .link:hover .link-title { color: var(--primary-fg); opacity: .8; }
+
+  .link-cta {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+
+  .link-arrow {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    transition: transform .3s var(--ease);
+  }
+  .link:hover .link-arrow { transform: translateX(4px); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .04em;
+    text-align: center;
+    animation: rise 1s .5s var(--ease) both;
+  }
+  footer .dot { margin: 0 8px; opacity: .5; }
+
+  /* ---------- Animations ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <section class="brand" aria-label="Ecossistema FNB">
+      <div class="logo" aria-hidden="true">
+        <img src="./logo.png" alt="" />
+      </div>
+      <h1 class="wordmark">Ecossistema FNB</h1>
+      <p class="handle">@ivesgabriell</p>
+    </section>
+
+    <nav class="links" aria-label="Links principais">
+      <a class="link" href="https://fnb.salesland.com.br" target="_blank" rel="noopener" data-action="comunidade-fnb">
+        <span class="link-mark" aria-hidden="true">FNB</span>
+        <span class="link-body">
+          <span class="link-title">Comunidade</span>
+          <span class="link-cta">Ecossistema para você ingressar no mercado de I.A em 2026</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <a class="link" href="https://ia.salesland.com.br" target="_blank" rel="noopener" data-action="sales-land">
+        <span class="link-mark" aria-hidden="true">SL</span>
+        <span class="link-body">
+          <span class="link-title">Sales Land</span>
+          <span class="link-cta">Aplique I.A. dentro da sua empresa</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </nav>
+
+    <footer>
+      <span>© Ecossistema FNB</span>
+      <span class="dot" aria-hidden="true">•</span>
+      <span>Powered by Sales Land</span>
+    </footer>
+  </main>
+</body>
+</html>
