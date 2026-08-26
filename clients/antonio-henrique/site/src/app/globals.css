@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta extraída do layout oficial de campanha (AH - TOPO SITE) */
+  --azul: #014984;
+  --azul-fundo: #013a6b;
+  --azul-escuro: #012A4F;
+  --azul-claro: #20609D;
+  --amarelo: #FED724;
+  --amarelo-escuro: #E5BC00;
+  --creme: #F6F5EC;
+  --branco: #FFFFFF;
+}
+
+@theme inline {
+  --color-azul: var(--azul);
+  --color-azul-fundo: var(--azul-fundo);
+  --color-azul-escuro: var(--azul-escuro);
+  --color-azul-claro: var(--azul-claro);
+  --color-amarelo: var(--amarelo);
+  --color-amarelo-escuro: var(--amarelo-escuro);
+  --color-creme: var(--creme);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--branco);
+  color: var(--azul-escuro);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 92%;
+}
+
+/* Display: eixo de largura expandido — espelha o sistema VVDS Fifties SExp
+   usado no site do Ciro, com a variável Archivo (licença SIL, livre). */
+.display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.display-sm {
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* UI: eixo condensado — espelha VVDS Fifties SCond */
+.ui-cond {
+  font-stretch: 84%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
