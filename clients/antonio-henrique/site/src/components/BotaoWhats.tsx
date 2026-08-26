@@ -11,24 +11,28 @@ function IconeWhats({ className }: { className?: string }) {
 
 export default function BotaoWhats({
   children,
-  tom = "amarelo",
+  tom = "verde",
   className = "",
 }: {
   children: React.ReactNode;
-  tom?: "amarelo" | "azul";
+  tom?: "verde" | "amarelo" | "azul";
   className?: string;
 }) {
-  const cores =
-    tom === "amarelo"
-      ? "bg-amarelo text-azul-escuro hover:bg-amarelo-escuro"
-      : "bg-azul text-white hover:bg-azul-escuro";
+  const cores = {
+    verde: "bg-verde text-white hover:bg-verde-hover",
+    amarelo: "bg-amarelo text-azul-escuro hover:bg-amarelo-escuro",
+    azul: "bg-azul text-white hover:bg-azul-escuro",
+  }[tom];
+
+  // O pulso carrega a própria sombra; uma classe shadow-* aqui a anularia.
+  const pulso = tom === "verde" ? "cta-pulsante" : "shadow-lg hover:shadow-xl";
 
   return (
     <a
       href={WHATSAPP_GRUPO}
       target="_blank"
       rel="noopener noreferrer"
-      className={`ui-cond inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm sm:text-base shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarelo ${cores} ${className}`}
+      className={`ui-cond inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm sm:text-base transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarelo ${cores} ${pulso} ${className}`}
     >
       <IconeWhats className="h-5 w-5 shrink-0" />
       {children}

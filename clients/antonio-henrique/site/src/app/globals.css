@@ -10,6 +10,11 @@
   --amarelo-escuro: #E5BC00;
   --creme: #F6F5EC;
   --branco: #FFFFFF;
+  /* CTA. O verde base passa AA com texto branco (5,0:1); o halo usa o verde
+     vivo do WhatsApp, que só decora e não carrega texto. */
+  --verde: #15803D;
+  --verde-hover: #166534;
+  --verde-halo: 37, 211, 102;
 }
 
 @theme inline {
@@ -20,6 +25,8 @@
   --color-amarelo: var(--amarelo);
   --color-amarelo-escuro: var(--amarelo-escuro);
   --color-creme: var(--creme);
+  --color-verde: var(--verde);
+  --color-verde-hover: var(--verde-hover);
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -60,10 +67,37 @@ body {
   font-weight: 700;
 }
 
+/* Pulso do CTA. A sombra de apoio vai dentro do keyframe porque uma classe
+   shadow-* do Tailwind sobrescreveria a animação inteira. */
+@keyframes pulso-cta {
+  0% {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.22), 0 0 0 0 rgb(var(--verde-halo) / 0.65);
+  }
+  70% {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.22), 0 0 0 22px rgb(var(--verde-halo) / 0);
+  }
+  100% {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.22), 0 0 0 0 rgb(var(--verde-halo) / 0);
+  }
+}
+
+.cta-pulsante {
+  animation: pulso-cta 2.4s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+.cta-pulsante:hover,
+.cta-pulsante:focus-visible {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .cta-pulsante {
+    animation: none;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
   }
 }

@@ -33,22 +33,16 @@ export default function ProvaSocial() {
         </dl>
 
         <div className="mt-16 grid items-center gap-10 lg:mt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-          <figure className="relative rounded-3xl bg-azul px-8 py-10 sm:px-12 sm:py-14">
+          <div className="relative rounded-3xl bg-azul px-8 py-10 sm:px-12 sm:py-14">
             <span
               aria-hidden="true"
-              className="display absolute left-6 top-2 text-7xl leading-none text-amarelo/25 sm:left-9"
-            >
-              &ldquo;
-            </span>
-            <blockquote className="display-sm relative text-xl leading-snug text-white sm:text-2xl">
+              className="mb-6 block h-1 w-12 rounded-full bg-amarelo"
+            />
+            <p className="display-sm text-xl leading-snug text-white sm:text-2xl">
               O único candidato a deputado com mais de uma década como vereador,
               presidente da câmara dos vereadores e com título de cidadão cearense.
-            </blockquote>
-            <figcaption className="ui-cond mt-7 flex items-center gap-3 text-xs text-amarelo">
-              <span aria-hidden="true" className="h-px w-8 bg-amarelo/60" />
-              Ciro Gomes
-            </figcaption>
-          </figure>
+            </p>
+          </div>
 
           <div>
             <h3 className="display-sm text-2xl text-azul-escuro sm:text-3xl">
