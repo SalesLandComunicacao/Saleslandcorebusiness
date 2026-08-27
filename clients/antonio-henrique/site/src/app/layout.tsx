@@ -14,7 +14,7 @@ const DESCRICAO =
   "Antônio Henrique, deputado estadual pelo Ceará. Quatro mandatos como vereador de Fortaleza, duas vezes presidente da Câmara Municipal, terceiro mais votado da Capital em 2022. Trabalho que a gente vê.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://antoniohenrique.com.br"),
+  metadataBase: new URL("https://antoniohenrique45111.com.br"),
   title: TITULO,
   description: DESCRICAO,
   keywords: [
