@@ -12,3 +12,13 @@ export const LEGAL = {
   numero: "45111",
   cargo: "Deputado Estadual",
 } as const;
+
+/** Contato da entidade. O Meta cruza estes três dados com o cadastro do
+ *  anunciante para liberar a isenção de responsabilidade. */
+export const CONTATO = {
+  endereco: "Rua 1, nº 1012 — Canindezinho, Conjunto Siqueira",
+  cidade: "Fortaleza — CE",
+  telefone: "(85) 98774-5111",
+  telefoneLink: "+5585987745111",
+  email: "contato@antoniohenrique45111.com.br",
+} as const;
