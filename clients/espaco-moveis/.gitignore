@@ -1,0 +1,3 @@
+catalogos/*/
+catalogos/**/*.pdf
+!catalogos/FAQ/

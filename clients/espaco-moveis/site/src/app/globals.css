@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta extraída do logo e dos catálogos oficiais da Espaço Móveis */
+  --laranja: #ff9118;
+  --laranja-escuro: #e67a00;
+  --laranja-suave: #fff3e6;
+  --preto: #141414;
+  --grafite: #2b2b2b;
+  --cinza: #6b6b6b;
+  --cinza-claro: #ececec;
+  --creme: #fbf7f2;
+  --branco: #ffffff;
+  /* CTA WhatsApp: verde da marca com texto escuro (contraste 9:1) */
+  --verde: #25d366;
+  --verde-escuro: #128c4a;
+  --verde-texto: #06271a;
+  --verde-halo: 37, 211, 102;
+}
+
+@theme inline {
+  --color-laranja: var(--laranja);
+  --color-laranja-escuro: var(--laranja-escuro);
+  --color-laranja-suave: var(--laranja-suave);
+  --color-preto: var(--preto);
+  --color-grafite: var(--grafite);
+  --color-cinza: var(--cinza);
+  --color-cinza-claro: var(--cinza-claro);
+  --color-creme: var(--creme);
+  --color-verde: var(--verde);
+  --color-verde-escuro: var(--verde-escuro);
+  --color-verde-texto: var(--verde-texto);
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--branco);
+  color: var(--preto);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@keyframes pulso-cta {
+  0% { box-shadow: 0 8px 20px rgb(0 0 0 / 0.18), 0 0 0 0 rgb(var(--verde-halo) / 0.7); }
+  70% { box-shadow: 0 8px 20px rgb(0 0 0 / 0.18), 0 0 0 18px rgb(var(--verde-halo) / 0); }
+  100% { box-shadow: 0 8px 20px rgb(0 0 0 / 0.18), 0 0 0 0 rgb(var(--verde-halo) / 0); }
+}
+
+.cta-pulse {
+  animation: pulso-cta 1.8s ease-out infinite;
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  animation: subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.reveal-1 { animation-delay: 0.08s; }
+.reveal-2 { animation-delay: 0.18s; }
+.reveal-3 { animation-delay: 0.3s; }
+.reveal-4 { animation-delay: 0.42s; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-pulse, .reveal, .marquee { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
