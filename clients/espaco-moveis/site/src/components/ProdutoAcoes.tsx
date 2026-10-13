@@ -29,7 +29,7 @@ export default function ProdutoAcoes({ p }: { p: Product }) {
       )}
       <CtaWhats texto="Pedir este móvel no WhatsApp" href={linkWhats(mensagemProduto(p, variante))} bloco tamanho="lg" />
       <AddButton p={p} variante={variante} grande className="mt-3" />
-      <p className="mt-3 text-center text-xs text-cinza">Clique, escolha e em menos de 2 minutos o orçamento chega no seu WhatsApp. Atendimento das 8h às 20h.</p>
+      <p className="mt-3 text-center text-xs text-cinza">Orçamento no seu WhatsApp em poucos minutos. Atendimento todos os dias, das 8h às 20h.</p>
     </div>
   );
 }

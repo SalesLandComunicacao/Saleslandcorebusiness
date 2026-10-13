@@ -23,7 +23,7 @@ const dm = DM_Sans({
 
 const TITULO = "Espaço Móveis | Móveis em Fortaleza com entrega e pagamento só na entrega";
 const DESCRICAO =
-  "Guarda-roupas, camas box, cozinhas, racks, sofás e mais de 460 móveis com preço de fábrica em Fortaleza. Escolha no site, feche pelo WhatsApp e pague somente quando o móvel chegar na sua casa.";
+  "Mobiliário para toda casa com preço de fábrica em Fortaleza: guarda-roupas, camas box, cozinhas, racks e sofás. Escolha no site, peça pelo WhatsApp e pague somente quando o móvel chegar na sua casa.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -50,7 +50,7 @@ export default function Catalogo() {
           <p className="text-xs font-bold uppercase tracking-widest text-laranja">Catálogo</p>
           <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">{titulo}</h1>
           <p className="mt-2 text-sm text-cinza">
-            {lista.length} {lista.length === 1 ? "móvel" : "móveis"} · escolha o produto e receba o orçamento no WhatsApp em menos de 2 minutos · pague só na entrega
+            {lista.length} {lista.length === 1 ? "móvel" : "móveis"} · escolha o produto e receba o orçamento no WhatsApp em poucos minutos · pague só na entrega
           </p>
         </div>
         <div className="flex gap-2">

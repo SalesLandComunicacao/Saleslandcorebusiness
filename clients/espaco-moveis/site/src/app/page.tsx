@@ -45,7 +45,7 @@ const FAQ = [
   },
   {
     q: "Como funciona o pagamento na entrega?",
-    a: "Você escolhe o móvel, confirma o pedido no WhatsApp e paga apenas quando o produto chegar na sua casa: dinheiro, Pix, cartão de débito ou crédito em até 15x.",
+    a: "Você escolhe o móvel, confirma o pedido no WhatsApp e paga apenas quando o produto chegar na sua casa: dinheiro, Pix, cartão de débito ou crédito em até 12x.",
   },
   {
     q: "Vocês têm crediário?",
@@ -82,23 +82,24 @@ export default function Home() {
             <span className="h-2 w-2 rounded-full bg-verde" aria-hidden="true" />
             Loja de móveis online · Fortaleza
           </p>
-          <h1 className="reveal reveal-1 mt-5 max-w-4xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.4rem]">
-            O móvel que você procura, <span className="text-laranja">entregue na sua casa.</span>
+          <h1 className="reveal reveal-1 mt-5 max-w-4xl text-[2.7rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.6rem]">
+            Mobiliário <span className="text-laranja">para toda casa</span>
           </h1>
-          <p className="reveal reveal-2 mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-            Guarda-roupas, camas box, cozinhas, racks e sofás com preço de fábrica. <strong className="text-white">Basta seguir o processo a seguir:</strong>
+          <p className="reveal reveal-2 mt-5 max-w-2xl text-xl font-semibold leading-snug text-white sm:text-2xl">
+            O móvel que você procura, entregue na sua casa.
           </p>
+          <p className="reveal reveal-2 mt-4 text-sm font-bold uppercase tracking-widest text-laranja">Basta seguir o processo a seguir:</p>
           <div className="reveal reveal-3 mt-8 w-full max-w-4xl">
             <Processo />
           </div>
           <div className="reveal reveal-3 mt-8 flex flex-wrap items-center justify-center gap-3">
             <CtaWhats texto="Pedir pelo WhatsApp" tamanho="lg" />
             <Link href="/produtos" className="inline-flex min-h-14 items-center rounded-full border-2 border-white/70 px-7 font-bold text-white transition-colors hover:bg-white hover:text-preto">
-              Ver os {PRODUCTS.length} móveis
+              Nosso catálogo
             </Link>
           </div>
           <ul className="reveal reveal-4 mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold text-white/85">
-            {["Pague só na entrega", "Até 15x no cartão", "Resposta em 1 minuto", "Crediário na conta de luz", "Mais de 20 fabricantes", "22 mil seguidores"].map((t) => (
+            {["Pague só na entrega", "Até 12x no cartão", "Orçamento em poucos minutos", "Crediário na conta de luz", "Mais de 20 fabricantes", "22 mil seguidores"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 shrink-0 text-verde" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
                 {t}
@@ -157,37 +158,9 @@ export default function Home() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-laranja-escuro">Não achou?</p>
               <h3 className="mt-1 text-2xl font-extrabold">Manda a foto do móvel</h3>
-              <p className="mt-2 text-sm text-grafite">Cotamos o mesmo modelo com os nossos fabricantes e respondemos em 1 minuto.</p>
+              <p className="mt-2 text-sm text-grafite">Cotamos o mesmo modelo com os nossos fabricantes e respondemos em poucos minutos, em horário comercial.</p>
             </div>
             <CtaWhats texto="Cotar no WhatsApp" tamanho="sm" className="mt-5 self-start" mensagem="Olá, Espaço Móveis! Quero cotar um móvel que não achei no site. Posso mandar a foto?" />
-          </div>
-        </div>
-      </section>
-
-      {/* COMO FUNCIONA */}
-      <section className="bg-preto text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-laranja">Como funciona</p>
-            <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">Clique, escolha o produto e receba o orçamento no WhatsApp em menos de 2 minutos.</h2>
-            <p className="mt-3 text-white/75">Sem carrinho de pagamento, sem cartão no site. O pedido vai direto para um vendedor.</p>
-          </div>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              ["Escolha no site", "Veja fotos, medidas, preço à vista e parcelado. Monte seu pedido com um ou vários móveis."],
-              ["Receba o orçamento", "O pedido chega pronto para o vendedor, com os modelos e valores. Em até 1 minuto ele responde e em menos de 2 minutos você tem o orçamento no WhatsApp."],
-              ["Pague na entrega", "Confirmamos cor, prazo e endereço. O móvel chega na sua casa e só aí você paga: Pix, dinheiro ou cartão em até 15x."],
-            ].map(([t, d], i) => (
-              <li key={t} className="relative rounded-3xl border border-white/10 bg-white/5 p-6">
-                <span className="display text-5xl font-extrabold text-laranja">0{i + 1}</span>
-                <h3 className="mt-3 text-xl font-extrabold">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">{d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-center">
-            <CtaWhats texto="Começar meu pedido" tamanho="lg" />
-            <p className="text-sm text-white/60">Atendimento humano, todos os dias das 8h às 20h.</p>
           </div>
         </div>
       </section>
@@ -236,7 +209,7 @@ export default function Home() {
             <h2 className="text-3xl font-extrabold sm:text-4xl">Os mais pedidos da semana</h2>
             <p className="text-grafite">Preço à vista e parcelado em cada produto. Sem surpresa no WhatsApp.</p>
             <Link href="/produtos" className="mt-1 text-sm font-bold text-laranja-escuro hover:underline">
-              Ver todos os {PRODUCTS.length} móveis →
+              Nosso catálogo →
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
@@ -256,7 +229,7 @@ export default function Home() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             ["À vista", "Dinheiro, Pix ou cartão de débito. É o menor preço do catálogo, o que aparece em destaque em cada produto.", "Menor preço"],
-            ["Até 15x no cartão", "Parcele no cartão de crédito na hora da entrega. O valor total parcelado aparece junto do preço à vista.", "Mais usado"],
+            ["Até 12x no cartão", "Parcele no cartão de crédito na hora da entrega. O valor total parcelado aparece junto do preço à vista.", "Mais usado"],
             ["Crediário na conta de luz", "Financeira parceira, em até 24x. As parcelas vêm na sua conta de energia. Pré-análise rápida pelo WhatsApp para o titular da conta.", "Sem cartão"],
           ].map(([t, d, tag]) => (
             <div key={t} className="rounded-3xl border border-cinza-claro p-6 transition-colors hover:border-laranja">
@@ -289,7 +262,7 @@ export default function Home() {
             <ul className="grid gap-4 sm:grid-cols-2">
               {[
                 ["Pagamento na entrega", "Você vê o móvel na sua porta antes de pagar. Zero risco de pagar e não receber."],
-                ["Resposta em até 1 minuto", "Vendedor humano no WhatsApp das 8h às 20h. Se passar de 1 minuto, pode desistir."],
+                ["Orçamento em poucos minutos", "Vendedor humano no WhatsApp todos os dias, das 8h às 20h. Você recebe valores, cores e prazo sem sair da conversa."],
                 ["Mais de 20 fabricantes", "Ortobom, Poliman, ACP, Notável, Permobili e outros. Se existe, a gente consegue."],
                 ["Catálogo atualizado toda semana", "Preços, medidas e fotos reais de cada modelo. O que está no site é o que chega."],
                 ["Entrega em Fortaleza e região", "Combinamos a data no WhatsApp e avisamos quando o motorista sair."],

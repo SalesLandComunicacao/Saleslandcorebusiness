@@ -82,7 +82,7 @@ export default function CartDrawer() {
               <span className="text-sm text-cinza">Total à vista</span>
               <span className="text-xl font-extrabold">{preco(total)}</span>
             </div>
-            <p className="mt-1 text-xs text-cinza">Ou em até 15x no cartão. Você paga só na entrega.</p>
+            <p className="mt-1 text-xs text-cinza">Ou em até 12x no cartão. Você paga só na entrega.</p>
             <CtaWhats texto="Enviar pedido no WhatsApp" href={linkWhats(mensagem)} bloco tamanho="lg" className="mt-4" />
             <div className="mt-3 flex justify-between text-xs">
               <Link href="/produtos" onClick={fechar} className="font-semibold text-grafite underline">

@@ -1,18 +1,28 @@
-export default function Logo({ className = "h-11", escuro = false }: { className?: string; escuro?: boolean }) {
+/* Recriação vetorial da logo oficial: bola laranja, monograma "E" + "E" espelhado, ESPAÇO em bold e MÓVEIS espaçado. */
+export function Marca({ className = "h-14 w-14" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Espaço Móveis">
-      <svg viewBox="0 0 64 64" className="h-full w-auto shrink-0" aria-hidden="true">
-        <circle cx="32" cy="32" r="32" fill="#ff9118" />
-        <rect x="14" y="16" width="36" height="32" rx="6" fill="#ffffff" />
-        <path d="M20 22h10v4h-6v2.5h5.5v4H24V35h6v4H20z" fill="#ff9118" />
-        <path d="M44 22H34v4h6v2.5h-5.5v4H40V35h-6v4h10z" fill="#ff9118" />
-      </svg>
+    <svg viewBox="0 0 1024 1024" className={`shrink-0 ${className}`} aria-hidden="true">
+      <circle cx="512" cy="512" r="406" fill="#ff8c1c" />
+      <g fill="#ffffff">
+        <path d="M358 225h143v58H420v48h68v46h-68v50h81v58H358z" />
+        <path d="M666 225H523v58h81v48h-68v46h68v50h-81v58h143z" />
+      </g>
+      <text x="512" y="612" textAnchor="middle" fill="#ffffff" fontFamily="var(--font-poppins), Arial Black, Arial, sans-serif" fontWeight="800" fontSize="118" letterSpacing="-2">ESPAÇO</text>
+      <text x="512" y="702" textAnchor="middle" fill="#ffffff" fontFamily="var(--font-poppins), Arial, sans-serif" fontWeight="500" fontSize="62" letterSpacing="14">MÓVEIS</text>
+    </svg>
+  );
+}
+
+export default function Logo({ className = "h-14", escuro = false }: { className?: string; escuro?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-3 ${className}`} aria-label="Espaço Móveis">
+      <Marca className="h-full w-auto" />
       <span className="leading-none">
-        <span className={`display block text-[1.05rem] font-extrabold tracking-tight ${escuro ? "text-white" : "text-preto"}`}>
+        <span className={`display block text-[1.45rem] font-extrabold tracking-tight sm:text-[1.6rem] ${escuro ? "text-white" : "text-preto"}`}>
           Espaço<span className="text-laranja">Móveis</span>
         </span>
-        <span className={`block text-[0.58rem] font-semibold uppercase tracking-[0.22em] ${escuro ? "text-white/70" : "text-cinza"}`}>
-          Fortaleza · CE
+        <span className={`mt-0.5 block text-[0.62rem] font-semibold uppercase tracking-[0.28em] ${escuro ? "text-white/70" : "text-cinza"}`}>
+          Mobiliário para toda casa
         </span>
       </span>
     </span>
