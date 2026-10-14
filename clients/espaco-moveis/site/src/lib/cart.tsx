@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { PRODUCTS, preco, type Product, SITE_URL } from "./products";
+import { PRODUCTS, preco, type Product, SITE_URL_HUMANO } from "./products";
 
 export type CartItem = { slug: string; qty: number; variante?: string };
 
@@ -85,7 +85,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!resolvidos.length) return "";
     const linhas = resolvidos.map((i) => {
       const v = i.variante ? ` (${i.variante})` : "";
-      return `• ${i.qty}x ${i.p.name}${v}\n  ${preco(i.p.avista)} à vista ou ${i.p.n}x de ${preco(i.p.parcel)}\n  ${SITE_URL}/produtos/${i.p.slug}`;
+      return `• ${i.qty}x ${i.p.name}${v}\n  ${preco(i.p.avista)} à vista ou ${i.p.n}x de ${preco(i.p.parcel)}\n  ${SITE_URL_HUMANO}/produtos/${i.p.slug}`;
     });
     return (
       `Olá, Espaço Móveis! Montei meu pedido pelo site:\n\n` +

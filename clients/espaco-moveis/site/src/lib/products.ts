@@ -125,7 +125,8 @@ export function imagem(p: Product, i = 0) {
 export const WHATSAPP = "5585920058385";
 export const WHATSAPP_HUMANO = "(85) 92005-8385";
 export const INSTAGRAM = "https://instagram.com/espacomoveisloja";
-export const SITE_URL = "https://meuespaco.com.br";
+export const SITE_URL = "https://xn--meuespao-y0a.com.br"; // meuespaço.com.br em punycode (canonical, sitemap)
+export const SITE_URL_HUMANO = "https://meuespaço.com.br";
 
 export function linkWhats(msg: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -137,7 +138,7 @@ export function mensagemProduto(p: Product, variante?: string) {
     `Olá, Espaço Móveis! Vi no site e quero este móvel:\n\n` +
     `• ${p.name}${v}\n` +
     `  ${preco(p.avista)} à vista ou ${p.n}x de ${preco(p.parcel)}\n` +
-    `  ${SITE_URL}/produtos/${p.slug}\n\n` +
+    `  ${SITE_URL_HUMANO}/produtos/${p.slug}\n\n` +
     `Pode me atender?`
   );
 }
