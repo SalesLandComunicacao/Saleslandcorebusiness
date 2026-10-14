@@ -4,7 +4,7 @@ Loja de móveis online de Fortaleza (Serrinha, ao lado do Aeroporto). Instagram:
 
 ## Pastas
 
-- `site/` — Next.js 16 + Tailwind 4, estático (469 páginas). No ar em https://espaco-moveis-ten.vercel.app (projeto Vercel `espaco-moveis`; o alias espaco-moveis.vercel.app é de outra empresa). Deploy: `cd site && vercel deploy --prod`. Domínio alvo `meuespaço.com.br`.
+- `site/` — Next.js 16 + Tailwind 4, estático (469 páginas). No ar em https://espaco-moveis-ten.vercel.app (projeto Vercel `espaco-moveis`; o alias espaco-moveis.vercel.app é de outra empresa). Deploy: `cd site && vercel deploy --prod`. Domínio alvo `lojaespacomoveis.com.br`.
 - `catalogos/` — PDFs do Drive "CATALOGO IA" da loja (fonte atual, definida pelo Ives em 12/10/2026); `catalogos/antigo/` guarda o Drive "PDF's - Espaço móveis" + `FAQ/FAQ.xlsx` com as respostas padrão da loja (localização, pagamento, crediário, MDF x MDP).
 
 ## Dados dos produtos

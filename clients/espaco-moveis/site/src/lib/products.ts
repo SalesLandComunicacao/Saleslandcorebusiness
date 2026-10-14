@@ -125,8 +125,8 @@ export function imagem(p: Product, i = 0) {
 export const WHATSAPP = "5585920058385";
 export const WHATSAPP_HUMANO = "(85) 92005-8385";
 export const INSTAGRAM = "https://instagram.com/espacomoveisloja";
-export const SITE_URL = "https://xn--meuespao-y0a.com.br"; // meuespaço.com.br em punycode (canonical, sitemap)
-export const SITE_URL_HUMANO = "https://meuespaço.com.br";
+export const SITE_URL = "https://lojaespacomoveis.com.br";
+export const SITE_URL_HUMANO = SITE_URL;
 
 export function linkWhats(msg: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
