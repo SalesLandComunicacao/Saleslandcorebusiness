@@ -27,9 +27,9 @@ export default function Header() {
 
   return (
     <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${rolou ? "shadow-[0_1px_0_0_var(--cinza-claro),0_8px_24px_-12px_rgb(0_0_0/0.18)]" : ""}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3">
         <Link href="/" className="shrink-0" aria-label="Espaço Móveis, página inicial">
-          <Logo className="h-12 sm:h-14" />
+          <Logo className="h-14 sm:h-[4.5rem]" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">

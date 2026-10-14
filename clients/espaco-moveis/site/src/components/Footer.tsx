@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="bg-preto text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo escuro className="h-16" />
+          <Logo escuro className="h-20" />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">
             Loja de móveis online em Fortaleza. Você escolhe no site, fecha pelo WhatsApp e paga somente quando o móvel chega na sua casa.
           </p>

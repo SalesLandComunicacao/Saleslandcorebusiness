@@ -15,13 +15,13 @@ export function Marca({ className = "h-14 w-14" }: { className?: string }) {
 
 export default function Logo({ className = "h-14", escuro = false }: { className?: string; escuro?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`} aria-label="Espaço Móveis">
+    <span className={`inline-flex items-center gap-3.5 ${className}`} aria-label="Espaço Móveis">
       <Marca className="h-full w-auto" />
       <span className="inline-grid leading-none">
-        <span className={`display block w-max text-[1.45rem] font-extrabold tracking-tight sm:text-[1.6rem] ${escuro ? "text-white" : "text-preto"}`}>
+        <span className={`display block w-max text-[1.7rem] font-extrabold tracking-tight sm:text-[2rem] ${escuro ? "text-white" : "text-preto"}`}>
           Espaço<span className="text-laranja">Móveis</span>
         </span>
-        <span className={`mt-0.5 block text-[0.6rem] font-semibold uppercase tracking-[0.17em] [text-align-last:justify] ${escuro ? "text-white/70" : "text-cinza"}`}>
+        <span className={`mt-2 block text-[0.66rem] font-semibold uppercase tracking-[0.17em] [text-align-last:justify] sm:text-[0.74rem] ${escuro ? "text-white/70" : "text-cinza"}`}>
           Mobiliário para toda casa
         </span>
       </span>
