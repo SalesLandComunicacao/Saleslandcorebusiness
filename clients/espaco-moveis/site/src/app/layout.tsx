@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRICAO, images: ["/opengraph.jpg"] },
   robots: { index: true, follow: true },
+  other: { "facebook-domain-verification": "86hwlom8rq1vonme0i0r004989ovfe" },
   icons: { icon: "/brand/logo-180.png", apple: "/brand/logo-180.png" },
 };
 
