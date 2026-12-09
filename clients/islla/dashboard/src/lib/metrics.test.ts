@@ -189,16 +189,16 @@ describe("variacao", () => {
 describe("faixaRenovacao", () => {
   const hoje = "2026-12-09";
   it("Botox vence em 120 dias", () => {
-    expect(faixaRenovacao({ nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-21" }, hoje)).toBe("30"); // vence 19/12
-    expect(faixaRenovacao({ nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-09-25" }, hoje)).toBe("60"); // vence 23/01
-    expect(faixaRenovacao({ nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-10-30" }, hoje)).toBe("90"); // vence 27/02
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-21" }, hoje)).toBe("30"); // vence 19/12
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-09-25" }, hoje)).toBe("60"); // vence 23/01
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-10-30" }, hoje)).toBe("90"); // vence 27/02
   });
   it("marca vencidos e ignora o que está além de 90 dias", () => {
-    expect(faixaRenovacao({ nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-07-01" }, hoje)).toBe("vencido");
-    expect(faixaRenovacao({ nome: "a", procedimento: "Full Face", ciclo: "Preenchimento/Full Face 180d", data: "2026-11-30" }, hoje)).toBeNull();
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-07-01" }, hoje)).toBe("vencido");
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Full Face", ciclo: "Preenchimento/Full Face 180d", data: "2026-11-30" }, hoje)).toBeNull();
   });
   it("vencimento exatamente hoje cai na faixa de 30 dias", () => {
-    expect(faixaRenovacao({ nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-11" }, hoje)).toBe("30");
+    expect(faixaRenovacao({ contatoId: "1", nome: "a", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-11" }, hoje)).toBe("30");
   });
 });
 
@@ -278,9 +278,9 @@ describe("carteiraDeRenovacao", () => {
   it("filtra o que está fora da janela e ordena do mais urgente", () => {
     const c = carteiraDeRenovacao(
       [
-        { nome: "longe", procedimento: "Full Face", ciclo: "Preenchimento/Full Face 180d", data: "2026-11-30" },
-        { nome: "em10", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-21" },
-        { nome: "vencido", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-07-01" },
+        { contatoId: "1", nome: "longe", procedimento: "Full Face", ciclo: "Preenchimento/Full Face 180d", data: "2026-11-30" },
+        { contatoId: "2", nome: "em10", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-08-21" },
+        { contatoId: "3", nome: "vencido", procedimento: "Toxina", ciclo: "Botox 120d", data: "2026-07-01" },
       ],
       "2026-12-09",
     );

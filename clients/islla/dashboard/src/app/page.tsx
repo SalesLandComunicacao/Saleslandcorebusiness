@@ -31,7 +31,7 @@ export default function Dashboard() {
     const todos = somar(atual).leads;
     // As listas auxiliares da Visão Geral não têm canal; acompanham a fatia de leads do filtro.
     const fatorCanal = todos === 0 ? 0 : fator * (somar(linhas).leads / todos);
-    return { linhas, anteriores: filtrar(anterior), fator, fatorCanal, totaisTodos: somar(atual) };
+    return { linhas, linhasTodas: atual, anteriores: filtrar(anterior), fator, fatorCanal, totaisTodos: somar(atual) };
   }, [periodo, canal]);
 
   // Quem não é admin nunca fica na aba Financeiro, mesmo que ela estivesse aberta ao trocar de perfil.
@@ -59,7 +59,7 @@ export default function Dashboard() {
         {abaVisivel === "visao" && <VisaoGeral linhas={dados.linhas} anteriores={dados.anteriores} fator={dados.fatorCanal} comparar={comparar} papel={papel} metas={metas} />}
         {abaVisivel === "pacientes" && <Pacientes totais={dados.totaisTodos} fator={dados.fator} papel={papel} />}
         {abaVisivel === "cursos" && <Cursos fator={dados.fator} papel={papel} />}
-        {abaVisivel === "financeiro" && <Financeiro linhas={dados.linhas} custos={custos} setCustos={setCustos} metas={metas} setMetas={setMetas} />}
+        {abaVisivel === "financeiro" && <Financeiro linhas={dados.linhas} linhasTodas={dados.linhasTodas} custos={custos} setCustos={setCustos} metas={metas} setMetas={setMetas} />}
         <footer className="mt-10 border-t border-line pt-4 text-xs text-muted">
           Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” só demonstra o que cada pessoa enxerga; o bloqueio de verdade é feito no servidor do Saleswork. Front de referência · Sales Land.
         </footer>

@@ -1,10 +1,26 @@
 // DADOS DE DEMONSTRAÇÃO. Nada aqui é número real da clínica.
 // Cards, funil, origens, campanhas e Financeiro saem das linhas brutas abaixo e por isso batem entre si.
-// As listas auxiliares (procedimentos, queixas, motivos de perda, follow-up, cursos) são independentes
-// e apenas acompanham o tamanho do período.
+// Procedimentos, queixas e "primeira vez" são repartidos a partir dos mesmos totais (pacientesDoPeriodo).
+// Motivos de perda, follow-up e cursos têm base própria e acompanham o tamanho do período; na Visão Geral,
+// motivos de perda e follow-up acompanham também a fatia de leads do filtro de canal.
 
 import { receita, somar } from "./metrics";
-import type { LinhaOrigem, PacienteCiclo } from "./types";
+import type {
+  Atendimento,
+  Custo,
+  CursosResumo,
+  FollowupEtapa,
+  LinhaOrigem,
+  Metas,
+  MotivoPerda,
+  PacienteCiclo,
+  PacienteModelo,
+  PrimeiraVezResumo,
+  ProcedimentoResumo,
+  QueixaResumo,
+  ReceitaMes,
+  Retencao,
+} from "./types";
 
 type Bruta = [
   id: string, nome: string, investimento: number, leads: number, ia: number, qual: number, neg: number,
@@ -111,19 +127,19 @@ export function linhasDoPeriodo(chave: ChavePeriodo): { atual: LinhaOrigem[]; an
 }
 
 /** Metas editáveis pelo admin. CPLQ abaixo de R$ 30: definido pelo Ives em 09/12 (mesmo valor da reunião de 24/11). */
-export const METAS_PADRAO = { cplq: 30, respostaMin: 5 };
+export const METAS_PADRAO: Metas = { cplq: 30, respostaMin: 5 };
 
-export const CUSTOS_FIXOS_PADRAO = [
+export const CUSTOS_FIXOS_PADRAO: Custo[] = [
   { descricao: "CRM Sales Clinic", valor: 600 },
   { descricao: "Gestão de tráfego", valor: 1200 },
   { descricao: "Produção de conteúdo", valor: 800 },
 ];
 
-/** Série ilustrativa dos últimos dias, usada só no minigráfico do card de leads. */
+/** Série ilustrativa, usada só no minigráfico do card de leads. É fixa: não segue período nem canal. */
 export const TENDENCIA_LEADS = [28, 31, 27, 35, 33, 38, 36, 41, 37, 44, 40, 46];
 
 // ----- Atendimento -----
-export const ATENDIMENTO_BASE = {
+export const ATENDIMENTO_BASE: Atendimento & { followup: FollowupEtapa[] } = {
   respostaMediaMin: 3.8,
   respostaMedianaMin: 2.6,
   /** Agendamentos feitos por alguém que não a Madu (ex.: a Dra.). */
@@ -137,7 +153,7 @@ export const ATENDIMENTO_BASE = {
   ],
 };
 
-export const MOTIVOS_PERDA_BASE = [
+export const MOTIVOS_PERDA_BASE: MotivoPerda[] = [
   { motivo: "Preço / orçamento alto", qtd: 97 },
   { motivo: "Indeciso / adiou o procedimento", qtd: 53 },
   { motivo: "Sem retorno", qtd: 41 },
@@ -147,7 +163,7 @@ export const MOTIVOS_PERDA_BASE = [
 ];
 
 // ----- Pacientes -----
-export const PROCEDIMENTOS_BASE = [
+export const PROCEDIMENTOS_BASE: ProcedimentoResumo[] = [
   { nome: "Toxina botulínica", procurados: 412, fechados: 5, receita: 5600 },
   { nome: "Full Face 3D", procurados: 148, fechados: 2, receita: 5300 },
   { nome: "Preenchimento labial", procurados: 131, fechados: 2, receita: 2400 },
@@ -156,7 +172,7 @@ export const PROCEDIMENTOS_BASE = [
   { nome: "Skinbooster", procurados: 52, fechados: 0, receita: 0 },
 ];
 
-export const QUEIXAS_BASE = [
+export const QUEIXAS_BASE: QueixaResumo[] = [
   { queixa: "Linhas da testa", leads: 284, fechados: 4 },
   { queixa: "Bigode chinês", leads: 176, fechados: 3 },
   { queixa: "Olheiras", leads: 158, fechados: 1 },
@@ -165,37 +181,37 @@ export const QUEIXAS_BASE = [
   { queixa: "Contorno / mandíbula", leads: 71, fechados: 0 },
 ];
 
-export const PRIMEIRA_VEZ_BASE = [
+export const PRIMEIRA_VEZ_BASE: PrimeiraVezResumo[] = [
   { grupo: "Primeira vez", leads: 642, fechados: 5 },
   { grupo: "Já fez procedimento", leads: 464, fechados: 7 },
 ];
 
 /** Carteira de renovação: não depende do período, e sim da data de hoje. Nomes fictícios. */
 export const CARTEIRA: PacienteCiclo[] = [
-  { nome: "Ana Beatriz L.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-07-28" },
-  { nome: "Carla M.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-14" },
-  { nome: "Fernanda R.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-21" },
-  { nome: "Juliana P.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-29" },
-  { nome: "Patrícia S.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-09-18" },
-  { nome: "Renata C.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-09-25" },
-  { nome: "Luana F.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-10-22" },
-  { nome: "Marina T.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-10-30" },
-  { nome: "Beatriz A.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-06-02" },
-  { nome: "Camila D.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Preenchimento labial", data: "2026-06-24" },
-  { nome: "Débora N.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-07-20" },
-  { nome: "Larissa V.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Preenchimento de mandíbula", data: "2026-08-17" },
-  { nome: "Sofia G.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-09-08" },
-  { nome: "Helena B.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-06-30" },
-  { nome: "Isabela Q.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-07-27" },
-  { nome: "Viviane O.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-09-01" },
+  { contatoId: "demo-01", nome: "Ana Beatriz L.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-07-28" },
+  { contatoId: "demo-02", nome: "Carla M.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-14" },
+  { contatoId: "demo-03", nome: "Fernanda R.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-21" },
+  { contatoId: "demo-04", nome: "Juliana P.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-08-29" },
+  { contatoId: "demo-05", nome: "Patrícia S.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-09-18" },
+  { contatoId: "demo-06", nome: "Renata C.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-09-25" },
+  { contatoId: "demo-07", nome: "Luana F.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-10-22" },
+  { contatoId: "demo-08", nome: "Marina T.", ciclo: "Botox 120d", procedimento: "Toxina botulínica", data: "2026-10-30" },
+  { contatoId: "demo-09", nome: "Beatriz A.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-06-02" },
+  { contatoId: "demo-10", nome: "Camila D.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Preenchimento labial", data: "2026-06-24" },
+  { contatoId: "demo-11", nome: "Débora N.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-07-20" },
+  { contatoId: "demo-12", nome: "Larissa V.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Preenchimento de mandíbula", data: "2026-08-17" },
+  { contatoId: "demo-13", nome: "Sofia G.", ciclo: "Preenchimento/Full Face 180d", procedimento: "Full Face 3D", data: "2026-09-08" },
+  { contatoId: "demo-14", nome: "Helena B.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-06-30" },
+  { contatoId: "demo-15", nome: "Isabela Q.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-07-27" },
+  { contatoId: "demo-16", nome: "Viviane O.", ciclo: "Tecnologias 180d", procedimento: "Ultraformer", data: "2026-09-01" },
 ];
 
-export const RETENCAO = { ciclosVencidos: 22, renovaram: 13, ltvMedio: 3480, pacientesAtivos: 186, comDoisOuMais: 58 };
+export const RETENCAO: Retencao = { ciclosVencidos: 22, renovaram: 13, ltvMedio: 3480, pacientesAtivos: 186, comDoisOuMais: 58 };
 
-export const PACIENTE_MODELO_BASE = { contatos: 34, agendados: 21, proximoCurso: "2026-12-19" };
+export const PACIENTE_MODELO_BASE: PacienteModelo = { contatos: 34, agendados: 21, proximoCurso: "2026-12-19" };
 
 // ----- Cursos -----
-export const CURSOS_BASE = {
+export const CURSOS_BASE: CursosResumo = {
   funil: [
     { etapa: "Interesse", qtd: 46 },
     { etapa: "Material enviado", qtd: 38 },
@@ -216,14 +232,14 @@ export const CURSOS_BASE = {
 };
 
 // ----- Financeiro -----
-const RECEITA_MESES_FECHADOS = [
+const RECEITA_MESES_FECHADOS: ReceitaMes[] = [
   { mes: "Jan", valor: 19800 }, { mes: "Fev", valor: 21400 }, { mes: "Mar", valor: 23900 }, { mes: "Abr", valor: 22600 },
   { mes: "Mai", valor: 25100 }, { mes: "Jun", valor: 24300 }, { mes: "Jul", valor: 26800 }, { mes: "Ago", valor: 28200 },
   { mes: "Set", valor: 27500 }, { mes: "Out", valor: 29700 },
 ];
 
 /** Novembro e dezembro saem das mesmas linhas dos cards ("Mês passado" e "Este mês"), para o gráfico bater com eles. */
-export function receita12Meses(): { mes: string; valor: number }[] {
+export function receita12Meses(): ReceitaMes[] {
   const doPeriodo = (c: ChavePeriodo) => receita(somar(linhasDoPeriodo(c).atual));
   return [...RECEITA_MESES_FECHADOS, { mes: "Nov", valor: doPeriodo("mesPassado") }, { mes: "Dez", valor: doPeriodo("mes") }];
 }
@@ -270,7 +286,7 @@ export function followupDoPeriodo(fator: number) {
 }
 
 /** Pipeline Cursos do período: funil sempre decrescente; matrículas e origens somam os totais do funil. */
-export function cursosDoPeriodo(fator: number) {
+export function cursosDoPeriodo(fator: number): CursosResumo {
   let teto = Infinity;
   const funil = CURSOS_BASE.funil.map((e) => {
     teto = Math.min(teto, Math.round(e.qtd * fator));

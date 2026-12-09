@@ -5,7 +5,7 @@ Entregar o front de referência do dashboard comercial da Dra. Islla em `clients
 
 ## Abordagem
 App Next.js 16 + Tailwind 4 (mesma base do `clients/bm9-ghl`), em três camadas:
-1. `src/lib/metrics.ts`: fórmulas puras da especificação (CPLQ, ROAS, ROI, no-show, gargalo, carteira de renovação, permissões). É a parte que o Thierry reaproveita como contrato.
+1. `src/lib/metrics.ts`: fórmulas puras da especificação (CPLQ, ROAS, ROI, no-show, gargalo, carteira de renovação); as permissões ficam em `src/lib/permissoes.ts`. É a parte que o Thierry reaproveita como contrato.
 2. `src/lib/mock.ts`: dados brutos por campanha/origem; todos os totais são somados a partir deles, então cards, funil e tabelas sempre batem.
 3. `src/components/*`: telas (Visão Geral, Pacientes, Cursos, Financeiro) no tema marfim/espresso/champanhe, com funil em espiral em SVG.
 

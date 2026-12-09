@@ -60,22 +60,22 @@ export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq }: { li
 
   const cards: Card[] = [
     { titulo: "Leads captados", valor: inteiro(t.leads), delta: delta(t.leads, a.leads), rodape: "Novos contatos no período", info: "Oportunidades que entraram na etapa Recepção no período. Alunas ficam no pipeline Cursos.", extra: <Sparkline pontos={TENDENCIA_LEADS} /> },
-    { titulo: "Qualificados", valor: inteiro(t.qualificados), delta: delta(t.qualificados, a.qualificados), rodape: "Repassados à Madu pela I.A", info: "Leads que responderam à I.A e foram repassados à Madu (entraram na etapa Qualificado)." },
-    { titulo: "Agendados", valor: inteiro(t.agendados), detalhe: `${pct(dividir(t.confirmados, t.agendados))} confirmados`, delta: delta(t.agendados, a.agendados), rodape: "Avaliações marcadas", info: "Entraram na etapa Agendado. Confirmados = responderam à confirmação de D-1 (etapa Confirmado)." },
-    { titulo: "Compareceram", valor: inteiro(t.compareceram), detalhe: `${pct(showUp(t))} de show-up`, delta: delta(t.compareceram, a.compareceram), rodape: "Presença na avaliação", info: "Entraram na etapa Compareceu. Show-up = compareceram ÷ (compareceram + faltas)." },
-    { titulo: "Protocolos fechados", valor: inteiro(t.protocolos), detalhe: `${pct(conversaoAvaliacao(t))} dos que vieram`, delta: delta(t.protocolos, a.protocolos), rodape: "Tratamentos vendidos", info: "Entraram em Protocolo fechado. Conversão = protocolos ÷ compareceram." },
+    { titulo: "Qualificados", valor: inteiro(t.qualificados), delta: delta(t.qualificados, a.qualificados), rodape: "Repassados à Madu pela I.A", info: "Dos leads do período, quantos responderam à I.A e foram repassados à Madu (chegaram à etapa Qualificado)." },
+    { titulo: "Agendados", valor: inteiro(t.agendados), detalhe: `${pct(dividir(t.confirmados, t.agendados))} confirmados`, delta: delta(t.agendados, a.agendados), rodape: "Avaliações marcadas", info: "Dos leads do período, quantos chegaram à etapa Agendado. Confirmados = chegaram à etapa Confirmado, após a confirmação de D-1." },
+    { titulo: "Compareceram", valor: inteiro(t.compareceram), detalhe: `${pct(showUp(t))} de show-up`, delta: delta(t.compareceram, a.compareceram), rodape: "Presença na avaliação", info: "Dos leads do período, quantos chegaram à etapa Compareceu. Show-up = compareceram ÷ (compareceram + faltas)." },
+    { titulo: "Protocolos fechados", valor: inteiro(t.protocolos), detalhe: `${pct(conversaoAvaliacao(t))} dos que vieram`, delta: delta(t.protocolos, a.protocolos), rodape: "Tratamentos vendidos", info: "Dos leads do período, quantos fecharam protocolo. Conversão = protocolos ÷ compareceram." },
   ];
 
   if (podeVer(papel, "receita")) {
-    cards.push({ titulo: "Receita faturada", valor: reais(receita(t)), delta: delta(receita(t), receita(a)), rodape: `Em orçamento: ${reais(t.orcamentoAberto)}`, info: "Valor dos protocolos fechados + consultas de R$ 250 pagas e não abatidas. Em orçamento = soma dos orçamentos ainda abertos." });
+    cards.push({ titulo: "Receita faturada", valor: reais(receita(t)), delta: delta(receita(t), receita(a)), rodape: `Em orçamento: ${reais(t.orcamentoAberto)}`, info: "Dos leads do período: valor dos protocolos fechados + consultas de R$ 250 pagas e não abatidas. Em orçamento = soma dos orçamentos ainda abertos desses leads." });
   }
   if (podeVer(papel, "cplq")) {
     cards.push({ titulo: metaCplq > 0 ? `CPLQ · meta ${Number.isInteger(metaCplq) ? reais(metaCplq) : reaisCentavos(metaCplq)}` : "CPLQ · sem meta", valor: reaisCentavos(custo), detalhe: statusCplq ? ROTULO_META[statusCplq].texto : undefined, delta: delta(custo, cplq(anteriores)), menorMelhor: true, rodape: "Custo por lead qualificado", info: "Investimento em anúncio ÷ leads qualificados vindos de tráfego pago. A meta é editável na aba Financeiro.", extra: <Medidor valor={custo} meta={metaCplq} /> });
   }
   cards.push(
     podeVer(papel, "roas")
-      ? { titulo: "ROAS · No-show", valor: `${vezes(roas(linhas))} · ${pct(ns)}`, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "ROAS = receita vinda do pago ÷ investimento em anúncio. No-show = faltas ÷ agendamentos com data já passada." }
-      : { titulo: "No-show", valor: pct(ns), delta: delta(ns, noShow(a)), menorMelhor: true, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "Faltas ÷ agendamentos com data já passada." },
+      ? { titulo: "ROAS · No-show", valor: `${vezes(roas(linhas))} · ${pct(ns)}`, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "ROAS = receita vinda do pago ÷ investimento em anúncio. No-show = faltas ÷ (faltas + compareceram); cancelados e remarcados não contam." }
+      : { titulo: "No-show", valor: pct(ns), delta: delta(ns, noShow(a)), menorMelhor: true, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "Faltas ÷ (faltas + compareceram). Cancelados e remarcados não contam." },
   );
 
   // 8 cards lado a lado só cabem com folga a partir do breakpoint 2xl (1536 px); abaixo disso ficam em 4 × 2.

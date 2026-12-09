@@ -70,7 +70,7 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
         <h4 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-[0.06em] text-muted">Quem chamar primeiro</h4>
         <ul className="grid gap-2 md:grid-cols-2">
           {carteira.slice(0, 8).map((p) => (
-            <li key={p.nome} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white/60 px-3 py-2 text-sm">
+            <li key={p.contatoId} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white/60 px-3 py-2 text-sm">
               <span>
                 <span className="font-semibold">{p.nome}</span>
                 <span className="block text-xs text-muted">{p.procedimento} · feito em {dataBR(p.data)}</span>
@@ -81,7 +81,7 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-muted">No Saleswork, cada linha abre o card do paciente no CRM. Nomes fictícios.</p>
+        <p className="mt-2 text-[11px] text-muted">No Saleswork, cada linha abre o card do paciente no CRM (pelo id do contato). Nomes fictícios.</p>
       </Painel>
 
       <div className="grid gap-4 xl:grid-cols-2">
