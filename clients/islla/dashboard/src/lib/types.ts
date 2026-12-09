@@ -91,14 +91,17 @@ export type Custo = { descricao: string; valor: number };
 // ----- Demais formas consumidas pelas telas -----
 
 /**
- * Atendimento humano. Conta os repasses da I.A ocorridos no período (por evento, não por coorte).
- * O tempo de resposta considera só o horário comercial, do repasse à 1ª mensagem de um usuário.
- * Sempre todos os canais. `null` quando não houve repasse no período.
+ * Atendimento humano, sempre todos os canais.
+ * Tempo de resposta: dos repasses da I.A ocorridos no período (por evento), só em horário comercial,
+ * do repasse à 1ª mensagem de um usuário. `null` quando não houve repasse no período.
  */
 export type Atendimento = {
   respostaMediaMin: number | null;
   respostaMedianaMin: number | null;
-  /** Agendamentos feitos por quem não é a atendente principal (ex.: a Dra.). */
+  /**
+   * Das oportunidades contadas em `linhas.agendados` (mesma coorte), quantas foram agendadas por quem
+   * não é a atendente principal (ex.: a Dra.). Nunca passa do total de agendados.
+   */
   agendadosPorOutros: number;
 };
 
@@ -141,7 +144,12 @@ export type CursosResumo = {
   origens: { origem: string; leads: number }[];
   cicloMedioDias: number | null;
 };
-/** Receita do mês pela DATA DO FECHAMENTO (caixa), não por coorte: mês fechado não muda mais. */
+/**
+ * Receita do mês pela DATA DO FECHAMENTO (caixa), não por coorte: mês fechado não muda mais.
+ * Por isso, com dado real, a barra de um mês NÃO precisa ser igual ao card "Receita faturada" do mesmo
+ * mês (que é por coorte): quem entrou em outubro e fechou em novembro está no card de outubro e na
+ * barra de novembro.
+ */
 export type ReceitaMes = { mes: string; valor: number };
 
 /**
@@ -161,8 +169,10 @@ export type DadosDashboard = {
   /** "Hoje" em America/Fortaleza (aaaa-mm-dd). Base da carteira de renovação. */
   dataReferencia: string;
   /**
-   * As mesmas linhas para o período imediatamente anterior, de mesmo tamanho. Para "Este mês" e
-   * "Mês passado", o anterior é o mês de calendário anterior inteiro. Usadas em "vs ant.".
+   * As mesmas linhas para o período de comparação, usadas em "vs ant.":
+   * - períodos corridos (Hoje, 7, 14, 30, 90 dias): os N dias imediatamente anteriores;
+   * - "Este mês": os mesmos dias do mês anterior (ex.: 01 a 09/12 contra 01 a 09/11);
+   * - "Mês passado": o mês de calendário anterior a ele, inteiro.
    */
   linhasAnteriores: LinhaOrigem[];
   /** Leads captados por dia no período, para o minigráfico do card. Com menos de 2 pontos o gráfico não aparece. */
@@ -179,9 +189,11 @@ export type DadosDashboard = {
   cursos: CursosResumo;
   /** Últimos 12 meses, todos os canais. O mês corrente é parcial. */
   receitaMensal: ReceitaMes[];
-  /** Custos fixos MENSAIS, valor cheio, como o admin cadastra. O rateio pelos dias do período é do front (`ratearCustos`). */
+  /** Custos fixos MENSAIS, valor cheio, como o admin cadastra. O front rateia pelo período com `ratearCustos`. */
   custosFixos: Custo[];
-  /** Dias corridos do período selecionado, para o rateio dos custos fixos. */
+  /** Primeiro e último dia do período (aaaa-mm-dd, America/Fortaleza) e total de dias corridos. */
+  inicio: string;
+  fim: string;
   dias: number;
   metas: Metas;
 };

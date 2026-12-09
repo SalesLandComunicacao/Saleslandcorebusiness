@@ -122,7 +122,7 @@ export function Financeiro({ linhas, linhasTodas, dias, custos, setCustos, metas
           </table>}
         </Painel>
 
-        <Painel titulo="Receita mensal · 12 meses" sub="Dezembro é parcial. Todos os canais, sem o filtro de canal." className="xl:col-span-2">
+        <Painel titulo="Receita mensal · 12 meses" sub="Pela data do fechamento. Dezembro é parcial. Todos os canais, sem o filtro de canal." className="xl:col-span-2">
           <div className="flex h-48 items-end gap-2" role="img" aria-label={`Receita mensal: ${meses.map((m) => `${m.mes} ${reais(m.valor)}`).join(", ")}`}>
             {meses.map((m, i) => (
               <div key={m.mes} className="flex h-full flex-1 flex-col items-center justify-end gap-1">

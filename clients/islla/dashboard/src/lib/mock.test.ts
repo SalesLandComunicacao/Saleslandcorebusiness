@@ -16,7 +16,14 @@ describe("dadosDoPeriodo (contrato completo)", () => {
     expect(d.cursos.cicloMedioDias === null).toBe(funil[funil.length - 1] === 0);
   });
 
-  it("o gráfico de 12 meses bate com os cards de mês passado, do anterior e deste mês", () => {
+  it.each(PERIODOS.map((p) => p.chave))("%s: início, fim e dias são coerentes", (chave) => {
+    const d = dadosDoPeriodo(chave);
+    const corridos = (Date.parse(d.fim) - Date.parse(d.inicio)) / 86_400_000 + 1;
+    expect(corridos).toBe(d.dias);
+  });
+
+  // Artifício da demonstração: com dado real o gráfico é por data de fechamento e os cards, por coorte.
+  it("na demonstração, o gráfico de 12 meses bate com os cards de mês passado, do anterior e deste mês", () => {
     const meses = dadosDoPeriodo("30d").receitaMensal;
     expect(meses).toHaveLength(12);
     const mesPassado = dadosDoPeriodo("mesPassado");

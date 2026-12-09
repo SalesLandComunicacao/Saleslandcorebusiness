@@ -136,7 +136,7 @@ export const CUSTOS_FIXOS_PADRAO: Custo[] = [
   { descricao: "Produção de conteúdo", valor: 800 },
 ];
 
-/** Série ilustrativa, usada só no minigráfico do card de leads. É fixa: não segue período nem canal. */
+/** Série ilustrativa, usada só no minigráfico do card de leads. É fixa: não segue período nem canal, nem soma os leads do card. */
 export const TENDENCIA_LEADS = [28, 31, 27, 35, 33, 38, 36, 41, 37, 44, 40, 46];
 
 // ----- Atendimento -----
@@ -239,7 +239,11 @@ const RECEITA_MESES_FECHADOS: ReceitaMes[] = [
   { mes: "Set", valor: 27500 },
 ];
 
-/** Outubro, novembro e dezembro saem das mesmas linhas dos cards (anterior de "Mês passado", "Mês passado" e "Este mês"), para o gráfico bater com eles. */
+/**
+ * Outubro, novembro e dezembro saem das mesmas linhas dos cards (anterior de "Mês passado", "Mês passado"
+ * e "Este mês"). É um artifício da demonstração, para a tela não mostrar dois números para o mesmo mês:
+ * com dado real o gráfico é por data de fechamento e os cards são por coorte, e os valores podem diferir.
+ */
 export function receita12Meses(): ReceitaMes[] {
   const doPeriodo = (c: ChavePeriodo) => receita(somar(linhasDoPeriodo(c).atual));
   const outubro = receita(somar(linhasDoPeriodo("mesPassado").anterior));
@@ -309,6 +313,13 @@ export function cursosDoPeriodo(fator: number): CursosResumo {
  * consomem as peças direto (para reagir ao filtro de canal); esta função existe para o compilador
  * garantir que o mock cobre `DadosDashboard` e para servir de exemplo de resposta ao Saleswork.
  */
+/** "dd/mm/aaaa até dd/mm/aaaa" (ou um dia só) → início e fim em ISO. */
+function limites(intervalo: string): { inicio: string; fim: string } {
+  const iso = (d: string) => d.split("/").reverse().join("-");
+  const [de, ate = de] = intervalo.split(" até ");
+  return { inicio: iso(de), fim: iso(ate) };
+}
+
 export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
   const p = PERIODOS.find((x) => x.chave === chave)!;
   const { atual, anterior, fator } = linhasDoPeriodo(chave);
@@ -318,6 +329,7 @@ export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
     dataReferencia: HOJE,
     linhas: atual,
     linhasAnteriores: anterior,
+    // Série fixa de demonstração; no real, um ponto por dia do período.
     tendenciaLeads: TENDENCIA_LEADS,
     atendimento: {
       respostaMediaMin: ATENDIMENTO_BASE.respostaMediaMin,
@@ -337,6 +349,7 @@ export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
     cursos: cursosDoPeriodo(fator),
     receitaMensal: receita12Meses(),
     custosFixos: CUSTOS_FIXOS_PADRAO,
+    ...limites(p.intervalo),
     dias: p.dias,
     metas: METAS_PADRAO,
   };

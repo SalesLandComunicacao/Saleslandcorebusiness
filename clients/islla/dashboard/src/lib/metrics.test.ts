@@ -310,4 +310,9 @@ describe("ratearCustos", () => {
     expect(ratearCustos(2600, 1)).toBe(86.67);
     expect(ratearCustos(0, 30)).toBe(0);
   });
+  it("mês cheio nunca passa do custo mensal quando se informam os dias reais do mês", () => {
+    expect(ratearCustos(2600, 31, 31)).toBe(2600);
+    expect(ratearCustos(2600, 28, 28)).toBe(2600);
+    expect(ratearCustos(2600, 9, 31)).toBe(754.84);
+  });
 });
