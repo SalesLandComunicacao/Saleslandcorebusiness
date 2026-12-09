@@ -7,6 +7,7 @@
 import { receita, somar } from "./metrics";
 import type {
   Atendimento,
+  DadosDashboard,
   Custo,
   CursosResumo,
   FollowupEtapa,
@@ -60,14 +61,14 @@ export const HOJE = "2026-12-09";
 
 export type ChavePeriodo = "hoje" | "7d" | "14d" | "30d" | "mes" | "mesPassado" | "90d";
 
-export const PERIODOS: { chave: ChavePeriodo; rotulo: string; intervalo: string; fator: number; fatorAnterior: number }[] = [
-  { chave: "hoje", rotulo: "Hoje", intervalo: "09/12/2026", fator: 0.033, fatorAnterior: 0.03 },
-  { chave: "7d", rotulo: "7 dias", intervalo: "03/12/2026 até 09/12/2026", fator: 0.23, fatorAnterior: 0.25 },
-  { chave: "14d", rotulo: "14 dias", intervalo: "26/11/2026 até 09/12/2026", fator: 0.47, fatorAnterior: 0.44 },
-  { chave: "30d", rotulo: "30 dias", intervalo: "10/11/2026 até 09/12/2026", fator: 1, fatorAnterior: 0.9 },
-  { chave: "mes", rotulo: "Este mês", intervalo: "01/12/2026 até 09/12/2026", fator: 0.3, fatorAnterior: 0.28 },
-  { chave: "mesPassado", rotulo: "Mês passado", intervalo: "01/11/2026 até 30/11/2026", fator: 1.02, fatorAnterior: 0.88 },
-  { chave: "90d", rotulo: "90 dias", intervalo: "11/09/2026 até 09/12/2026", fator: 2.9, fatorAnterior: 2.5 },
+export const PERIODOS: { chave: ChavePeriodo; rotulo: string; intervalo: string; dias: number; fator: number; fatorAnterior: number }[] = [
+  { chave: "hoje", dias: 1, rotulo: "Hoje", intervalo: "09/12/2026", fator: 0.033, fatorAnterior: 0.03 },
+  { chave: "7d", dias: 7, rotulo: "7 dias", intervalo: "03/12/2026 até 09/12/2026", fator: 0.23, fatorAnterior: 0.25 },
+  { chave: "14d", dias: 14, rotulo: "14 dias", intervalo: "26/11/2026 até 09/12/2026", fator: 0.47, fatorAnterior: 0.44 },
+  { chave: "30d", dias: 30, rotulo: "30 dias", intervalo: "10/11/2026 até 09/12/2026", fator: 1, fatorAnterior: 0.9 },
+  { chave: "mes", dias: 9, rotulo: "Este mês", intervalo: "01/12/2026 até 09/12/2026", fator: 0.3, fatorAnterior: 0.28 },
+  { chave: "mesPassado", dias: 30, rotulo: "Mês passado", intervalo: "01/11/2026 até 30/11/2026", fator: 1.02, fatorAnterior: 0.88 },
+  { chave: "90d", dias: 90, rotulo: "90 dias", intervalo: "11/09/2026 até 09/12/2026", fator: 2.9, fatorAnterior: 2.5 },
 ];
 
 /** Reescala uma linha para outro período, mantendo o funil coerente. */
@@ -235,13 +236,14 @@ export const CURSOS_BASE: CursosResumo = {
 const RECEITA_MESES_FECHADOS: ReceitaMes[] = [
   { mes: "Jan", valor: 19800 }, { mes: "Fev", valor: 21400 }, { mes: "Mar", valor: 23900 }, { mes: "Abr", valor: 22600 },
   { mes: "Mai", valor: 25100 }, { mes: "Jun", valor: 24300 }, { mes: "Jul", valor: 26800 }, { mes: "Ago", valor: 28200 },
-  { mes: "Set", valor: 27500 }, { mes: "Out", valor: 29700 },
+  { mes: "Set", valor: 27500 },
 ];
 
-/** Novembro e dezembro saem das mesmas linhas dos cards ("Mês passado" e "Este mês"), para o gráfico bater com eles. */
+/** Outubro, novembro e dezembro saem das mesmas linhas dos cards (anterior de "Mês passado", "Mês passado" e "Este mês"), para o gráfico bater com eles. */
 export function receita12Meses(): ReceitaMes[] {
   const doPeriodo = (c: ChavePeriodo) => receita(somar(linhasDoPeriodo(c).atual));
-  return [...RECEITA_MESES_FECHADOS, { mes: "Nov", valor: doPeriodo("mesPassado") }, { mes: "Dez", valor: doPeriodo("mes") }];
+  const outubro = receita(somar(linhasDoPeriodo("mesPassado").anterior));
+  return [...RECEITA_MESES_FECHADOS, { mes: "Out", valor: outubro }, { mes: "Nov", valor: doPeriodo("mesPassado") }, { mes: "Dez", valor: doPeriodo("mes") }];
 }
 
 /** Escala contagens das listas auxiliares junto com o período. */
@@ -298,6 +300,44 @@ export function cursosDoPeriodo(fator: number): CursosResumo {
     funil,
     porCurso: CURSOS_BASE.porCurso.map((c, i) => ({ curso: c.curso, matriculas: matriculas[i], receita: (matriculas[i] * c.receita) / c.matriculas })),
     origens: CURSOS_BASE.origens.map((o, i) => ({ origem: o.origem, leads: leads[i] })),
-    cicloMedioDias: CURSOS_BASE.cicloMedioDias,
+    cicloMedioDias: funil[funil.length - 1].qtd > 0 ? CURSOS_BASE.cicloMedioDias : null,
+  };
+}
+
+/**
+ * O contrato completo para um período, montado a partir das peças acima. As telas da demonstração
+ * consomem as peças direto (para reagir ao filtro de canal); esta função existe para o compilador
+ * garantir que o mock cobre `DadosDashboard` e para servir de exemplo de resposta ao Saleswork.
+ */
+export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
+  const p = PERIODOS.find((x) => x.chave === chave)!;
+  const { atual, anterior, fator } = linhasDoPeriodo(chave);
+  const t = somar(atual);
+  return {
+    atualizadoEm: `${HOJE}T11:51:00-03:00`,
+    dataReferencia: HOJE,
+    linhas: atual,
+    linhasAnteriores: anterior,
+    tendenciaLeads: TENDENCIA_LEADS,
+    atendimento: {
+      respostaMediaMin: ATENDIMENTO_BASE.respostaMediaMin,
+      respostaMedianaMin: ATENDIMENTO_BASE.respostaMedianaMin,
+      agendadosPorOutros: Math.min(Math.round(ATENDIMENTO_BASE.agendadosPorOutros * fator), t.agendados),
+    },
+    followup: followupDoPeriodo(fator),
+    motivosPerda: escalar(MOTIVOS_PERDA_BASE, fator, ["qtd"]),
+    ...pacientesDoPeriodo(t),
+    carteira: CARTEIRA,
+    retencao: RETENCAO,
+    pacienteModelo: {
+      ...PACIENTE_MODELO_BASE,
+      contatos: Math.round(PACIENTE_MODELO_BASE.contatos * fator),
+      agendados: Math.round(PACIENTE_MODELO_BASE.agendados * fator),
+    },
+    cursos: cursosDoPeriodo(fator),
+    receitaMensal: receita12Meses(),
+    custosFixos: CUSTOS_FIXOS_PADRAO,
+    dias: p.dias,
+    metas: METAS_PADRAO,
   };
 }

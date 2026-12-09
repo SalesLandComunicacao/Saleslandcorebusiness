@@ -1,23 +1,24 @@
 "use client";
 
 import { reais, reaisCentavos, vezes } from "@/lib/format";
-import { cplq, receita, roas, roi, soPago, somar, statusMeta } from "@/lib/metrics";
+import { cplq, ratearCustos, receita, roas, roi, soPago, somar, statusMeta } from "@/lib/metrics";
 import { receita12Meses } from "@/lib/mock";
 import type { Custo, LinhaOrigem, Metas } from "@/lib/types";
 import { ROTULO_META } from "./KpiCards";
 import { botaoSecundario, Painel, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
 /** `linhas` segue o filtro de canal; `linhasTodas` não, e é a base do ROI (os custos fixos são da operação inteira). */
-type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
+type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; dias: number; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
 
 const campo = "num min-h-11 w-28 rounded-lg border border-line bg-white px-2 text-right text-sm text-espresso";
 const COR_STATUS = { ok: "text-pos", limite: "text-amber-text", acima: "text-neg" } as const;
 const numero = (v: string) => Math.max(0, Number(v) || 0);
 
-export function Financeiro({ linhas, linhasTodas, custos, setCustos, metas, setMetas }: Props) {
+export function Financeiro({ linhas, linhasTodas, dias, custos, setCustos, metas, setMetas }: Props) {
   const t = somar(linhas);
   const tTodas = somar(linhasTodas);
-  const fixos = custos.reduce((s, c) => s + c.valor, 0);
+  const fixosMes = custos.reduce((s, c) => s + c.valor, 0);
+  const fixos = ratearCustos(fixosMes, dias);
   const meses = receita12Meses();
   const max = Math.max(...meses.map((m) => m.valor), 1);
   const custo = cplq(linhas);
@@ -40,10 +41,10 @@ export function Financeiro({ linhas, linhasTodas, custos, setCustos, metas, setM
             <div className="rounded-xl bg-espresso p-4 text-champagne-light">
               <p className="text-xs">ROI · retorno sobre tudo</p>
               <p className="num mt-1 text-3xl font-bold text-champagne">{vezes(roi(linhasTodas, fixos))}</p>
-              <p className="num mt-2 text-[11px] opacity-90">Receita total {reais(receita(tTodas))} ÷ (anúncio {reaisCentavos(tTodas.investimento)} + custos fixos {reais(fixos)})</p>
+              <p className="num mt-2 text-[11px] opacity-90">Receita total {reais(receita(tTodas))} ÷ (anúncio {reaisCentavos(tTodas.investimento)} + custos fixos do período {reais(fixos)})</p>
             </div>
           </div>
-          <p className="mt-3 text-[11px] text-muted">O ROI ignora o filtro de canal. Os custos fixos são mensais e entram inteiros, qualquer que seja o período selecionado; no Saleswork, ratear pelos dias do período.</p>
+          <p className="mt-3 text-[11px] text-muted">O ROI ignora o filtro de canal. Os custos fixos mensais ({reais(fixosMes)}) entram na proporção dos {dias} {dias === 1 ? "dia" : "dias"} do período.</p>
         </Painel>
 
         <Painel titulo="Metas" sub="Valores usados nos medidores da Visão Geral.">
@@ -92,7 +93,7 @@ export function Financeiro({ linhas, linhasTodas, custos, setCustos, metas, setM
             <button type="button" onClick={() => setCustos([...custos, { descricao: "", valor: 0 }])} className={botaoSecundario}>
               + Adicionar custo
             </button>
-            <p className="text-sm">Total: <strong className="num">{reais(fixos)}</strong></p>
+            <p className="text-sm">Total por mês: <strong className="num">{reais(fixosMes)}</strong></p>
           </div>
         </Painel>
 

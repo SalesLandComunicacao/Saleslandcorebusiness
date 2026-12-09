@@ -40,7 +40,7 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
       <h2 className={tituloAba}>Pacientes</h2>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Numero rotulo="Taxa de renovação no prazo" valor={pct(dividir(RETENCAO.renovaram, RETENCAO.ciclosVencidos))} nota={`${RETENCAO.renovaram} de ${RETENCAO.ciclosVencidos} ciclos vencidos`} />
+        <Numero rotulo="Taxa de renovação no prazo" valor={pct(dividir(RETENCAO.renovaram, RETENCAO.ciclosVencidos))} nota={`${RETENCAO.renovaram} de ${RETENCAO.ciclosVencidos} ciclos vencidos em 12 meses, renovados em até 30 dias`} />
         <Numero rotulo="Pacientes com 2+ procedimentos" valor={pct(dividir(RETENCAO.comDoisOuMais, RETENCAO.pacientesAtivos))} nota={`${RETENCAO.comDoisOuMais} de ${RETENCAO.pacientesAtivos} pacientes`} />
         {verReceita && <Numero rotulo="LTV médio por paciente" valor={reais(RETENCAO.ltvMedio)} nota="Soma dos protocolos do mesmo contato" />}
         <Numero rotulo="Renovações nos próximos 30 dias" valor={inteiro(carteira.filter((p) => p.faixa === "30").length)} nota="Carteira abaixo" />
@@ -70,7 +70,7 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
         <h4 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-[0.06em] text-muted">Quem chamar primeiro</h4>
         <ul className="grid gap-2 md:grid-cols-2">
           {carteira.slice(0, 8).map((p) => (
-            <li key={p.contatoId} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white/60 px-3 py-2 text-sm">
+            <li key={`${p.contatoId}-${p.ciclo}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white/60 px-3 py-2 text-sm">
               <span>
                 <span className="font-semibold">{p.nome}</span>
                 <span className="block text-xs text-muted">{p.procedimento} · feito em {dataBR(p.data)}</span>

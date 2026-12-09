@@ -18,6 +18,7 @@ type Card = {
 };
 
 function Sparkline({ pontos }: { pontos: number[] }) {
+  if (pontos.length < 2) return null;
   const max = Math.max(...pontos);
   const min = Math.min(...pontos);
   const d = pontos

@@ -11,6 +11,7 @@ import {
   noShow,
   receita,
   roas,
+  ratearCustos,
   roi,
   showUp,
   somar,
@@ -299,5 +300,14 @@ describe("distribuir", () => {
   });
   it("devolve zeros quando não há peso", () => {
     expect(distribuir(5, [0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe("ratearCustos", () => {
+  it("entra na proporção dos dias, com o mês valendo 30", () => {
+    expect(ratearCustos(2600, 30)).toBe(2600);
+    expect(ratearCustos(2600, 90)).toBe(7800);
+    expect(ratearCustos(2600, 1)).toBe(86.67);
+    expect(ratearCustos(0, 30)).toBe(0);
   });
 });

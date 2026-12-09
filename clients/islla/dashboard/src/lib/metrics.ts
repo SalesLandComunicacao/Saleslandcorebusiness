@@ -72,6 +72,14 @@ export function roi(linhas: LinhaOrigem[], custosFixos: number): number | null {
   return dividir(receita(t), t.investimento + custosFixos);
 }
 
+/**
+ * Parte dos custos fixos mensais que cabe ao período. Aqui o mês vale 30 dias; no Saleswork,
+ * ratear pelos dias reais de cada mês que o período cobre.
+ */
+export function ratearCustos(custoMensal: number, dias: number): number {
+  return Math.round(((custoMensal * dias) / 30) * 100) / 100;
+}
+
 export function noShow(t: Pick<Totais, "faltas" | "compareceram">): number | null {
   return dividir(t.faltas, t.faltas + t.compareceram);
 }

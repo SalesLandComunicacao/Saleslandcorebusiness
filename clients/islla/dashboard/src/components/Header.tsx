@@ -26,6 +26,8 @@ type Props = {
   setPeriodo: (p: ChavePeriodo) => void;
   comparar: boolean;
   setComparar: (c: boolean) => void;
+  /** A comparação só afeta os cards da Visão Geral. */
+  mostrarComparar: boolean;
   /** O filtro de canal só afeta a Visão Geral e o Financeiro. */
   mostrarCanal: boolean;
   canal: FiltroCanal;
@@ -118,14 +120,14 @@ export function Header(p: Props) {
             <option value="pago">Só pago</option>
             <option value="organico">Só orgânico</option>
           </select>}
-          <button
+          {p.mostrarComparar && <button
             type="button"
             aria-pressed={p.comparar}
             onClick={() => p.setComparar(!p.comparar)}
             className={`min-h-11 rounded-lg border px-3 text-[13px] ${p.comparar ? "border-espresso bg-espresso text-champagne-light" : "border-line bg-white/70 text-espresso"}`}
           >
             Comparar com período anterior
-          </button>
+          </button>}
         </div>
       </div>
     </header>

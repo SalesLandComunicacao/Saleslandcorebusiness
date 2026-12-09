@@ -93,11 +93,15 @@ function Atendimento({ linhas, fator, papel, metaResposta }: { linhas: LinhaOrig
   const voltaram = fu.reduce((s, f) => s + f.voltaram, 0);
   const recuperado = fu.reduce((s, f) => s + f.receita, 0);
   const outros = Math.min(Math.round(ATENDIMENTO_BASE.agendadosPorOutros * fator), t.agendados);
-  const dentro = ATENDIMENTO_BASE.respostaMediaMin <= metaResposta;
+  const { respostaMediaMin: media, respostaMedianaMin: mediana } = ATENDIMENTO_BASE;
+  const min = (n: number | null) => (n === null ? "—" : n.toLocaleString("pt-BR"));
+  // Meta zerada = sem meta, como no CPLQ.
+  const temMeta = metaResposta > 0 && media !== null;
+  const tempo = media === null ? "sem repasse no período" : `${min(media)} min (mediana ${min(mediana)})`;
   const itens = [
     { rotulo: "Qualificados pela I.A", valor: `${inteiro(t.qualificados)} leads (${pct(dividir(t.qualificados, t.atendimentoIA))} dos que responderam)` },
     { rotulo: "Agendamentos pela Madu", valor: `${inteiro(t.agendados - outros)} de ${inteiro(t.agendados)}` },
-    { rotulo: "Tempo médio de resposta (Madu)", valor: `${ATENDIMENTO_BASE.respostaMediaMin.toLocaleString("pt-BR")} min (mediana ${ATENDIMENTO_BASE.respostaMedianaMin.toLocaleString("pt-BR")}) · meta: até ${metaResposta} min`, tom: dentro ? "text-pos" : "text-neg" },
+    { rotulo: "Tempo médio de resposta (Madu)", valor: temMeta ? `${tempo} · meta: até ${metaResposta} min` : tempo, tom: temMeta ? (media! <= metaResposta ? "text-pos" : "text-neg") : undefined },
     { rotulo: "Recuperados pelo follow-up", valor: podeVer(papel, "receita") ? `${inteiro(voltaram)} contatos | ${reais(recuperado)}` : `${inteiro(voltaram)} contatos` },
   ];
   return (

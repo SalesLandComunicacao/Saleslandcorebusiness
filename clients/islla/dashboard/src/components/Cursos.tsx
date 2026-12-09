@@ -53,7 +53,7 @@ export function Cursos({ fator, papel }: { fator: number; papel: Papel }) {
               </tbody>
             </table>
             <p className="mt-4 text-sm">
-              Ciclo médio até a matrícula: <strong className="num">{cicloMedioDias} dias</strong>
+              Ciclo médio até a matrícula: <strong className="num">{cicloMedioDias === null ? "sem matrícula no período" : `${cicloMedioDias} dias`}</strong>
             </p>
             <p className="mt-1 text-[11px] text-muted">Etapas e valores dos cursos são provisórios, até a clínica confirmar.</p>
           </Painel>

@@ -25,6 +25,8 @@ npm run lint && npm run typecheck && npm run build
 - **Permissões:** o seletor "Ver como" só mostra o que cada perfil enxerga; neste front todos os dados chegam ao navegador. No Saleswork a API não pode enviar receita, CPLQ, ROAS, investimento nem custos ao perfil Atendimento: o filtro é no servidor.
 - **Listas auxiliares:** procedimentos, queixas e "primeira vez" são repartidos a partir dos totais dos cards; motivos de perda, follow-up e cursos têm base própria no mock. Com dado real, cada uma é uma consulta própria, com a forma descrita em `DadosDashboard`.
 - **Regra de contagem do funil:** por coorte (leads que entraram no período e até onde chegaram), descrita no topo de `types.ts`. É o que mantém o funil decrescente. Se a decisão for contar por evento, o funil e os tooltips precisam mudar.
+- **Custos fixos:** o contrato entrega o valor mensal cheio; o rateio pelos dias do período é feito por `ratearCustos` (mês de 30 dias na demonstração; no real, dias de cada mês).
+- **`dadosDoPeriodo` em `mock.ts`:** monta o `DadosDashboard` inteiro e serve de exemplo de resposta. As telas ainda leem as peças do mock direto; ao portar, trocar por uma única consulta.
 - **Minigráfico do card de leads:** série fixa; no real, leads por dia do período.
 - **Gargalo:** menor passagem com base de pelo menos 20 oportunidades e abaixo de 70% (`LIMITE_GARGALO`). O limite é uma proposta; ajustar com o Ives.
 - **Atualizar:** só troca o horário; no Saleswork dispara a reconciliação com o GHL.

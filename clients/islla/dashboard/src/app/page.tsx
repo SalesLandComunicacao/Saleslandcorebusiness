@@ -9,7 +9,7 @@ import { VisaoGeral } from "@/components/VisaoGeral";
 import { Watermarks } from "@/components/Watermarks";
 import { somar } from "@/lib/metrics";
 import { podeVer } from "@/lib/permissoes";
-import { CUSTOS_FIXOS_PADRAO, linhasDoPeriodo, METAS_PADRAO, type ChavePeriodo } from "@/lib/mock";
+import { CUSTOS_FIXOS_PADRAO, linhasDoPeriodo, METAS_PADRAO, PERIODOS, type ChavePeriodo } from "@/lib/mock";
 import type { Aba, Custo, FiltroCanal, Metas, Papel } from "@/lib/types";
 
 const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Fortaleza" });
@@ -31,7 +31,8 @@ export default function Dashboard() {
     const todos = somar(atual).leads;
     // As listas auxiliares da Visão Geral não têm canal; acompanham a fatia de leads do filtro.
     const fatorCanal = todos === 0 ? 0 : fator * (somar(linhas).leads / todos);
-    return { linhas, linhasTodas: atual, anteriores: filtrar(anterior), fator, fatorCanal, totaisTodos: somar(atual) };
+    const dias = PERIODOS.find((p) => p.chave === periodo)!.dias;
+    return { dias, linhas, linhasTodas: atual, anteriores: filtrar(anterior), fator, fatorCanal, totaisTodos: somar(atual) };
   }, [periodo, canal]);
 
   // Quem não é admin nunca fica na aba Financeiro, mesmo que ela estivesse aberta ao trocar de perfil.
@@ -47,6 +48,7 @@ export default function Dashboard() {
         setPeriodo={setPeriodo}
         comparar={comparar}
         setComparar={setComparar}
+        mostrarComparar={abaVisivel === "visao"}
         mostrarCanal={abaVisivel === "visao" || abaVisivel === "financeiro"}
         canal={canal}
         setCanal={setCanal}
@@ -59,7 +61,7 @@ export default function Dashboard() {
         {abaVisivel === "visao" && <VisaoGeral linhas={dados.linhas} anteriores={dados.anteriores} fator={dados.fatorCanal} comparar={comparar} papel={papel} metas={metas} />}
         {abaVisivel === "pacientes" && <Pacientes totais={dados.totaisTodos} fator={dados.fator} papel={papel} />}
         {abaVisivel === "cursos" && <Cursos fator={dados.fator} papel={papel} />}
-        {abaVisivel === "financeiro" && <Financeiro linhas={dados.linhas} linhasTodas={dados.linhasTodas} custos={custos} setCustos={setCustos} metas={metas} setMetas={setMetas} />}
+        {abaVisivel === "financeiro" && <Financeiro linhas={dados.linhas} linhasTodas={dados.linhasTodas} dias={dados.dias} custos={custos} setCustos={setCustos} metas={metas} setMetas={setMetas} />}
         <footer className="mt-10 border-t border-line pt-4 text-xs text-muted">
           Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” só demonstra o que cada pessoa enxerga; o bloqueio de verdade é feito no servidor do Saleswork. Front de referência · Sales Land.
         </footer>
