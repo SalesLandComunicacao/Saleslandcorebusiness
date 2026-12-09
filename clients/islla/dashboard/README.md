@@ -32,6 +32,10 @@ npm run lint && npm run typecheck && npm run build
 - **Carteira de renovação:** cada paciente deve abrir o card no CRM.
 - **Logo:** monograma provisório, até a clínica enviar o arquivo.
 
-## Decisões a confirmar com o Ives
-- Meta inicial de CPLQ: R$ 10 (mockup) ou R$ 30 (reunião de 24/11).
+## Decisões do Ives (09/12)
+- Meta inicial de CPLQ: R$ 30 (editável na aba Financeiro).
+- Funil de atendimento com 9 etapas.
+
+## A confirmar
 - Etapas e valores do pipeline Cursos.
+- Limite do gargalo (70%).

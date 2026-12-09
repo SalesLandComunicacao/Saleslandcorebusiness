@@ -110,8 +110,8 @@ export function linhasDoPeriodo(chave: ChavePeriodo): { atual: LinhaOrigem[]; an
   };
 }
 
-/** Metas editáveis pelo admin. CPLQ: R$ 10 veio do mockup; na reunião falou-se em R$ 30 (confirmar). */
-export const METAS_PADRAO = { cplq: 10, respostaMin: 5 };
+/** Metas editáveis pelo admin. CPLQ abaixo de R$ 30: definido pelo Ives em 09/12 (mesmo valor da reunião de 24/11). */
+export const METAS_PADRAO = { cplq: 30, respostaMin: 5 };
 
 export const CUSTOS_FIXOS_PADRAO = [
   { descricao: "CRM Sales Clinic", valor: 600 },

@@ -29,9 +29,11 @@ Alternativas descartadas: HTML estático único (não vira componente no Saleswo
 
 Verificação visual: build + captura no Playwright (desktop e iPad).
 
-## Decisões assumidas (aguardam confirmação do Ives)
+## Decisões (confirmadas pelo Ives em 09/12)
 - Funil com 9 nós (o mockup tinha 7, sem Negociação de consulta nem Confirmado).
-- Meta de CPLQ inicial de R$ 10 (valor do mockup; na reunião foi R$ 30). É editável na aba Financeiro.
+- Meta de CPLQ inicial de R$ 30, editável na aba Financeiro.
+
+## Decisões assumidas
 - Rótulo "Qualificados" sem a palavra "Triagem".
 - Logo: monograma provisório até a clínica enviar o arquivo.
 
