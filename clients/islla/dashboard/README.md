@@ -37,6 +37,7 @@ Convenções do CRM das quais o cálculo depende:
 - Pós-venda sem lead de origem (paciente antigo que voltou direto, ou lead criado mais de 90 dias antes do período) fica fora do funil e da receita dos cards; o dashboard avisa quantos são e quanto somam.
 - Lead = oportunidade que está ou já esteve no Atendimento, ou que está no Follow-up. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
 - O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
+  Use um modelo só: se a oportunidade for movida e a automação também criar uma nova, as duas com valor, a receita conta em dobro.
 
 ## O que a API do SalesWork ainda não entrega
 A v1 não tem agendamentos nem campos personalizados. Esses blocos aparecem como "Ainda não disponível":
@@ -77,7 +78,8 @@ Quando a API passar a enviar esses dados, basta preencher os campos corresponden
 - **Sem teste contra a API real:** ainda não existe chave para este cliente. A integração foi conferida
   com testes e com uma API simulada que segue a documentação. Validar os números com a primeira chave.
 - **Metas e custos fixos** não existem na API: o admin ajusta na aba Financeiro e o navegador guarda
-  (não sincroniza entre aparelhos). Meta inicial de CPLQ: R$ 30.
+  até a sessão terminar (ao sair, ao vencer os 7 dias ou ao entrar outro perfil, é preciso redigitar; não sincroniza entre aparelhos).
+- **Guarda de 5 minutos e limite de uma coleta por minuto** ficam na memória de cada instância do servidor: com mais de uma instância, o Atualizar pode levar até 5 minutos para aparecer. Meta inicial de CPLQ: R$ 30.
 - **Receita mensal (12 meses):** usa a série `trend` do `/resumo` do SalesWork (com `base=movimento`), pelas regras de lá. Conferir com a primeira chave se ela agrupa pela data do fechamento.
 - **Anúncios de curso:** todo o investimento da Meta entra no CPLQ e no ROAS de pacientes, mesmo o de campanhas de curso (os leads delas vão para a aba Cursos). Se houver campanha de curso, separar por nome de campanha.
 - **Follow-up:** "fecharam" só enxerga leads criados até 90 dias antes do início do período.

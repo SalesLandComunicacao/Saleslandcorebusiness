@@ -87,7 +87,7 @@ export default function Dashboard() {
   if (semSessao) {
     // Sem sessão, nada do que estava na tela continua valendo (pode ser de outro perfil).
     if (ultima) setUltima(null);
-    return (<><Watermarks /><Login onEntrar={recarregar} /></>);
+    return (<><Watermarks /><Login onEntrar={() => { setAjustes({}); recarregar(); }} /></>);
   }
 
   const papel: Papel = resposta?.papel ?? "atendimento";
@@ -127,7 +127,12 @@ export default function Dashboard() {
 
   async function sair() {
     // Sem rede o cookie pode ficar, mas o aparelho é limpo de qualquer jeito.
-    await fetch("/api/logout", { method: "POST" }).catch(() => undefined);
+    const r = await fetch("/api/logout", { method: "POST" }).catch(() => null);
+    if (r && !r.ok) {
+      // O servidor recusou: a sessão continua aberta, então nada é apagado.
+      setNota({ texto: "Não foi possível sair agora. Tente de novo.", versao });
+      return;
+    }
     // Custos e metas não ficam no aparelho depois de sair (ele pode ser dividido com a equipe).
     try {
       window.localStorage.removeItem(CHAVE_AJUSTES);

@@ -71,6 +71,8 @@ export function tentarLogin(origem: string, agora: number = Date.now()): boolean
   // Mapa cheio: sai só o que já venceu. Bloqueio em vigor nunca é apagado por excesso de origens.
   if (tentativas.size > 5000) for (const [o, v] of tentativas) if (agora - v.ultima >= JANELA_MS) tentativas.delete(o);
   const t = tentativas.get(origem);
+  // Ainda cheio só com bloqueios e contagens em vigor: origem nova é recusada, o mapa não cresce.
+  if (!t && tentativas.size > 5000) return false;
   const n = t && agora - t.ultima < JANELA_MS ? t.n + 1 : 1;
   tentativas.set(origem, { n, ultima: agora });
   return n <= MAX_TENTATIVAS;

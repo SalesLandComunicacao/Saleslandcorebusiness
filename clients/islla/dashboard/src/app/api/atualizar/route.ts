@@ -13,6 +13,7 @@ export async function POST(pedido: Request) {
   try {
     return Response.json({ ok: true, concluida: await pedirAtualizacao() });
   } catch (e) {
+    if (!(e instanceof ErroSaleswork)) console.error("Falha ao pedir a atualização", e);
     return erro(502, e instanceof ErroSaleswork ? e.codigo : "erro_interno", e instanceof ErroSaleswork && admin ? e.message : "Não foi possível pedir a atualização.");
   }
 }

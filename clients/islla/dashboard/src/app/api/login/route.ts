@@ -13,7 +13,7 @@ export async function POST(pedido: Request) {
   // Conta a tentativa antes de qualquer espera: pedidos simultâneos não furam o limite.
   if (!tentarLogin(origem)) return erro(429, "muitas_tentativas", "Muitas tentativas. Aguarde 15 minutos e tente de novo.");
   const corpo = (await pedido.json().catch(() => null)) as { senha?: unknown } | null;
-  const papel = typeof corpo?.senha === "string" ? papelDaSenha(corpo.senha, senhas) : null;
+  const papel = typeof corpo?.senha === "string" ? papelDaSenha(corpo.senha.trim(), senhas) : null;
   if (!papel) {
     await new Promise((r) => setTimeout(r, 800));
     return erro(401, "senha_incorreta", "Senha incorreta.");

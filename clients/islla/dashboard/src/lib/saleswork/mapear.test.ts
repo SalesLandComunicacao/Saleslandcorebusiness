@@ -148,6 +148,26 @@ describe("casos de borda da coorte", () => {
     const a = analisar(PIPELINES, [op("aluna", "A", "a2")], historico);
     expect(followupDoIntervalo(a, historico, NOV).reduce((n, e) => n + e.voltaram, 0)).toBe(0);
   });
+  it("quem volta duas vezes no intervalo não perde o fechamento feito depois da primeira volta", () => {
+    const oportunidades = [
+      op("l", "A", "a6", { contatoId: "c", criadaEm: "2026-10-01T15:00:00.000Z" }),
+      op("pv1", "P", "p1", { contatoId: "c", valor: 5000, status: "won", criadaEm: "2026-11-04T15:00:00.000Z", etapaMudouEm: "2026-11-05T15:00:00.000Z" }),
+      op("pv2", "A", "a2", { contatoId: "c", valor: 0, criadaEm: "2026-11-08T15:00:00.000Z" }),
+    ];
+    const historico = [
+      ev("l", "A", "a2", "f2", "2026-11-02T15:00:00.000Z"),
+      ev("pv2", "F", "f5", "p0", "2026-11-10T15:00:00.000Z"),
+      ev("pv2", "A", "a2", "f5", "2026-11-20T15:00:00.000Z"),
+    ];
+    const a = analisar(PIPELINES, oportunidades, historico);
+    expect(followupDoIntervalo(a, historico, NOV, oportunidades)[5]).toMatchObject({ etapa: "Reciclo", voltaram: 1, fecharam: 1, receita: 5000 });
+  });
+  it("oportunidade hoje em Cursos, sem evento de entrada, não conta como recuperada", () => {
+    const oportunidades = [op("aluna", "C", "c0")];
+    const historico = [ev("aluna", "A", "a2", "f5", "2026-11-13T15:00:00.000Z")];
+    const a = analisar(PIPELINES, oportunidades, historico);
+    expect(followupDoIntervalo(a, historico, NOV, oportunidades).reduce((n, e) => n + e.voltaram, 0)).toBe(0);
+  });
   it("compara datas pelo instante, não pelo texto", () => {
     const t = linhasDe([op("lead", "A", "a6", { contatoId: "c", criadaEm: "2026-11-10T15:00:00Z" }), op("pv", "P", "p1", { contatoId: "c", valor: 1000, criadaEm: "2026-11-10T15:00:00.000Z" })]);
     expect(t.protocolos).toBe(1);

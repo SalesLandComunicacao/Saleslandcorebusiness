@@ -28,7 +28,9 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   // A janela recua pelo menos 90 dias: quem volta do follow-up no período pode ter entrado bem antes,
   // e sem a oportunidade dele não dá para saber se fechou.
   const recuo = somarDias(atual.inicio, -90);
-  const janela = { de: recuo < anterior.inicio ? recuo : anterior.inicio, ate: hoje };
+  // Um dia de folga no fim: se a API cortar as datas em UTC, o que foi criado depois das 21h locais
+  // ainda vem. O recorte de verdade é feito aqui, pelo dia local de cada registro.
+  const janela = { de: recuo < anterior.inicio ? recuo : anterior.inicio, ate: somarDias(hoje, 1) };
 
   const meta = async (i: { inicio: string; fim: string }, avisar: boolean) => {
     const r = await sw<{ dados: SwMetaLinha[]; avisos?: string[] }>(chave, "/meta", { de: i.inicio, ate: i.fim, nivel: "campanha", agrupar: "total" });
@@ -60,7 +62,7 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   const analise = analisar(pipelines.dados, ops, eventos);
   avisos.push(...analise.estrutura.avisos);
   const semValor = protocolosSemValor(analise, atual);
-  if (semValor > 0) avisos.push(`${semValor} protocolo(s) fechado(s) no período estão sem valor na oportunidade: a receita deles não entra. O valor precisa estar no campo de valor da oportunidade, no Pós-venda.`);
+  if (semValor > 0) avisos.push(`${semValor} protocolo(s) fechado(s) de leads criados no período estão sem valor na oportunidade: a receita deles não entra. O valor precisa estar no campo de valor da oportunidade, no Pós-venda.`);
   const orfas = posvendaSemOrigem(analise, atual);
   if (orfas.qtd > 0) avisos.push(`${orfas.qtd} oportunidade(s) do Pós-venda criadas no período não têm lead de origem (R$ ${orfas.valor.toLocaleString("pt-BR")}): ficam fora do funil e da receita. É o caso de paciente antigo que voltou direto, de lead criado antes da janela lida (90 dias antes do período) ou de histórico de etapas incompleto.`);
   const tendencia: ReceitaMes[] = (resumo?.resumo?.trend ?? []).slice(-12).map((m) => ({ mes: mesCurto(m.month), valor: m.value ?? 0 }));
@@ -76,7 +78,7 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
     linhasAnteriores: linhasDoIntervalo(analise, anterior, metas[1]),
     tendenciaLeads: tendenciaDeLeads(analise, atual),
     atendimento: { respostaMediaMin: null, respostaMedianaMin: null, agendadosPorOutros: 0 },
-    followup: followupDoIntervalo(analise, eventos, atual),
+    followup: followupDoIntervalo(analise, eventos, atual, ops),
     motivosPerda: [],
     procedimentos: [],
     queixas: [],
