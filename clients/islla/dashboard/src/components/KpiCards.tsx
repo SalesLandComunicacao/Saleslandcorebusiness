@@ -81,7 +81,7 @@ export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq, tenden
   ];
 
   if (podeVer(papel, "receita")) {
-    cards.push({ titulo: "Receita faturada", valor: reais(receita(t)), delta: delta(receita(t), receita(a)), rodape: `Em orçamento: ${reais(t.orcamentoAberto)}`, info: "Dos leads do período: valor dos protocolos fechados + consultas de R$ 250 pagas e não abatidas. Em orçamento = soma dos orçamentos ainda abertos desses leads." });
+    cards.push({ titulo: "Receita faturada", valor: reais(receita(t)), delta: delta(receita(t), receita(a)), rodape: `Em orçamento: ${reais(t.orcamentoAberto)}`, info: "Dos leads do período: valor dos protocolos fechados, mais as consultas de R$ 250 pagas e não abatidas quando esse dado estiver disponível. Em orçamento = soma dos orçamentos ainda abertos desses leads." });
   }
   if (podeVer(papel, "cplq")) {
     cards.push({ titulo: metaCplq > 0 ? `CPLQ · meta ${Number.isInteger(metaCplq) ? reais(metaCplq) : reaisCentavos(metaCplq)}` : "CPLQ · sem meta", valor: reaisCentavos(custo), detalhe: statusCplq ? ROTULO_META[statusCplq].texto : undefined, delta: delta(custo, cplq(anteriores)), menorMelhor: true, rodape: "Custo por lead qualificado", info: "Investimento em anúncio ÷ leads qualificados vindos de tráfego pago. A meta é editável na aba Financeiro.", extra: <Medidor valor={custo} meta={metaCplq} /> });

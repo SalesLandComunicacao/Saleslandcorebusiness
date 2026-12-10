@@ -22,6 +22,20 @@ export const erro = (status: number, codigo: string, mensagem: string) => Respon
 
 export function recusa(a: Acesso): Response | null {
   if (a.tipo === "sem-login") return erro(401, "sem_login", "Entre com a sua senha.");
-  if (a.tipo === "mal-configurado") return erro(503, "sem_senhas", "Defina DASH_SENHA_ADMIN e DASH_SENHA_EQUIPE (diferentes entre si) para liberar os dados reais.");
+  if (a.tipo === "mal-configurado") return erro(503, "sem_senhas", "Defina DASH_SENHA_ADMIN e DASH_SENHA_EQUIPE (diferentes entre si, com 12 caracteres ou mais) para liberar os dados reais.");
   return null;
+}
+
+/** Recusa POST vindo de outro site (CSRF): quando o navegador manda Origin, ele tem de ser o próprio host. */
+export function outraOrigem(pedido: Request): Response | null {
+  const origem = pedido.headers.get("origin");
+  if (!origem) return null;
+  const host = pedido.headers.get("x-forwarded-host") ?? pedido.headers.get("host");
+  let mesmo = false;
+  try {
+    mesmo = new URL(origem).host === host;
+  } catch {
+    mesmo = false;
+  }
+  return mesmo ? null : erro(403, "origem_invalida", "Pedido recusado.");
 }

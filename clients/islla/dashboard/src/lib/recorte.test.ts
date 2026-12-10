@@ -17,6 +17,8 @@ describe("recortarPorPapel", () => {
     expect(r.retencao?.ltvMedio).toBeNull();
     expect(r.receitaMensal).toEqual([]);
     expect(r.custosFixos).toEqual([]);
+    expect(r.metas.cplq).toBe(0);
+    expect(recortarPorPapel({ ...d, avisos: ["Meta não conectada"] }, "atendimento").avisos).toEqual([]);
     expect(texto).not.toContain(String(d.retencao?.ltvMedio));
     expect(r.linhas.map((l) => l.leads)).toEqual(d.linhas.map((l) => l.leads));
   });

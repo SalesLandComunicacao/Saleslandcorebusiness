@@ -5,10 +5,14 @@
 // - Pipelines chamados Atendimento, Follow-up, Pós-venda e Cursos (acentos e maiúsculas não importam).
 // - Atendimento com 7 etapas na ordem Recepção → … → Compareceu; Pós-venda com Paciente na 1ª posição
 //   e Protocolo fechado na 2ª (as seguintes são ciclos de renovação); Cursos com Matriculada por último.
-// - Lead = oportunidade que está ou já esteve no Atendimento (ou está no Follow-up). Quem está no
-//   pipeline Cursos conta só na aba Cursos.
+// - Lead = oportunidade que está ou já esteve no Atendimento (ou está no Follow-up sem ter passado
+//   pelo Pós-venda). Quem está ou já esteve no pipeline Cursos conta só na aba Cursos, mesmo que
+//   depois tenha sido movida (ex.: perdida e enviada ao Follow-up).
 // - O orçamento e o fechamento ficam na oportunidade de Pós-venda do mesmo contato (a mesma
-//   oportunidade movida, ou uma nova criada depois do lead). O valor dela é o orçamento/venda.
+//   oportunidade movida, ou uma nova criada depois do lead).
+// - O VALOR NATIVO da oportunidade de Pós-venda é o valor do orçamento e, depois, da venda. A API
+//   não envia campos personalizados: valor guardado só em campo personalizado não é lido.
+//   "Orçado" = está no Pós-venda com valor preenchido (ou já fechou).
 
 import { diaLocal, somarDias, type Intervalo } from "../periodos";
 import type { CursosResumo, FollowupEtapa, LinhaOrigem } from "../types";
@@ -58,9 +62,14 @@ export type Lead = {
   protocolo: boolean;
   receita: number;
   orcamentoAberto: number;
+  /** Fechou protocolo, mas a oportunidade está sem valor: a receita dele não aparece. */
+  semValor: boolean;
 };
 
-export type Analise = { estrutura: Estrutura; leads: Lead[]; porOportunidade: Map<string, SwEvento[]> };
+export type Analise = { estrutura: Estrutura; leads: Lead[]; porOportunidade: Map<string, SwEvento[]>; ehCurso: (op: SwOportunidade) => boolean };
+
+const instante = (iso: string) => Date.parse(iso);
+const dentro = (dia: string, i: Intervalo) => dia >= i.inicio && dia <= i.fim;
 
 export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[], historico: SwEvento[]): Analise {
   const estrutura = lerEstrutura(pipelines);
@@ -74,21 +83,27 @@ export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[
   const eventosDe = (op: SwOportunidade) => porOportunidade.get(op.id) ?? [];
   const ultimaAtendimento = atendimento ? atendimento.etapas.length - 1 : 0;
 
+  // Passou pelo pipeline Cursos em algum momento: é contato de curso, não lead de paciente.
+  const ehCurso = (op: SwOportunidade) => nivel(cursos, op, eventosDe(op)) >= 0;
+
   const leads: Lead[] = [];
   const porContato = new Map<string, Lead[]>();
   const porId = new Map<string, Lead>();
   for (const op of oportunidades) {
-    if (cursos && op.pipelineId === cursos.id) continue;
+    if (ehCurso(op)) continue;
     const n = nivel(atendimento, op, eventosDe(op));
-    const noFollowup = followup !== null && op.pipelineId === followup.id;
-    if (n < 0 && !noFollowup) continue;
-    const lead: Lead = { op, dia: diaLocal(op.criadaEm), nivel: Math.max(n, 0), orcado: false, protocolo: false, receita: 0, orcamentoAberto: 0 };
+    // No Follow-up sem histórico de Atendimento ainda é lead; mas não se veio do Pós-venda
+    // (orçamento perdido que foi para o Reciclo pertence ao lead original do contato).
+    const soFollowup = followup !== null && op.pipelineId === followup.id && nivel(posvenda, op, eventosDe(op)) < 0;
+    if (n < 0 && !soFollowup) continue;
+    const lead: Lead = { op, dia: diaLocal(op.criadaEm), nivel: Math.max(n, 0), orcado: false, protocolo: false, receita: 0, orcamentoAberto: 0, semValor: false };
     leads.push(lead);
     porId.set(op.id, lead);
     porContato.set(op.contatoId, [...(porContato.get(op.contatoId) ?? []), lead]);
   }
 
   for (const op of oportunidades) {
+    if (ehCurso(op)) continue;
     const n = nivel(posvenda, op, eventosDe(op));
     if (n < 0) continue;
     // Dono do pós-venda: a própria oportunidade, se ela veio do Atendimento; senão, o lead mais
@@ -96,23 +111,28 @@ export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[
     const dono =
       porId.get(op.id) ??
       (porContato.get(op.contatoId) ?? [])
-        .filter((l) => l.op.criadaEm <= op.criadaEm)
-        .sort((a, b) => (a.op.criadaEm < b.op.criadaEm ? 1 : -1))[0];
+        .filter((l) => instante(l.op.criadaEm) <= instante(op.criadaEm))
+        .sort((a, b) => instante(b.op.criadaEm) - instante(a.op.criadaEm))[0];
     if (!dono) continue;
     const valor = op.valor ?? 0;
-    dono.orcado = true;
+    // Chegou ao Pós-venda: compareceu, mesmo que o histórico do Atendimento esteja incompleto.
     dono.nivel = Math.max(dono.nivel, ultimaAtendimento);
     if (n >= 1 || op.status === "won") {
+      dono.orcado = true;
       dono.protocolo = true;
       dono.receita += valor;
-    } else if (op.status === "open") {
-      dono.orcamentoAberto += valor;
+      if (valor <= 0) dono.semValor = true;
+    } else if (valor > 0) {
+      // A oportunidade nasce em Paciente quando a pessoa comparece; só vira orçamento com valor.
+      dono.orcado = true;
+      if (op.status === "open") dono.orcamentoAberto += valor;
     }
   }
-  return { estrutura, leads, porOportunidade };
+  return { estrutura, leads, porOportunidade, ehCurso };
 }
 
-const dentro = (dia: string, i: Intervalo) => dia >= i.inicio && dia <= i.fim;
+/** Quantos protocolos fechados da coorte estão sem valor na oportunidade (a receita deles não aparece). */
+export const protocolosSemValor = (a: Analise, intervalo: Intervalo) => a.leads.filter((l) => l.semValor && dentro(l.dia, intervalo)).length;
 
 const LINHA_ZERADA = {
   investimento: 0, leads: 0, atendimentoIA: 0, qualificados: 0, negociacao: 0, agendados: 0, confirmados: 0,
@@ -171,17 +191,20 @@ export function followupDoIntervalo(a: Analise, historico: SwEvento[], intervalo
   if (!atendimento || !followup) return [];
   const leadDe = new Map(a.leads.map((l) => [l.op.id, l]));
   const etapas = followup.etapas.map((e) => ({ etapa: e.nome, voltaram: 0, fecharam: 0, receita: 0 }));
-  const contados = new Set<string>();
+  // Cada oportunidade conta uma vez no intervalo, na etapa de onde voltou por último: assim os
+  // totais (contatos recuperados e receita) não contam ninguém em dobro.
+  const ultimoRetorno = new Map<string, { de: number; em: number }>();
   for (const ev of historico) {
     if (!ev.mudouEtapa || !ev.etapaAnteriorId || !dentro(diaLocal(ev.ocorreuEm), intervalo)) continue;
     const de = followup.indice.get(ev.etapaAnteriorId);
     if (de === undefined || !atendimento.indice.has(ev.etapaId)) continue;
-    // Cada oportunidade conta uma vez por etapa de onde voltou.
-    const chave = `${ev.oportunidadeId}:${de}`;
-    if (contados.has(chave)) continue;
-    contados.add(chave);
+    const em = instante(ev.ocorreuEm);
+    const atual = ultimoRetorno.get(ev.oportunidadeId);
+    if (!atual || em > atual.em) ultimoRetorno.set(ev.oportunidadeId, { de, em });
+  }
+  for (const [id, { de }] of ultimoRetorno) {
     etapas[de].voltaram += 1;
-    const lead = leadDe.get(ev.oportunidadeId);
+    const lead = leadDe.get(id);
     if (lead?.protocolo) {
       etapas[de].fecharam += 1;
       etapas[de].receita += lead.receita;
@@ -190,7 +213,7 @@ export function followupDoIntervalo(a: Analise, historico: SwEvento[], intervalo
   return etapas;
 }
 
-/** Pipeline Cursos por coorte: oportunidades criadas no intervalo que estão nele, e até onde chegaram. */
+/** Pipeline Cursos por coorte: oportunidades criadas no intervalo que estão ou já estiveram nele, e até onde chegaram. */
 export function cursosDoIntervalo(a: Analise, oportunidades: SwOportunidade[], intervalo: Intervalo): CursosResumo {
   const t = a.estrutura.cursos;
   if (!t) return { funil: [], porCurso: [], origens: [], cicloMedioDias: null };
@@ -201,7 +224,7 @@ export function cursosDoIntervalo(a: Analise, oportunidades: SwOportunidade[], i
   let receita = 0;
   const ciclos: number[] = [];
   for (const op of oportunidades) {
-    if (op.pipelineId !== t.id || !dentro(diaLocal(op.criadaEm), intervalo)) continue;
+    if (!a.ehCurso(op) || !dentro(diaLocal(op.criadaEm), intervalo)) continue;
     const eventos = a.porOportunidade.get(op.id) ?? [];
     const matriculada = op.status === "won" || nivel(t, op, eventos) >= ultima;
     const n = matriculada ? ultima : Math.max(nivel(t, op, eventos), 0);

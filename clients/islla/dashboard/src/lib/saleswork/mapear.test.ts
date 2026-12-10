@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { somar } from "../metrics";
 import type { Intervalo } from "../periodos";
-import { analisar, cursosDoIntervalo, followupDoIntervalo, lerEstrutura, linhasDoIntervalo, tendenciaDeLeads } from "./mapear";
+import { analisar, cursosDoIntervalo, followupDoIntervalo, lerEstrutura, linhasDoIntervalo, protocolosSemValor, tendenciaDeLeads } from "./mapear";
 import type { SwEvento, SwOportunidade, SwPipeline } from "./tipos";
 
 const etapas = (prefixo: string, nomes: string[]) => nomes.map((nome, posicao) => ({ id: `${prefixo}${posicao}`, nome, posicao }));
@@ -87,7 +87,46 @@ describe("linhasDoIntervalo (funil por coorte)", () => {
   });
 });
 
+describe("casos de borda da coorte", () => {
+  const linhasDe = (oportunidades: SwOportunidade[], historico: SwEvento[] = []) => somar(linhasDoIntervalo(analisar(PIPELINES, oportunidades, historico), NOV, []));
+
+  it("no Pós-venda sem valor ainda não é orçado: compareceu, mas o orçamento não foi lançado", () => {
+    const t = linhasDe([op("veio", "A", "a6", { contatoId: "c" }), op("veio-pv", "P", "p0", { contatoId: "c", valor: null, criadaEm: "2026-11-11T15:00:00.000Z" })]);
+    expect([t.leads, t.compareceram, t.orcados, t.orcamentoAberto]).toEqual([1, 1, 0, 0]);
+  });
+  it("protocolo fechado sem valor conta como protocolo e é sinalizado", () => {
+    const a = analisar(PIPELINES, [op("fechou", "P", "p1", { valor: null })], [ev("fechou", "P", "p0", "a6")]);
+    const t = somar(linhasDoIntervalo(a, NOV, []));
+    expect([t.protocolos, t.receitaProtocolos]).toEqual([1, 0]);
+    expect(protocolosSemValor(a, NOV)).toBe(1);
+  });
+  it("orçamento perdido que foi para o Follow-up não vira lead novo e continua do lead original", () => {
+    const t = linhasDe(
+      [op("lead", "A", "a6", { contatoId: "c" }), op("pv", "F", "f5", { contatoId: "c", valor: 2000, status: "lost", criadaEm: "2026-11-12T15:00:00.000Z" })],
+      [ev("pv", "F", "f5", "p0")],
+    );
+    expect([t.leads, t.orcados, t.orcamentoAberto]).toEqual([1, 1, 0]);
+  });
+  it("aluna perdida que foi para o Follow-up continua fora do funil de pacientes e dentro do de Cursos", () => {
+    const oportunidades = [op("aluna", "F", "f5", { status: "lost" })];
+    const historico = [ev("aluna", "C", "c1", "a0"), ev("aluna", "F", "f5", "c1")];
+    const a = analisar(PIPELINES, oportunidades, historico);
+    expect(somar(linhasDoIntervalo(a, NOV, [])).leads).toBe(0);
+    expect(cursosDoIntervalo(a, oportunidades, NOV).funil.map((e) => e.qtd)).toEqual([1, 1, 0, 0]);
+  });
+  it("compara datas pelo instante, não pelo texto", () => {
+    const t = linhasDe([op("lead", "A", "a6", { contatoId: "c", criadaEm: "2026-11-10T15:00:00Z" }), op("pv", "P", "p1", { contatoId: "c", valor: 1000, criadaEm: "2026-11-10T15:00:00.000Z" })]);
+    expect(t.protocolos).toBe(1);
+  });
+});
+
 describe("followupDoIntervalo", () => {
+  it("quem volta duas vezes no intervalo conta uma vez, na última etapa de onde voltou", () => {
+    const oportunidades = [op("vaivem", "A", "a2")];
+    const historico = [ev("vaivem", "A", "a2", "f2", "2026-11-20T15:00:00.000Z"), ev("vaivem", "A", "a2", "f0", "2026-11-12T15:00:00.000Z")];
+    const fu = followupDoIntervalo(analisar(PIPELINES, oportunidades, historico), historico, NOV);
+    expect(fu.map((f) => f.voltaram)).toEqual([0, 0, 1, 0, 0, 0]);
+  });
   it("conta quem saiu de uma etapa do follow-up e voltou ao Atendimento no intervalo", () => {
     const oportunidades = [op("voltou", "P", "p1", { valor: 2000 }), op("voltou2", "A", "a2")];
     const historico = [

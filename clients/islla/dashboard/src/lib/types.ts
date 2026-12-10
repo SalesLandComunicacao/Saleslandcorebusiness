@@ -135,8 +135,9 @@ export type Retencao = {
  */
 export type PacienteModelo = { contatos: number; agendados: number; proximoCurso: string };
 /**
- * Pipeline Cursos, por coorte: contatos que entraram em Interesse no período e até onde chegaram.
- * `cicloMedioDias` = média de dias entre Interesse e Matriculada; `null` sem matrícula.
+ * Pipeline Cursos, por coorte: oportunidades criadas no período que estão ou já estiveram nele, e
+ * até onde chegaram. `cicloMedioDias` = média de dias entre a criação da oportunidade e a chegada
+ * a Matriculada; `null` sem matrícula.
  */
 export type CursosResumo = {
   funil: { etapa: string; qtd: number }[];

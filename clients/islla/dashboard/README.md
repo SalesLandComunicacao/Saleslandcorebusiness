@@ -16,7 +16,7 @@ npm run lint && npm run typecheck && npm run build
 1. No SalesWork, abrir o cliente → **Chaves de API** → gerar uma chave de **leitura**.
 2. Copiar `.env.example` para `.env.local` (ou cadastrar as variáveis na Vercel) e preencher:
    - `SALESWORK_CHAVE`: a chave `swk_...`.
-   - `DASH_SENHA_ADMIN` e `DASH_SENHA_EQUIPE`: senhas da Dra. e da Madu, diferentes entre si.
+   - `DASH_SENHA_ADMIN` e `DASH_SENHA_EQUIPE`: senhas da Dra. e da Madu, diferentes entre si e com 12 caracteres ou mais.
 3. Subir de novo. O selo "Demonstração" some e aparece a tela de senha.
 
 Com chave e sem senhas, o dashboard não serve nada (evita publicar receita sem proteção).
@@ -31,8 +31,9 @@ Convenções do CRM das quais o cálculo depende:
 - Pipelines chamados **Atendimento**, **Follow-up**, **Pós-venda** e **Cursos**.
 - Atendimento com 7 etapas, de Recepção a Compareceu, nessa ordem.
 - Pós-venda com **Paciente** na 1ª etapa (orçamento aberto) e **Protocolo fechado** na 2ª.
-- **O valor da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.**
-- Lead = oportunidade que está ou já esteve no Atendimento. Quem está no pipeline Cursos conta só na aba Cursos.
+- **O valor nativo da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.** A API não envia campos personalizados: se o valor ficar só nos campos "Valor do orçamento" / "Valor fechado", a receita sai zerada (o dashboard avisa quando há protocolo sem valor). O mesmo vale para o valor da matrícula no pipeline Cursos.
+- "Orçado" = oportunidade no Pós-venda com valor preenchido (ou já fechada). Sem valor, conta só como compareceu.
+- Lead = oportunidade que está ou já esteve no Atendimento. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
 - O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
 
 ## O que a API do SalesWork ainda não entrega
@@ -65,12 +66,20 @@ Quando a API passar a enviar esses dados, basta preencher os campos corresponden
 | `src/app/api/` | Rotas `dados`, `atualizar`, `login` e `logout` |
 | `src/components/` | Abas Visão Geral, Pacientes, Cursos e Financeiro |
 
+## Acesso
+- Uma senha por perfil. A da equipe não recebe valores em dinheiro, meta de CPLQ nem avisos de operação: o corte é feito no servidor (`recorte.ts`).
+- Sessão de 7 dias em cookie assinado. "Sair" apaga o cookie do navegador; para derrubar todas as sessões de uma vez (aparelho perdido, troca de funcionária), troque uma das senhas.
+- O login bloqueia a origem por 15 minutos depois de 5 erros. Esse contador vive na memória do servidor; ao publicar na Vercel, criar também uma regra de rate limit no Firewall para `/api/login`.
+
 ## Limites conhecidos
 - **Sem teste contra a API real:** ainda não existe chave para este cliente. A integração foi conferida
   com testes e com uma API simulada que segue a documentação. Validar os números com a primeira chave.
 - **Metas e custos fixos** não existem na API: o admin ajusta na aba Financeiro e o navegador guarda
   (não sincroniza entre aparelhos). Meta inicial de CPLQ: R$ 30.
-- **Receita mensal (12 meses):** usa a série `trend` do `/resumo` do SalesWork, pelas regras de lá.
+- **Receita mensal (12 meses):** usa a série `trend` do `/resumo` do SalesWork (com `base=movimento`), pelas regras de lá. Conferir com a primeira chave se ela agrupa pela data do fechamento.
+- **Anúncios de curso:** todo o investimento da Meta entra no CPLQ e no ROAS de pacientes, mesmo o de campanhas de curso (os leads delas vão para a aba Cursos). Se houver campanha de curso, separar por nome de campanha.
+- **Follow-up:** "fecharam" só enxerga leads criados até 90 dias antes do início do período.
+- **Atualizar:** pede a coleta ao SalesWork e acompanha por até 45 segundos; no máximo uma coleta por minuto.
 - **Histórico de etapas:** só existe a partir de quando o SalesWork começou a gravar. Antes disso, vale a
   etapa atual da oportunidade.
 - **Gargalo:** menor passagem com base de pelo menos 20 oportunidades e abaixo de 70%. O limite é uma proposta.

@@ -39,6 +39,7 @@ export default function Dashboard() {
   const [versao, setVersao] = useState(0);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [atualizando, setAtualizando] = useState(false);
+  const [nota, setNota] = useState<string | null>(null);
   const [ajustes, setAjustes] = useState<Ajustes>(lerAjustes);
 
   const pedido = `${periodo}|${verComo}|${versao}`;
@@ -70,12 +71,19 @@ export default function Dashboard() {
 
   const recarregar = () => setVersao((v) => v + 1);
 
-  if (falha?.status === 401) return (<><Watermarks /><Login onEntrar={recarregar} /></>);
+  if (falha?.status === 401) {
+    // Sem sessão, nada do que estava na tela continua valendo (pode ser de outro perfil).
+    if (ultima) setUltima(null);
+    return (<><Watermarks /><Login onEntrar={recarregar} /></>);
+  }
 
   const papel: Papel = resposta?.papel ?? "atendimento";
-  const metas = ajustes.metas ?? d?.metas ?? { cplq: 0, respostaMin: 0 };
-  const custos = ajustes.custos ?? d?.custosFixos ?? [];
+  // Os ajustes guardados são do admin: outro perfil não os lê nem os grava.
+  const meus = papel === "admin" ? ajustes : {};
+  const metas = meus.metas ?? d?.metas ?? { cplq: 0, respostaMin: 0 };
+  const custos = meus.custos ?? d?.custosFixos ?? [];
   const guardar = (novo: Ajustes) => {
+    if (papel !== "admin") return;
     const tudo = { ...ajustes, ...novo };
     setAjustes(tudo);
     try {
@@ -87,10 +95,14 @@ export default function Dashboard() {
 
   async function atualizar() {
     setAtualizando(true);
+    setNota(null);
     try {
-      await fetch("/api/atualizar", { method: "POST" });
-      // A coleta do SalesWork leva alguns segundos; a demonstração não tem o que esperar.
-      if (d?.fonte === "saleswork") await new Promise((r) => setTimeout(r, 8000));
+      const r = await fetch("/api/atualizar", { method: "POST" });
+      const corpo = (await r.json().catch(() => null)) as { concluida?: boolean; erro?: { mensagem?: string } } | null;
+      if (!r.ok) setNota(corpo?.erro?.mensagem ?? "Não foi possível pedir a atualização.");
+      else if (corpo?.concluida === false) setNota("A coleta ainda está em andamento no SalesWork. Os números novos aparecem em alguns minutos.");
+    } catch {
+      setNota("Sem conexão com o servidor.");
     } finally {
       setAtualizando(false);
       recarregar();
@@ -99,6 +111,14 @@ export default function Dashboard() {
 
   async function sair() {
     await fetch("/api/logout", { method: "POST" });
+    // Custos e metas não ficam no aparelho depois de sair (ele pode ser dividido com a equipe).
+    try {
+      window.localStorage.removeItem(CHAVE_AJUSTES);
+    } catch {
+      // sem armazenamento, não há o que apagar
+    }
+    setAjustes({});
+    setResultado(null);
     setUltima(null);
     recarregar();
   }
@@ -138,6 +158,7 @@ export default function Dashboard() {
             <button type="button" onClick={recarregar} className="mt-3 min-h-11 rounded-lg bg-espresso px-4 text-sm font-semibold text-champagne-light">Tentar de novo</button>
           </div>
         )}
+        {nota && <p role="status" className="mb-4 rounded-2xl border border-line bg-white/70 p-4 text-sm text-espresso">{nota}</p>}
         {!d && !falha && <p role="status" className="py-16 text-center text-sm text-muted">Carregando…</p>}
         {d && (
           <div className={carregando ? "opacity-60 transition-opacity" : "transition-opacity"}>
@@ -156,7 +177,7 @@ export default function Dashboard() {
         )}
         <footer className="mt-10 border-t border-line pt-4 text-xs text-muted">
           {d?.fonte === "saleswork"
-            ? "Dados do CRM e da Meta, lidos pelo SalesWork a cada 10 minutos. Metas e custos fixos ficam salvos neste navegador."
+            ? "Dados do CRM e da Meta, lidos pelo SalesWork a cada 10 minutos. Metas e custos fixos ficam salvos neste navegador até você sair."
             : "Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” mostra o que cada pessoa enxerga."}{" "}
           Sales Land.
         </footer>

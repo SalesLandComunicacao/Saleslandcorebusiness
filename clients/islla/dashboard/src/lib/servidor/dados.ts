@@ -1,7 +1,7 @@
 import { dadosDoPeriodo } from "../mock";
 import { hojeEmFortaleza, intervaloAnterior, intervaloDoPeriodo, somarDias, type ChavePeriodo } from "../periodos";
 import { ErroSaleswork, sw, swTudo } from "../saleswork/cliente";
-import { analisar, cursosDoIntervalo, followupDoIntervalo, linhasDoIntervalo, tendenciaDeLeads } from "../saleswork/mapear";
+import { analisar, cursosDoIntervalo, followupDoIntervalo, linhasDoIntervalo, protocolosSemValor, tendenciaDeLeads } from "../saleswork/mapear";
 import type { SwEvento, SwMes, SwMetaLinha, SwOportunidade, SwPipeline } from "../saleswork/tipos";
 import type { DadosDashboard, Indisponivel, ReceitaMes } from "../types";
 
@@ -25,7 +25,10 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   const avisos: string[] = [];
   const indisponiveis = [...SEM_DADO_NA_API];
   // Um pedido só cobre os dois períodos e o pós-venda dos leads (que é sempre criado depois do lead).
-  const janela = { de: anterior.inicio, ate: hoje };
+  // A janela recua pelo menos 90 dias: quem volta do follow-up no período pode ter entrado bem antes,
+  // e sem a oportunidade dele não dá para saber se fechou.
+  const recuo = somarDias(atual.inicio, -90);
+  const janela = { de: recuo < anterior.inicio ? recuo : anterior.inicio, ate: hoje };
 
   const meta = async (i: { inicio: string; fim: string }) => (await sw<{ dados: SwMetaLinha[] }>(chave, "/meta", { de: i.inicio, ate: i.fim, nivel: "campanha", agrupar: "total" })).dados;
   const [pipelines, oportunidades, historico, metas, resumo] = await Promise.all([
@@ -36,13 +39,24 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
       avisos.push(`Investimento da Meta indisponível (${e instanceof ErroSaleswork ? e.message : "erro de rede"}): CPLQ, ROAS e ROI ficam sem base.`);
       return [[], []] as SwMetaLinha[][];
     }),
-    sw<{ resumo: { trend?: SwMes[] } }>(chave, "/resumo", { de: somarDias(hoje, -364), ate: hoje }).catch(() => null),
+    // base=movimento: a série mensal deve seguir a data do fechamento, não a da criação do lead.
+    sw<{ resumo?: { trend?: SwMes[] } }>(chave, "/resumo", { de: somarDias(hoje, -364), ate: hoje, base: "movimento" }).catch(() => null),
   ]);
+  // A lista vem do mais recente para o mais antigo: um registro novo entre duas páginas repete o
+  // último da página anterior. Registros sem data válida são descartados.
+  const unicos = <T,>(itens: T[], id: (i: T) => string, data: (i: T) => string) => {
+    const vistos = new Set<string>();
+    return itens.filter((i) => !Number.isNaN(Date.parse(data(i))) && !vistos.has(id(i)) && vistos.add(id(i)));
+  };
+  const ops = unicos(oportunidades.dados, (o) => o.id, (o) => o.criadaEm);
+  const eventos = unicos(historico.dados, (e) => `${e.oportunidadeId}|${e.ocorreuEm}|${e.etapaId}`, (e) => e.ocorreuEm);
   if (oportunidades.cortado || historico.cortado) avisos.push("O período tem mais registros do que o limite de leitura: os números podem estar incompletos.");
 
-  const analise = analisar(pipelines.dados, oportunidades.dados, historico.dados);
+  const analise = analisar(pipelines.dados, ops, eventos);
   avisos.push(...analise.estrutura.avisos);
-  const tendencia: ReceitaMes[] = (resumo?.resumo.trend ?? []).slice(-12).map((m) => ({ mes: mesCurto(m.month), valor: m.value ?? 0 }));
+  const semValor = protocolosSemValor(analise, atual);
+  if (semValor > 0) avisos.push(`${semValor} protocolo(s) fechado(s) no período estão sem valor na oportunidade: a receita deles não entra. O valor precisa estar no campo de valor da oportunidade, no Pós-venda.`);
+  const tendencia: ReceitaMes[] = (resumo?.resumo?.trend ?? []).slice(-12).map((m) => ({ mes: mesCurto(m.month), valor: m.value ?? 0 }));
   if (tendencia.length === 0) indisponiveis.push("receitaMensal");
 
   return {
@@ -55,7 +69,7 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
     linhasAnteriores: linhasDoIntervalo(analise, anterior, metas[1]),
     tendenciaLeads: tendenciaDeLeads(analise, atual),
     atendimento: { respostaMediaMin: null, respostaMedianaMin: null, agendadosPorOutros: 0 },
-    followup: followupDoIntervalo(analise, historico.dados, atual),
+    followup: followupDoIntervalo(analise, eventos, atual),
     motivosPerda: [],
     procedimentos: [],
     queixas: [],
@@ -63,7 +77,7 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
     carteira: [],
     retencao: null,
     pacienteModelo: null,
-    cursos: cursosDoIntervalo(analise, oportunidades.dados, atual),
+    cursos: cursosDoIntervalo(analise, ops, atual),
     receitaMensal: tendencia,
     custosFixos: [],
     ...atual,
@@ -87,14 +101,38 @@ export function carregarDados(periodo: ChavePeriodo): Promise<DadosDashboard> {
   if (guardado && Date.now() - guardado.em < VALIDADE_MS) return guardado.dados;
   const dados = doSaleswork(chave, periodo);
   guardados.set(id, { em: Date.now(), dados });
-  dados.catch(() => guardados.delete(id));
+  // Só apaga se ainda for esta a entrada guardada (um Atualizar pode ter posto outra no lugar).
+  dados.catch(() => guardados.get(id)?.dados === dados && guardados.delete(id));
   return dados;
 }
 
-/** Pede ao SalesWork uma coleta nova do GHL e da Meta e descarta o que estava guardado. */
-export async function pedirAtualizacao(): Promise<void> {
+const INTERVALO_ATUALIZAR_MS = 60_000;
+let ultimaAtualizacao = 0;
+
+type Situacao = { sincronizacao?: { concluidaEm?: string | null; rodando?: boolean } };
+const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Pede ao SalesWork uma coleta nova do GHL e da Meta e acompanha até ela terminar (até ~45 s).
+ * Devolve `true` quando os dados novos já estão disponíveis. No máximo uma coleta por minuto:
+ * cliques repetidos não gastam a cota da chave.
+ */
+export async function pedirAtualizacao(agora: number = Date.now(), pausaMs = 5000): Promise<boolean> {
   const chave = chaveDoSaleswork();
-  if (chave) await sw(chave, "/atualizar", {}, "POST");
-  esquecerDados();
+  if (!chave) return true;
+  if (agora - ultimaAtualizacao < INTERVALO_ATUALIZAR_MS) return true;
+  const antes = (await sw<Situacao>(chave, "/status")).sincronizacao?.concluidaEm ?? null;
+  await sw(chave, "/atualizar", {}, "POST");
+  ultimaAtualizacao = agora;
+  for (let i = 0; i < 9; i++) {
+    await espera(pausaMs);
+    const s = (await sw<Situacao>(chave, "/status")).sincronizacao;
+    if (s && !s.rodando && s.concluidaEm && s.concluidaEm !== antes) {
+      esquecerDados();
+      return true;
+    }
+  }
+  // A coleta segue no SalesWork; o que está guardado vence sozinho em até 5 minutos.
+  return false;
 }
 

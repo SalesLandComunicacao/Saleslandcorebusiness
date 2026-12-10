@@ -1,7 +1,10 @@
 // Cliente HTTP da API de dados do SalesWork. Só roda no servidor: a chave nunca vai ao navegador.
 
-// SALESWORK_URL só existe para apontar a uma API simulada em teste local.
-const BASE = process.env.SALESWORK_URL?.trim() || "https://saleswork.online/api/v1/dados";
+const OFICIAL = "https://saleswork.online/api/v1/dados";
+// SALESWORK_URL aponta para uma API simulada em teste local. Só vale para localhost: a chave nunca
+// é enviada a outro endereço, mesmo que a variável seja definida por engano em produção.
+const teste = process.env.SALESWORK_URL?.trim();
+const BASE = teste && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(teste) ? teste : OFICIAL;
 
 export class ErroSaleswork extends Error {
   constructor(public status: number, public codigo: string, mensagem: string) {

@@ -2,7 +2,7 @@ import type { DadosDashboard, Papel } from "./types";
 
 /**
  * O que o perfil Atendimento não pode receber: valores em dinheiro (investimento, receita, orçamento,
- * LTV, custos). Roda no servidor, antes de a resposta sair; esconder na tela não basta.
+ * LTV, custos, meta de CPLQ) nem os avisos de operação. Roda no servidor, antes de a resposta sair; esconder na tela não basta.
  */
 export function recortarPorPapel(d: DadosDashboard, papel: Papel): DadosDashboard {
   if (papel === "admin") return d;
@@ -17,5 +17,8 @@ export function recortarPorPapel(d: DadosDashboard, papel: Papel): DadosDashboar
     cursos: { ...d.cursos, porCurso: d.cursos.porCurso.map((c) => ({ ...c, receita: 0 })) },
     receitaMensal: [],
     custosFixos: [],
+    metas: { ...d.metas, cplq: 0 },
+    // Os avisos falam da estrutura do CRM e trazem mensagens da API: só para o admin.
+    avisos: [],
   };
 }
