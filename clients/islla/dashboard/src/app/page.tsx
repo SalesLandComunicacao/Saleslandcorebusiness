@@ -126,11 +126,10 @@ export default function Dashboard() {
   }
 
   async function sair() {
-    // Sem rede o cookie pode ficar, mas o aparelho é limpo de qualquer jeito.
     const r = await fetch("/api/logout", { method: "POST" }).catch(() => null);
-    if (r && !r.ok) {
-      // O servidor recusou: a sessão continua aberta, então nada é apagado.
-      setNota({ texto: "Não foi possível sair agora. Tente de novo.", versao });
+    if (!r || !r.ok) {
+      // Sem rede ou com recusa do servidor a sessão continua aberta: nada é apagado e a tela avisa.
+      setNota({ texto: r ? "Não foi possível sair agora. Tente de novo." : "Sem conexão: a sessão continua aberta neste aparelho. Tente sair de novo quando a conexão voltar.", versao });
       return;
     }
     // Custos e metas não ficam no aparelho depois de sair (ele pode ser dividido com a equipe).

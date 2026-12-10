@@ -35,7 +35,8 @@ Convenções do CRM das quais o cálculo depende:
 - "Orçado" = oportunidade no Pós-venda com valor preenchido (ou já fechada). Sem valor, conta só como compareceu.
 - **Protocolo fechado também deve ser marcado como Ganho.** Os cards contam quem chegou à etapa Protocolo fechado ou está como Ganho; o gráfico de receita mensal vem do SalesWork, que conta o que foi ganho.
 - Pós-venda sem lead de origem (paciente antigo que voltou direto, ou lead criado mais de 90 dias antes do período) fica fora do funil e da receita dos cards; o dashboard avisa quantos são e quanto somam.
-- Lead = oportunidade que está ou já esteve no Atendimento, ou que está no Follow-up. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
+- Lead = oportunidade que está ou já esteve no Atendimento, ou que está no Follow-up.
+- Recuperados pelo follow-up: cada lead conta uma vez, na etapa de onde voltou por último no período; a venda fechada depois da primeira volta é creditada a essa etapa. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
 - O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
   Use um modelo só: se a oportunidade for movida e a automação também criar uma nova, as duas com valor, a receita conta em dobro.
 
