@@ -31,7 +31,7 @@ Convenções do CRM das quais o cálculo depende:
 - Pipelines chamados **Atendimento**, **Follow-up**, **Pós-venda** e **Cursos**.
 - Atendimento com 7 etapas, de Recepção a Compareceu, nessa ordem.
 - Pós-venda com **Paciente** na 1ª etapa (orçamento aberto) e **Protocolo fechado** na 2ª.
-- **O valor nativo da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.** A API não envia campos personalizados: se o valor ficar só nos campos "Valor do orçamento" / "Valor fechado", a receita sai zerada (o dashboard avisa quando há protocolo sem valor). O mesmo vale para o valor da matrícula no pipeline Cursos.
+- **O valor nativo da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.** A API não envia campos personalizados, então o valor não pode ficar em campo personalizado (os campos "Valor do orçamento" e "Valor fechado" foram apagados do CRM em 10/12). O dashboard avisa quando há protocolo fechado sem valor. O mesmo vale para o valor da matrícula no pipeline Cursos.
 - "Orçado" = oportunidade no Pós-venda com valor preenchido (ou já fechada). Sem valor, conta só como compareceu.
 - Lead = oportunidade que está ou já esteve no Atendimento. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
 - O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
