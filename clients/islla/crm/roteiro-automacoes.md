@@ -46,7 +46,7 @@ Regra geral do WhatsApp oficial: fora da janela de 24h só sai **template aprova
 | # | Gatilho | Ação |
 |---|---|---|
 | P1 | Entrou em Paciente | Tarefa para a Madu registrar o orçamento no **valor da oportunidade** (campo nativo) e a Consulta paga |
-| P2 | Movido para Protocolo fechado | Exigir Procedimento fechado, Data do procedimento e o **valor da oportunidade** atualizado com o valor vendido; etiqueta `pos_venda` |
+| P2 | Movido para Protocolo fechado | Exigir Procedimento fechado, Data do procedimento e o **valor da oportunidade** atualizado com o valor vendido; marcar a oportunidade como **Ganho** (o gráfico de receita mensal do dashboard conta o que foi ganho); etiqueta `pos_venda` |
 | P3 | 1 dia após a Data do procedimento | Tarefa para a Madu: "como você está?" + pedido de avaliação no Google e de indicação |
 | P4 | 3 dias após | Tarefa para a Madu: acompanhamento |
 | P5 | Procedimento = toxina botulínica, 110 dias após | Mover para Botox 120d; tarefa para a Madu chamar para renovar |
