@@ -13,7 +13,7 @@ import { podeVer } from "@/lib/permissoes";
 import type { Aba, Custo, FiltroCanal, Metas, Papel } from "@/lib/types";
 import type { RespostaDados } from "./api/dados/route";
 
-type Falha = { status: number; codigo: string; mensagem: string };
+type Falha = { status: number; codigo: string; mensagem: string; logado: boolean };
 type Resultado = { pedido: string; resposta?: RespostaDados; falha?: Falha };
 type Ajustes = { custos?: Custo[]; metas?: Metas };
 
@@ -39,7 +39,8 @@ export default function Dashboard() {
   const [versao, setVersao] = useState(0);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [atualizando, setAtualizando] = useState(false);
-  const [nota, setNota] = useState<string | null>(null);
+  // Recado do botão Atualizar: vale só para a carga de dados que ele mesmo disparou.
+  const [nota, setNota] = useState<{ texto: string; versao: number } | null>(null);
   const [ajustes, setAjustes] = useState<Ajustes>(lerAjustes);
 
   const pedido = `${periodo}|${verComo}|${versao}`;
@@ -50,9 +51,9 @@ export default function Dashboard() {
         const corpo = await r.json().catch(() => null);
         if (!ativo) return;
         if (r.ok && corpo?.dados) setResultado({ pedido, resposta: corpo as RespostaDados });
-        else setResultado({ pedido, falha: { status: r.status, codigo: corpo?.erro?.codigo ?? "erro", mensagem: corpo?.erro?.mensagem ?? "Não foi possível carregar os dados." } });
+        else setResultado({ pedido, falha: { status: r.status, codigo: corpo?.erro?.codigo ?? "erro", mensagem: corpo?.erro?.mensagem ?? "Não foi possível carregar os dados.", logado: corpo?.logado === true } });
       })
-      .catch(() => ativo && setResultado({ pedido, falha: { status: 0, codigo: "sem_conexao", mensagem: "Sem conexão com o servidor." } }));
+      .catch(() => ativo && setResultado({ pedido, falha: { status: 0, codigo: "sem_conexao", mensagem: "Sem conexão com o servidor.", logado: false } }));
     return () => {
       ativo = false;
     };
@@ -71,7 +72,19 @@ export default function Dashboard() {
 
   const recarregar = () => setVersao((v) => v + 1);
 
-  if (falha?.status === 401) {
+  // Os ajustes do admin não ficam no aparelho quando a sessão acaba ou quando entra outro perfil.
+  const semSessao = falha?.status === 401;
+  const outroPerfil = resposta ? resposta.logado && !resposta.podeTrocarPapel : false;
+  useEffect(() => {
+    if (!semSessao && !outroPerfil) return;
+    try {
+      window.localStorage.removeItem(CHAVE_AJUSTES);
+    } catch {
+      // sem armazenamento, não há o que apagar
+    }
+  }, [semSessao, outroPerfil]);
+
+  if (semSessao) {
     // Sem sessão, nada do que estava na tela continua valendo (pode ser de outro perfil).
     if (ultima) setUltima(null);
     return (<><Watermarks /><Login onEntrar={recarregar} /></>);
@@ -96,15 +109,18 @@ export default function Dashboard() {
   async function atualizar() {
     setAtualizando(true);
     setNota(null);
+    let texto: string | null = null;
     try {
       const r = await fetch("/api/atualizar", { method: "POST" });
       const corpo = (await r.json().catch(() => null)) as { concluida?: boolean; erro?: { mensagem?: string } } | null;
-      if (!r.ok) setNota(corpo?.erro?.mensagem ?? "Não foi possível pedir a atualização.");
-      else if (corpo?.concluida === false) setNota("A coleta ainda está em andamento no SalesWork. Os números novos aparecem em alguns minutos.");
+      if (r.status === 401) texto = null;
+      else if (!r.ok) texto = corpo?.erro?.mensagem ?? "Não foi possível pedir a atualização. Tente de novo em um minuto.";
+      else if (corpo?.concluida === false) texto = "A coleta ainda está em andamento no SalesWork. Os números novos aparecem em alguns minutos.";
     } catch {
-      setNota("Sem conexão com o servidor.");
+      texto = "Sem conexão com o servidor.";
     } finally {
       setAtualizando(false);
+      if (texto) setNota({ texto, versao: versao + 1 });
       recarregar();
     }
   }
@@ -148,7 +164,7 @@ export default function Dashboard() {
         atualizadoAs={d ? hora(d.atualizadoEm) : "…"}
         atualizando={atualizando}
         onAtualizar={atualizar}
-        onSair={resposta?.logado ? sair : undefined}
+        onSair={resposta?.logado || falha?.logado ? sair : undefined}
       />
       <main className="relative z-10 mx-auto max-w-[1500px] px-4 py-6 md:px-8" aria-busy={carregando}>
         {falha && (
@@ -158,7 +174,7 @@ export default function Dashboard() {
             <button type="button" onClick={recarregar} className="mt-3 min-h-11 rounded-lg bg-espresso px-4 text-sm font-semibold text-champagne-light">Tentar de novo</button>
           </div>
         )}
-        {nota && <p role="status" className="mb-4 rounded-2xl border border-line bg-white/70 p-4 text-sm text-espresso">{nota}</p>}
+        {nota?.versao === versao && <p role="status" className="mb-4 rounded-2xl border border-line bg-white/70 p-4 text-sm text-espresso">{nota.texto}</p>}
         {!d && !falha && <p role="status" className="py-16 text-center text-sm text-muted">Carregando…</p>}
         {d && (
           <div className={carregando ? "opacity-60 transition-opacity" : "transition-opacity"}>
@@ -171,13 +187,13 @@ export default function Dashboard() {
             {abaVisivel === "pacientes" && <Pacientes d={d} papel={papel} />}
             {abaVisivel === "cursos" && <Cursos d={d} papel={papel} />}
             {abaVisivel === "financeiro" && (
-              <Financeiro linhas={linhas} linhasTodas={d.linhas} dias={d.dias} meses={d.receitaMensal} custos={custos} setCustos={(c) => guardar({ custos: c })} metas={metas} setMetas={(m) => guardar({ metas: m })} />
+              <Financeiro linhas={linhas} linhasTodas={d.linhas} periodo={d} meses={d.receitaMensal} custos={custos} setCustos={(c) => guardar({ custos: c })} metas={metas} setMetas={(m) => guardar({ metas: m })} />
             )}
           </div>
         )}
         <footer className="mt-10 border-t border-line pt-4 text-xs text-muted">
           {d?.fonte === "saleswork"
-            ? "Dados do CRM e da Meta, lidos pelo SalesWork a cada 10 minutos. Metas e custos fixos ficam salvos neste navegador até você sair."
+            ? "Dados do CRM e da Meta, lidos pelo SalesWork a cada 10 minutos. Metas e custos fixos ficam salvos neste navegador até a sessão terminar."
             : "Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” mostra o que cada pessoa enxerga."}{" "}
           Sales Land.
         </footer>

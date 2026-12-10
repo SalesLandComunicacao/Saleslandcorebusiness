@@ -73,7 +73,7 @@ export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq, tenden
   const statusCplq = statusMeta(custo, metaCplq);
 
   const cards: Card[] = [
-    { titulo: "Leads captados", valor: inteiro(t.leads), delta: delta(t.leads, a.leads), rodape: "Novos contatos no período", info: "Oportunidades que entraram na etapa Recepção no período. Alunas ficam no pipeline Cursos.", extra: <Sparkline pontos={tendencia} /> },
+    { titulo: "Leads captados", valor: inteiro(t.leads), delta: delta(t.leads, a.leads), rodape: "Novos contatos no período", info: "Leads criados no período: oportunidades que entraram pelo Atendimento. Alunas ficam no pipeline Cursos.", extra: <Sparkline pontos={tendencia} /> },
     { titulo: "Qualificados", valor: inteiro(t.qualificados), delta: delta(t.qualificados, a.qualificados), rodape: "Repassados à Madu pela I.A", info: "Dos leads do período, quantos responderam à I.A e foram repassados à Madu (chegaram à etapa Qualificado)." },
     { titulo: "Agendados", valor: inteiro(t.agendados), detalhe: `${pct(dividir(t.confirmados, t.agendados))} confirmados`, delta: delta(t.agendados, a.agendados), rodape: "Avaliações marcadas", info: "Dos leads do período, quantos chegaram à etapa Agendado. Confirmados = chegaram à etapa Confirmado, após a confirmação de D-1." },
     { titulo: "Compareceram", valor: inteiro(t.compareceram), detalhe: semFaltas ? undefined : `${pct(showUp(t))} de show-up`, delta: delta(t.compareceram, a.compareceram), rodape: "Presença na avaliação", info: "Dos leads do período, quantos chegaram à etapa Compareceu. Show-up = compareceram ÷ (compareceram + faltas)." },

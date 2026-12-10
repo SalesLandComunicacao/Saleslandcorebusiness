@@ -73,12 +73,22 @@ export function roi(linhas: LinhaOrigem[], custosFixos: number): number | null {
 }
 
 /**
- * Parte dos custos fixos mensais que cabe ao período: custo × dias ÷ dias do mês.
- * A demonstração usa o mês de 30 dias. No Saleswork, para cada mês que o período toca (a partir de
- * `inicio` e `fim`), chamar com os dias do período naquele mês e os dias reais do mês, e somar.
+ * Parte dos custos fixos mensais que cabe ao período: para cada mês que ele toca, custo × dias do
+ * período naquele mês ÷ dias do mês. Um mês inteiro vale exatamente o custo mensal.
  */
-export function ratearCustos(custoMensal: number, dias: number, diasDoMes = 30): number {
-  return Math.round(((custoMensal * dias) / diasDoMes) * 100) / 100;
+export function custosDoPeriodo(custoMensal: number, inicio: string, fim: string): number {
+  const dia = 86_400_000;
+  const fimMs = Date.parse(`${fim}T00:00:00Z`);
+  let total = 0;
+  for (let t = Date.parse(`${inicio}T00:00:00Z`); t <= fimMs; ) {
+    const d = new Date(t);
+    const diasDoMes = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    const ultimoDoMes = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), diasDoMes);
+    const ate = Math.min(ultimoDoMes, fimMs);
+    total += (custoMensal * ((ate - t) / dia + 1)) / diasDoMes;
+    t = ultimoDoMes + dia;
+  }
+  return Math.round(total * 100) / 100;
 }
 
 export function noShow(t: Pick<Totais, "faltas" | "compareceram">): number | null {

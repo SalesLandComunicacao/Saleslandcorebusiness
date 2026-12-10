@@ -1,8 +1,8 @@
 // Contrato de dados do dashboard: o que as telas consomem, venha do modo demonstração (`mock.ts`)
 // ou da API de dados do SalesWork (`saleswork/mapear.ts`). A lista completa está em `DadosDashboard`.
 //
-// REGRA DE CONTAGEM DO FUNIL (coorte): cada linha conta as oportunidades que ENTRARAM EM RECEPÇÃO
-// no período. Os campos de etapa dizem quantas dessas chegaram àquela etapa OU A UMA POSTERIOR,
+// REGRA DE CONTAGEM DO FUNIL (coorte): cada linha conta os leads CRIADOS no período (oportunidades
+// que entraram pelo Atendimento). Os campos de etapa dizem quantas dessas chegaram àquela etapa OU A UMA POSTERIOR,
 // até o momento da consulta. Quem pula uma etapa conta nas etapas puladas. Assim o funil é sempre
 // decrescente e nenhuma passagem passa de 100%. Receita e orçamento seguem a mesma coorte.
 // (Alternativa, se o Ives preferir "o que aconteceu no período": contar por evento de entrada
@@ -19,7 +19,7 @@ export type LinhaOrigem = {
   canal: Canal;
   /** Investimento em anúncio (R$). Sempre 0 no orgânico. */
   investimento: number;
-  /** Oportunidades que entraram em Recepção no período (alunas ficam no pipeline Cursos). */
+  /** Leads criados no período: oportunidades que entraram pelo Atendimento (alunas ficam no pipeline Cursos). */
   leads: number;
   /** Chegaram a Atendimento I.A: responderam à primeira mensagem da I.A. */
   atendimentoIA: number;
@@ -35,7 +35,7 @@ export type LinhaOrigem = {
    * oportunidades, como os demais campos, e segue a coorte, não a data da falta.
    */
   faltas: number;
-  /** Chegaram à etapa Paciente (receberam orçamento) ou a Protocolo fechado. */
+  /** Receberam orçamento: estão no Pós-venda com valor preenchido, ou já fecharam protocolo. */
   orcados: number;
   protocolos: number;
   /** Receita dos protocolos fechados (R$). */
@@ -106,8 +106,8 @@ export type Atendimento = {
 };
 
 /**
- * Leads que estavam em uma etapa do Follow-up, responderam e voltaram para Qualificado NO PERÍODO
- * (por evento: data da volta). `fecharam` e `receita` são desses que voltaram, até o momento da consulta.
+ * Leads que estavam em uma etapa do Follow-up, responderam e voltaram para o Atendimento NO PERÍODO
+ * (por evento: data da volta; cada lead conta uma vez, na etapa de onde voltou por último). `fecharam` e `receita` são desses que voltaram, até o momento da consulta.
  */
 export type FollowupEtapa = { etapa: string; voltaram: number; fecharam: number; receita: number };
 /** Oportunidades marcadas como Perdidas no período (por evento: data da perda), pelo motivo obrigatório. */
@@ -154,8 +154,8 @@ export type CursosResumo = {
 export type ReceitaMes = { mes: string; valor: number };
 
 /**
- * Tudo o que o dashboard precisa para um período. Neste front de demonstração cada parte vem de
- * `src/lib/mock.ts` (`dadosDoPeriodo`); no Saleswork, de uma consulta por período.
+ * Tudo o que o dashboard precisa para um período. No modo demonstração vem de `src/lib/mock.ts`
+ * (`dadosDoPeriodo`); com chave configurada, da API do SalesWork (`servidor/dados.ts`).
  *
  * Filtro de canal: só `linhas` e `linhasAnteriores` têm canal, e o front filtra sozinho. Todo o resto
  * vem sempre com todos os canais. Na demonstração, follow-up, motivos de perda e "agendados por outros"
@@ -213,7 +213,7 @@ export type DadosDashboard = {
   cursos: CursosResumo;
   /** Últimos 12 meses, todos os canais. O mês corrente é parcial. */
   receitaMensal: ReceitaMes[];
-  /** Custos fixos MENSAIS, valor cheio, como o admin cadastra. O front rateia pelo período com `ratearCustos`. */
+  /** Custos fixos MENSAIS, valor cheio, como o admin cadastra. O front rateia pelo período com `custosDoPeriodo`. */
   custosFixos: Custo[];
   /** Primeiro e último dia do período (aaaa-mm-dd, America/Fortaleza) e total de dias corridos. */
   inicio: string;

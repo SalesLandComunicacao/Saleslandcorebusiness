@@ -132,7 +132,7 @@ export function Pacientes({ d, papel }: { d: DadosDashboard; papel: Papel }) {
           </table>}
         </Painel>
 
-        <Painel titulo="Recuperação pelo follow-up" sub="Leads que responderam em cada etapa e voltaram para Qualificado.">
+        <Painel titulo="Recuperação pelo follow-up" sub="Leads que responderam em cada etapa e voltaram para o Atendimento.">
           {fu.every((f) => f.voltaram === 0) ? (
             <Vazio>Nenhum lead recuperado no período.</Vazio>
           ) : (

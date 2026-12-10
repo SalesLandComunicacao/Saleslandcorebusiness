@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { somar } from "../metrics";
 import type { Intervalo } from "../periodos";
-import { analisar, cursosDoIntervalo, followupDoIntervalo, lerEstrutura, linhasDoIntervalo, protocolosSemValor, tendenciaDeLeads } from "./mapear";
+import { analisar, cursosDoIntervalo, followupDoIntervalo, lerEstrutura, linhasDoIntervalo, posvendaSemOrigem, protocolosSemValor, tendenciaDeLeads } from "./mapear";
 import type { SwEvento, SwOportunidade, SwPipeline } from "./tipos";
 
 const etapas = (prefixo: string, nomes: string[]) => nomes.map((nome, posicao) => ({ id: `${prefixo}${posicao}`, nome, posicao }));
@@ -113,6 +113,23 @@ describe("casos de borda da coorte", () => {
     const a = analisar(PIPELINES, oportunidades, historico);
     expect(somar(linhasDoIntervalo(a, NOV, [])).leads).toBe(0);
     expect(cursosDoIntervalo(a, oportunidades, NOV).funil.map((e) => e.qtd)).toEqual([1, 1, 0, 0]);
+  });
+  it("orçamento perdido que volta do Reciclo para o Atendimento continua sendo do lead de origem", () => {
+    const oportunidades = [op("lead", "A", "a6", { contatoId: "c" }), op("pv", "A", "a2", { contatoId: "c", valor: 3000, criadaEm: "2026-11-12T15:00:00.000Z" })];
+    const historico = [ev("pv", "F", "f5", "p0", "2026-11-14T15:00:00.000Z"), ev("pv", "A", "a2", "f5", "2026-11-20T15:00:00.000Z")];
+    const a = analisar(PIPELINES, oportunidades, historico);
+    const t = somar(linhasDoIntervalo(a, NOV, []));
+    expect([t.leads, t.compareceram, t.orcados]).toEqual([1, 1, 1]);
+    expect(followupDoIntervalo(a, historico, NOV)[5]).toMatchObject({ etapa: "Reciclo", voltaram: 1 });
+  });
+  it("pós-venda sem lead de origem fica fora do funil e é contado à parte", () => {
+    const a = analisar(PIPELINES, [op("antigo", "P", "p1", { valor: 900 }), op("sem-valor", "P", "p0", { valor: null })], []);
+    expect(somar(linhasDoIntervalo(a, NOV, [])).leads).toBe(0);
+    expect(posvendaSemOrigem(a, NOV)).toEqual({ qtd: 1, valor: 900 });
+  });
+  it("mesma oportunidade movida para o Pós-venda, com histórico: é lead e a receita entra", () => {
+    const t = linhasDe([op("movida", "P", "p1", { valor: 5000, status: "won" })], [ev("movida", "P", "p0", "a6")]);
+    expect([t.leads, t.protocolos, t.receitaProtocolos]).toEqual([1, 1, 5000]);
   });
   it("compara datas pelo instante, não pelo texto", () => {
     const t = linhasDe([op("lead", "A", "a6", { contatoId: "c", criadaEm: "2026-11-10T15:00:00Z" }), op("pv", "P", "p1", { contatoId: "c", valor: 1000, criadaEm: "2026-11-10T15:00:00.000Z" })]);

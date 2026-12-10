@@ -1,7 +1,7 @@
 import { dadosDoPeriodo } from "../mock";
 import { hojeEmFortaleza, intervaloAnterior, intervaloDoPeriodo, somarDias, type ChavePeriodo } from "../periodos";
 import { ErroSaleswork, sw, swTudo } from "../saleswork/cliente";
-import { analisar, cursosDoIntervalo, followupDoIntervalo, linhasDoIntervalo, protocolosSemValor, tendenciaDeLeads } from "../saleswork/mapear";
+import { analisar, cursosDoIntervalo, followupDoIntervalo, linhasDoIntervalo, posvendaSemOrigem, protocolosSemValor, tendenciaDeLeads } from "../saleswork/mapear";
 import type { SwEvento, SwMes, SwMetaLinha, SwOportunidade, SwPipeline } from "../saleswork/tipos";
 import type { DadosDashboard, Indisponivel, ReceitaMes } from "../types";
 
@@ -30,12 +30,17 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   const recuo = somarDias(atual.inicio, -90);
   const janela = { de: recuo < anterior.inicio ? recuo : anterior.inicio, ate: hoje };
 
-  const meta = async (i: { inicio: string; fim: string }) => (await sw<{ dados: SwMetaLinha[] }>(chave, "/meta", { de: i.inicio, ate: i.fim, nivel: "campanha", agrupar: "total" })).dados;
+  const meta = async (i: { inicio: string; fim: string }, avisar: boolean) => {
+    const r = await sw<{ dados: SwMetaLinha[]; avisos?: string[] }>(chave, "/meta", { de: i.inicio, ate: i.fim, nivel: "campanha", agrupar: "total" });
+    // Os avisos da própria API (ex.: Meta desconectada) explicam um investimento zerado.
+    if (avisar) avisos.push(...(r.avisos ?? []).filter((a) => typeof a === "string"));
+    return r.dados;
+  };
   const [pipelines, oportunidades, historico, metas, resumo] = await Promise.all([
     sw<{ dados: SwPipeline[] }>(chave, "/pipelines"),
     swTudo<SwOportunidade>(chave, "/oportunidades", { ...janela, base: "criacao" }, 1000),
     swTudo<SwEvento>(chave, "/historico-etapas", janela, 2000),
-    Promise.all([meta(atual), meta(anterior)]).catch((e: unknown) => {
+    Promise.all([meta(atual, true), meta(anterior, false)]).catch((e: unknown) => {
       avisos.push(`Investimento da Meta indisponível (${e instanceof ErroSaleswork ? e.message : "erro de rede"}): CPLQ, ROAS e ROI ficam sem base.`);
       return [[], []] as SwMetaLinha[][];
     }),
@@ -56,6 +61,8 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   avisos.push(...analise.estrutura.avisos);
   const semValor = protocolosSemValor(analise, atual);
   if (semValor > 0) avisos.push(`${semValor} protocolo(s) fechado(s) no período estão sem valor na oportunidade: a receita deles não entra. O valor precisa estar no campo de valor da oportunidade, no Pós-venda.`);
+  const orfas = posvendaSemOrigem(analise, atual);
+  if (orfas.qtd > 0) avisos.push(`${orfas.qtd} oportunidade(s) do Pós-venda criadas no período não têm lead de origem (R$ ${orfas.valor.toLocaleString("pt-BR")}): ficam fora do funil e da receita. É o caso de paciente antigo que voltou direto, ou de histórico de etapas incompleto.`);
   const tendencia: ReceitaMes[] = (resumo?.resumo?.trend ?? []).slice(-12).map((m) => ({ mes: mesCurto(m.month), valor: m.value ?? 0 }));
   if (tendencia.length === 0) indisponiveis.push("receitaMensal");
 
@@ -107,26 +114,41 @@ export function carregarDados(periodo: ChavePeriodo): Promise<DadosDashboard> {
 }
 
 const INTERVALO_ATUALIZAR_MS = 60_000;
+const PRAZO_ATUALIZAR_MS = 40_000;
 let ultimaAtualizacao = 0;
 
 type Situacao = { sincronizacao?: { concluidaEm?: string | null; rodando?: boolean } };
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const situacao = async (chave: string) => (await sw<Situacao>(chave, "/status", {}, "GET", 8000)).sincronizacao;
 
 /**
- * Pede ao SalesWork uma coleta nova do GHL e da Meta e acompanha até ela terminar (até ~45 s).
- * Devolve `true` quando os dados novos já estão disponíveis. No máximo uma coleta por minuto:
- * cliques repetidos não gastam a cota da chave.
+ * Pede ao SalesWork uma coleta nova do GHL e da Meta e acompanha até ela terminar (até 40 s).
+ * Devolve `true` quando os dados novos já estão disponíveis e `false` quando a coleta segue em
+ * andamento. No máximo um pedido de coleta por minuto: dentro desse intervalo, só confere a situação.
  */
-export async function pedirAtualizacao(agora: number = Date.now(), pausaMs = 5000): Promise<boolean> {
+export async function pedirAtualizacao(pausaMs = 5000): Promise<boolean> {
   const chave = chaveDoSaleswork();
   if (!chave) return true;
-  if (agora - ultimaAtualizacao < INTERVALO_ATUALIZAR_MS) return true;
-  const antes = (await sw<Situacao>(chave, "/status")).sincronizacao?.concluidaEm ?? null;
-  await sw(chave, "/atualizar", {}, "POST");
-  ultimaAtualizacao = agora;
-  for (let i = 0; i < 9; i++) {
+  const inicio = Date.now();
+  if (inicio - ultimaAtualizacao < INTERVALO_ATUALIZAR_MS) {
+    const s = await situacao(chave);
+    if (s?.rodando) return false;
+    esquecerDados();
+    return true;
+  }
+  // Marca antes de qualquer espera, para dois cliques simultâneos não pedirem duas coletas.
+  ultimaAtualizacao = inicio;
+  let antes: string | null;
+  try {
+    antes = (await situacao(chave))?.concluidaEm ?? null;
+    await sw(chave, "/atualizar", {}, "POST");
+  } catch (e) {
+    ultimaAtualizacao = 0;
+    throw e;
+  }
+  while (Date.now() - inicio + pausaMs < PRAZO_ATUALIZAR_MS) {
     await espera(pausaMs);
-    const s = (await sw<Situacao>(chave, "/status")).sincronizacao;
+    const s = await situacao(chave).catch(() => undefined);
     if (s && !s.rodando && s.concluidaEm && s.concluidaEm !== antes) {
       esquecerDados();
       return true;

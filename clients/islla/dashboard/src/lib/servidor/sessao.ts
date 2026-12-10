@@ -14,12 +14,22 @@ export const TAMANHO_MINIMO_SENHA = 12;
 
 export type Senhas = { admin: string; equipe: string; segredo: string };
 
-/** As duas senhas, diferentes entre si e com pelo menos 12 caracteres; senão, o acesso conta como não configurado. */
-export function senhasDoAmbiente(env: Record<string, string | undefined> = process.env): Senhas | null {
+type Ambiente = Record<string, string | undefined>;
+
+/** Alguém tentou configurar o acesso por senha (mesmo que de forma incompleta). */
+export const senhasInformadas = (env: Ambiente = process.env) => Boolean(env.DASH_SENHA_ADMIN?.trim() || env.DASH_SENHA_EQUIPE?.trim());
+
+/**
+ * As duas senhas, diferentes entre si e com pelo menos 12 caracteres, mais um segredo para assinar
+ * a sessão (DASH_SEGREDO_SESSAO ou a chave do SalesWork). Faltando algo, o acesso conta como mal
+ * configurado e nada é servido.
+ */
+export function senhasDoAmbiente(env: Ambiente = process.env): Senhas | null {
   const admin = env.DASH_SENHA_ADMIN?.trim();
   const equipe = env.DASH_SENHA_EQUIPE?.trim();
-  if (!admin || !equipe || admin === equipe || admin.length < TAMANHO_MINIMO_SENHA || equipe.length < TAMANHO_MINIMO_SENHA) return null;
-  return { admin, equipe, segredo: env.DASH_SEGREDO_SESSAO?.trim() || env.SALESWORK_CHAVE?.trim() || "" };
+  const segredo = env.DASH_SEGREDO_SESSAO?.trim() || env.SALESWORK_CHAVE?.trim();
+  if (!admin || !equipe || !segredo || admin === equipe || admin.length < TAMANHO_MINIMO_SENHA || equipe.length < TAMANHO_MINIMO_SENHA) return null;
+  return { admin, equipe, segredo };
 }
 
 const sha = (s: string) => createHash("sha256").update(s).digest();
@@ -49,21 +59,27 @@ export function lerSessao(valor: string | undefined, s: Senhas, agora: number = 
 // Limite de tentativas de login por origem. Fica na memória do processo: em ambiente com várias
 // instâncias é só a primeira barreira; a regra de rate limit do provedor (ex.: Vercel Firewall em
 // /api/login) é a definitiva.
-const MAX_FALHAS = 5;
+const MAX_TENTATIVAS = 5;
 const JANELA_MS = 15 * 60_000;
-const falhas = new Map<string, { n: number; desde: number }>();
+const tentativas = new Map<string, { n: number; ultima: number }>();
 
-export function loginBloqueado(origem: string, agora: number = Date.now()): boolean {
-  const f = falhas.get(origem);
-  if (f && agora - f.desde >= JANELA_MS) falhas.delete(origem);
-  return (falhas.get(origem)?.n ?? 0) >= MAX_FALHAS;
+/**
+ * Conta a tentativa e diz se ela pode seguir. Chamar ANTES de qualquer espera, para que pedidos
+ * simultâneos não passem todos pela checagem. O bloqueio dura 15 minutos a partir da última tentativa.
+ */
+export function tentarLogin(origem: string, agora: number = Date.now()): boolean {
+  if (tentativas.size > 5000) tentativas.clear();
+  const t = tentativas.get(origem);
+  const n = t && agora - t.ultima < JANELA_MS ? t.n + 1 : 1;
+  tentativas.set(origem, { n, ultima: agora });
+  return n <= MAX_TENTATIVAS;
 }
 
-export function registrarFalhaDeLogin(origem: string, agora: number = Date.now()): void {
-  if (falhas.size > 5000) falhas.clear();
-  const f = falhas.get(origem);
-  if (f && agora - f.desde < JANELA_MS) f.n += 1;
-  else falhas.set(origem, { n: 1, desde: agora });
+/**
+ * Login certo devolve a tentativa, mas não apaga os erros anteriores: quem tem a senha da equipe
+ * não consegue zerar o contador para seguir testando a senha do admin.
+ */
+export function loginCerto(origem: string): void {
+  const t = tentativas.get(origem);
+  if (t) t.n = Math.max(t.n - 1, 0);
 }
-
-export const limparFalhasDeLogin = (origem: string) => void falhas.delete(origem);

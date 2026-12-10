@@ -14,12 +14,12 @@ export class ErroSaleswork extends Error {
 
 type Parametros = Record<string, string | number | undefined>;
 
-export async function sw<T>(chave: string, caminho: string, parametros: Parametros = {}, metodo: "GET" | "POST" = "GET"): Promise<T> {
+export async function sw<T>(chave: string, caminho: string, parametros: Parametros = {}, metodo: "GET" | "POST" = "GET", limiteMs = 20_000): Promise<T> {
   const url = new URL(BASE + caminho);
   for (const [k, v] of Object.entries(parametros)) if (v !== undefined) url.searchParams.set(k, String(v));
   let resposta: Response;
   try {
-    resposta = await fetch(url, { method: metodo, headers: { Authorization: `Bearer ${chave}`, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(20_000) });
+    resposta = await fetch(url, { method: metodo, headers: { Authorization: `Bearer ${chave}`, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(limiteMs) });
   } catch {
     throw new ErroSaleswork(502, "sem_resposta", "O SalesWork não respondeu. Tente de novo em instantes.");
   }

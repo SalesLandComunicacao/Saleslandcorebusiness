@@ -11,7 +11,7 @@ import {
   noShow,
   receita,
   roas,
-  ratearCustos,
+  custosDoPeriodo,
   roi,
   showUp,
   somar,
@@ -304,16 +304,21 @@ describe("distribuir", () => {
   });
 });
 
-describe("ratearCustos", () => {
-  it("entra na proporção dos dias, com o mês valendo 30", () => {
-    expect(ratearCustos(2600, 30)).toBe(2600);
-    expect(ratearCustos(2600, 90)).toBe(7800);
-    expect(ratearCustos(2600, 1)).toBe(86.67);
-    expect(ratearCustos(0, 30)).toBe(0);
+describe("custosDoPeriodo", () => {
+  it("mês inteiro vale exatamente o custo mensal, tenha 28, 30 ou 31 dias", () => {
+    expect(custosDoPeriodo(2600, "2026-11-01", "2026-11-30")).toBe(2600);
+    expect(custosDoPeriodo(2600, "2026-10-01", "2026-10-31")).toBe(2600);
+    expect(custosDoPeriodo(2600, "2026-02-01", "2026-02-28")).toBe(2600);
   });
-  it("mês cheio nunca passa do custo mensal quando se informam os dias reais do mês", () => {
-    expect(ratearCustos(2600, 31, 31)).toBe(2600);
-    expect(ratearCustos(2600, 28, 28)).toBe(2600);
-    expect(ratearCustos(2600, 9, 31)).toBe(754.84);
+  it("período parcial entra na proporção dos dias do mês", () => {
+    expect(custosDoPeriodo(3100, "2026-12-01", "2026-12-09")).toBe(900);
+    expect(custosDoPeriodo(3100, "2026-12-09", "2026-12-09")).toBe(100);
+    expect(custosDoPeriodo(0, "2026-12-01", "2026-12-09")).toBe(0);
+  });
+  it("período que cruza meses soma a parte de cada um", () => {
+    // 21 dias de novembro (21/30) + 9 de dezembro (9/31)
+    expect(custosDoPeriodo(3000, "2026-11-10", "2026-12-09")).toBe(2970.97);
+    // trimestre fechado
+    expect(custosDoPeriodo(1000, "2026-10-01", "2026-12-31")).toBe(3000);
   });
 });

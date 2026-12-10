@@ -1,23 +1,24 @@
 "use client";
 
 import { reais, reaisCentavos, vezes } from "@/lib/format";
-import { cplq, ratearCustos, receita, roas, roi, soPago, somar, statusMeta } from "@/lib/metrics";
+import { cplq, custosDoPeriodo, receita, roas, roi, soPago, somar, statusMeta } from "@/lib/metrics";
 import type { Custo, LinhaOrigem, Metas, ReceitaMes } from "@/lib/types";
 import { ROTULO_META } from "./KpiCards";
 import { botaoSecundario, Painel, Pendente, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
 /** `linhas` segue o filtro de canal; `linhasTodas` não, e é a base do ROI (os custos fixos são da operação inteira). */
-type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; dias: number; meses: ReceitaMes[]; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
+type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; periodo: { inicio: string; fim: string; dias: number }; meses: ReceitaMes[]; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
 
 const campo = "num min-h-11 w-28 rounded-lg border border-line bg-white px-2 text-right text-sm text-espresso";
 const COR_STATUS = { ok: "text-pos", limite: "text-amber-text", acima: "text-neg" } as const;
 const numero = (v: string) => Math.max(0, Number(v) || 0);
 
-export function Financeiro({ linhas, linhasTodas, dias, meses, custos, setCustos, metas, setMetas }: Props) {
+export function Financeiro({ linhas, linhasTodas, periodo, meses, custos, setCustos, metas, setMetas }: Props) {
   const t = somar(linhas);
   const tTodas = somar(linhasTodas);
   const fixosMes = custos.reduce((s, c) => s + c.valor, 0);
-  const fixos = ratearCustos(fixosMes, dias);
+  const fixos = custosDoPeriodo(fixosMes, periodo.inicio, periodo.fim);
+  const { dias } = periodo;
   const max = Math.max(...meses.map((m) => m.valor), 1);
   const custo = cplq(linhas);
   const status = statusMeta(custo, metas.cplq);

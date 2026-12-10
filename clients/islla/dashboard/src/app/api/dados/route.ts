@@ -30,6 +30,8 @@ export async function GET(pedido: Request) {
   // "Ver como" só rebaixa: o admin pode ver como atendimento, nunca o contrário.
   const papel: Papel = proprio === "admin" && url.searchParams.get("verComo") === "atendimento" ? "atendimento" : proprio;
 
+  // Mesmo com erro, a tela precisa saber que há sessão aberta, para oferecer o botão Sair.
+  const falha = (status: number, codigo: string, mensagem: string) => Response.json({ erro: { codigo, mensagem }, logado: acesso.tipo === "logado" }, { status });
   try {
     const dados = recortarPorPapel(await carregarDados(periodo), papel);
     const corpo: RespostaDados = { dados, papel, podeTrocarPapel: proprio === "admin", logado: acesso.tipo === "logado" };
@@ -38,9 +40,9 @@ export async function GET(pedido: Request) {
     if (e instanceof ErroSaleswork) {
       // Chave errada ou revogada é problema de configuração, não do usuário: não vira pedido de login.
       const status = e.status === 401 || e.status === 403 ? 502 : e.status >= 400 && e.status < 600 ? e.status : 502;
-      return erro(status, e.codigo, e.message);
+      return falha(status, e.codigo, e.message);
     }
     console.error("Falha ao montar os dados do dashboard", e);
-    return erro(500, "erro_interno", "Não foi possível montar os dados agora.");
+    return falha(500, "erro_interno", "Não foi possível montar os dados agora.");
   }
 }
