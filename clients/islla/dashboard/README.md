@@ -33,9 +33,9 @@ Convenções do CRM das quais o cálculo depende:
 - Pós-venda com **Paciente** na 1ª etapa (orçamento aberto) e **Protocolo fechado** na 2ª.
 - **O valor nativo da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.** A API não envia campos personalizados, então o valor não pode ficar em campo personalizado (os campos "Valor do orçamento" e "Valor fechado" foram apagados do CRM em 10/12). O dashboard avisa quando há protocolo fechado sem valor. O mesmo vale para o valor da matrícula no pipeline Cursos.
 - "Orçado" = oportunidade no Pós-venda com valor preenchido (ou já fechada). Sem valor, conta só como compareceu.
-- **Protocolo fechado também deve ser marcado como Ganho.** Os cards contam pela etapa; o gráfico de receita mensal vem do SalesWork, que conta o que foi ganho.
-- Pós-venda sem lead de origem (paciente antigo que voltou direto) fica fora do funil e da receita dos cards; o dashboard avisa quantos são e quanto somam.
-- Lead = oportunidade que está ou já esteve no Atendimento. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
+- **Protocolo fechado também deve ser marcado como Ganho.** Os cards contam quem chegou à etapa Protocolo fechado ou está como Ganho; o gráfico de receita mensal vem do SalesWork, que conta o que foi ganho.
+- Pós-venda sem lead de origem (paciente antigo que voltou direto, ou lead criado mais de 90 dias antes do período) fica fora do funil e da receita dos cards; o dashboard avisa quantos são e quanto somam.
+- Lead = oportunidade que está ou já esteve no Atendimento, ou que está no Follow-up. Quem está ou já esteve no pipeline Cursos conta só na aba Cursos.
 - O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
 
 ## O que a API do SalesWork ainda não entrega

@@ -69,6 +69,8 @@ export type Lead = {
   orcamentoAberto: number;
   /** Fechou protocolo, mas a oportunidade está sem valor: a receita dele não aparece. */
   semValor: boolean;
+  /** Cada protocolo fechado do lead, com o instante do fechamento (para saber se veio depois de um retorno). */
+  fechamentos: { em: number; valor: number }[];
 };
 
 export type Analise = {
@@ -114,7 +116,7 @@ export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[
       .filter((l) => l.op.id !== op.id && instante(l.op.criadaEm) <= instante(op.criadaEm))
       .sort((a, b) => instante(b.op.criadaEm) - instante(a.op.criadaEm))[0];
   const novoLead = (op: SwOportunidade, n: number) => {
-    const lead: Lead = { op, dia: diaLocal(op.criadaEm), nivel: Math.max(n, 0), orcado: false, protocolo: false, receita: 0, orcamentoAberto: 0, semValor: false };
+    const lead: Lead = { op, dia: diaLocal(op.criadaEm), nivel: Math.max(n, 0), orcado: false, protocolo: false, receita: 0, orcamentoAberto: 0, semValor: false, fechamentos: [] };
     leads.push(lead);
     donoDe.set(op.id, lead);
     porContato.set(op.contatoId, [...(porContato.get(op.contatoId) ?? []), lead]);
@@ -134,6 +136,8 @@ export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[
   }
   // 2ª passada: nascida no Pós-venda pertence ao lead anterior do contato. Sem lead anterior, só
   // vira lead se depois passou pelo Atendimento (ex.: paciente antigo que voltou a ser atendido).
+  // Da mais antiga para a mais nova, para o resultado não depender da ordem em que a API entrega.
+  nascidasNoPosvenda.sort((a, b) => instante(a.criadaEm) - instante(b.criadaEm));
   for (const op of nascidasNoPosvenda) {
     const dono = leadAnterior(op);
     if (dono) donoDe.set(op.id, dono);
@@ -160,6 +164,9 @@ export function analisar(pipelines: SwPipeline[], oportunidades: SwOportunidade[
       dono.protocolo = true;
       dono.receita += valor;
       if (valor <= 0) dono.semValor = true;
+      // Quando fechou: 1ª chegada a Protocolo fechado (ou adiante); sem histórico, a última mudança de etapa.
+      const chegadas = eventosDe(op).filter((e) => (posvenda?.indice.get(e.etapaId) ?? -1) >= 1).map((e) => instante(e.ocorreuEm));
+      dono.fechamentos.push({ em: chegadas.length ? Math.min(...chegadas) : instante(op.etapaMudouEm ?? op.criadaEm), valor });
     } else if (valor > 0) {
       // A oportunidade nasce em Paciente quando a pessoa comparece; só vira orçamento com valor.
       dono.orcado = true;
@@ -229,7 +236,10 @@ export function tendenciaDeLeads(a: Analise, intervalo: Intervalo): number[] {
   return pontos;
 }
 
-/** Leads que saíram de uma etapa do Follow-up e voltaram ao Atendimento no intervalo (por evento). */
+/**
+ * Leads que saíram de uma etapa do Follow-up e voltaram ao Atendimento no intervalo (por evento).
+ * `fecharam` e `receita` contam só protocolos fechados DEPOIS dessa volta. Contato de curso fica fora.
+ */
 export function followupDoIntervalo(a: Analise, historico: SwEvento[], intervalo: Intervalo): FollowupEtapa[] {
   const { atendimento, followup } = a.estrutura;
   if (!atendimento || !followup) return [];
@@ -238,7 +248,12 @@ export function followupDoIntervalo(a: Analise, historico: SwEvento[], intervalo
   // (contatos recuperados e receita) não contam ninguém em dobro. O retorno de uma oportunidade
   // nascida no Pós-venda conta para o lead de origem dela.
   const ultimoRetorno = new Map<string, { de: number; em: number }>();
+  // Oportunidade que tocou o pipeline Cursos em algum evento é contato de curso.
+  const cursos = a.estrutura.cursos?.indice;
+  const tocouCursos = (e: SwEvento) => Boolean(cursos && (cursos.has(e.etapaId) || (e.etapaAnteriorId !== null && cursos.has(e.etapaAnteriorId))));
+  const deCurso = new Set([...a.porOportunidade].filter(([, evs]) => evs.some(tocouCursos)).map(([id]) => id));
   for (const ev of historico) {
+    if (deCurso.has(ev.oportunidadeId)) continue;
     if (!ev.mudouEtapa || !ev.etapaAnteriorId || !dentro(diaLocal(ev.ocorreuEm), intervalo)) continue;
     const de = followup.indice.get(ev.etapaAnteriorId);
     if (de === undefined || !atendimento.indice.has(ev.etapaId)) continue;
@@ -248,12 +263,12 @@ export function followupDoIntervalo(a: Analise, historico: SwEvento[], intervalo
     if (!atual || em > atual.em) ultimoRetorno.set(chave, { de, em });
   }
   const leadPorId = new Map(a.leads.map((l) => [l.op.id, l]));
-  for (const [id, { de }] of ultimoRetorno) {
+  for (const [id, { de, em }] of ultimoRetorno) {
     etapas[de].voltaram += 1;
-    const lead = leadPorId.get(id);
-    if (lead?.protocolo) {
+    const depois = (leadPorId.get(id)?.fechamentos ?? []).filter((f) => f.em >= em);
+    if (depois.length) {
       etapas[de].fecharam += 1;
-      etapas[de].receita += lead.receita;
+      etapas[de].receita += depois.reduce((t, f) => t + f.valor, 0);
     }
   }
   return etapas;

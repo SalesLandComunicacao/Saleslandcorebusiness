@@ -68,7 +68,8 @@ const tentativas = new Map<string, { n: number; ultima: number }>();
  * simultâneos não passem todos pela checagem. O bloqueio dura 15 minutos a partir da última tentativa.
  */
 export function tentarLogin(origem: string, agora: number = Date.now()): boolean {
-  if (tentativas.size > 5000) tentativas.clear();
+  // Mapa cheio: sai só o que já venceu. Bloqueio em vigor nunca é apagado por excesso de origens.
+  if (tentativas.size > 5000) for (const [o, v] of tentativas) if (agora - v.ultima >= JANELA_MS) tentativas.delete(o);
   const t = tentativas.get(origem);
   const n = t && agora - t.ultima < JANELA_MS ? t.n + 1 : 1;
   tentativas.set(origem, { n, ultima: agora });

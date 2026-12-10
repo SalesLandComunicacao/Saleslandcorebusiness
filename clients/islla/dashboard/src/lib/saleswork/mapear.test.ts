@@ -131,6 +131,23 @@ describe("casos de borda da coorte", () => {
     const t = linhasDe([op("movida", "P", "p1", { valor: 5000, status: "won" })], [ev("movida", "P", "p0", "a6")]);
     expect([t.leads, t.protocolos, t.receitaProtocolos]).toEqual([1, 1, 5000]);
   });
+  it("follow-up não conta protocolo fechado antes da volta", () => {
+    const oportunidades = [op("l", "A", "a2", { contatoId: "c", criadaEm: "2026-09-01T15:00:00.000Z" }), op("pv", "P", "p1", { contatoId: "c", valor: 5000, status: "won", criadaEm: "2026-09-10T15:00:00.000Z", etapaMudouEm: "2026-09-10T16:00:00.000Z" })];
+    const historico = [ev("l", "F", "f5", "a6", "2026-10-01T15:00:00.000Z"), ev("l", "A", "a2", "f5", "2026-11-13T15:00:00.000Z")];
+    const a = analisar(PIPELINES, oportunidades, historico);
+    expect(followupDoIntervalo(a, historico, NOV)[5]).toMatchObject({ voltaram: 1, fecharam: 0, receita: 0 });
+  });
+  it("duas oportunidades nascidas no Pós-venda do mesmo contato dão um lead só, em qualquer ordem", () => {
+    const x = op("x", "A", "a2", { contatoId: "c", criadaEm: "2026-11-05T15:00:00.000Z" });
+    const y = op("y", "A", "a2", { contatoId: "c", criadaEm: "2026-11-15T15:00:00.000Z" });
+    const historico = [ev("x", "A", "a2", "p0", "2026-11-06T15:00:00.000Z"), ev("y", "A", "a2", "p0", "2026-11-16T15:00:00.000Z")];
+    for (const ordem of [[x, y], [y, x]]) expect(analisar(PIPELINES, ordem, historico).leads.map((l) => l.op.id)).toEqual(["x"]);
+  });
+  it("contato de curso que volta do Follow-up não conta como recuperado", () => {
+    const historico = [ev("aluna", "F", "f5", "c0", "2026-11-11T15:00:00.000Z"), ev("aluna", "A", "a2", "f5", "2026-11-13T15:00:00.000Z")];
+    const a = analisar(PIPELINES, [op("aluna", "A", "a2")], historico);
+    expect(followupDoIntervalo(a, historico, NOV).reduce((n, e) => n + e.voltaram, 0)).toBe(0);
+  });
   it("compara datas pelo instante, não pelo texto", () => {
     const t = linhasDe([op("lead", "A", "a6", { contatoId: "c", criadaEm: "2026-11-10T15:00:00Z" }), op("pv", "P", "p1", { contatoId: "c", valor: 1000, criadaEm: "2026-11-10T15:00:00.000Z" })]);
     expect(t.protocolos).toBe(1);

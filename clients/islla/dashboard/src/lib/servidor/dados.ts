@@ -62,7 +62,7 @@ async function doSaleswork(chave: string, periodo: ChavePeriodo): Promise<DadosD
   const semValor = protocolosSemValor(analise, atual);
   if (semValor > 0) avisos.push(`${semValor} protocolo(s) fechado(s) no período estão sem valor na oportunidade: a receita deles não entra. O valor precisa estar no campo de valor da oportunidade, no Pós-venda.`);
   const orfas = posvendaSemOrigem(analise, atual);
-  if (orfas.qtd > 0) avisos.push(`${orfas.qtd} oportunidade(s) do Pós-venda criadas no período não têm lead de origem (R$ ${orfas.valor.toLocaleString("pt-BR")}): ficam fora do funil e da receita. É o caso de paciente antigo que voltou direto, ou de histórico de etapas incompleto.`);
+  if (orfas.qtd > 0) avisos.push(`${orfas.qtd} oportunidade(s) do Pós-venda criadas no período não têm lead de origem (R$ ${orfas.valor.toLocaleString("pt-BR")}): ficam fora do funil e da receita. É o caso de paciente antigo que voltou direto, de lead criado antes da janela lida (90 dias antes do período) ou de histórico de etapas incompleto.`);
   const tendencia: ReceitaMes[] = (resumo?.resumo?.trend ?? []).slice(-12).map((m) => ({ mes: mesCurto(m.month), valor: m.value ?? 0 }));
   if (tendencia.length === 0) indisponiveis.push("receitaMensal");
 

@@ -126,7 +126,8 @@ export default function Dashboard() {
   }
 
   async function sair() {
-    await fetch("/api/logout", { method: "POST" });
+    // Sem rede o cookie pode ficar, mas o aparelho é limpo de qualquer jeito.
+    await fetch("/api/logout", { method: "POST" }).catch(() => undefined);
     // Custos e metas não ficam no aparelho depois de sair (ele pode ser dividido com a equipe).
     try {
       window.localStorage.removeItem(CHAVE_AJUSTES);

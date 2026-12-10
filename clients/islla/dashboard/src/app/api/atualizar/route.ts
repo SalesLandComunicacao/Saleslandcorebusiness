@@ -6,11 +6,13 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function POST(pedido: Request) {
-  const recusado = outraOrigem(pedido) ?? recusa(await acessoAtual());
+  const acesso = await acessoAtual();
+  const recusado = outraOrigem(pedido) ?? recusa(acesso);
   if (recusado) return recusado;
+  const admin = acesso.tipo !== "logado" || acesso.papel === "admin";
   try {
     return Response.json({ ok: true, concluida: await pedirAtualizacao() });
   } catch (e) {
-    return erro(502, e instanceof ErroSaleswork ? e.codigo : "erro_interno", e instanceof ErroSaleswork ? e.message : "Não foi possível pedir a atualização.");
+    return erro(502, e instanceof ErroSaleswork ? e.codigo : "erro_interno", e instanceof ErroSaleswork && admin ? e.message : "Não foi possível pedir a atualização.");
   }
 }

@@ -107,7 +107,7 @@ export type Atendimento = {
 
 /**
  * Leads que estavam em uma etapa do Follow-up, responderam e voltaram para o Atendimento NO PERÍODO
- * (por evento: data da volta; cada lead conta uma vez, na etapa de onde voltou por último). `fecharam` e `receita` são desses que voltaram, até o momento da consulta.
+ * (por evento: data da volta; cada lead conta uma vez, na etapa de onde voltou por último). `fecharam` e `receita` são desses que voltaram e fecharam protocolo depois da volta, até o momento da consulta.
  */
 export type FollowupEtapa = { etapa: string; voltaram: number; fecharam: number; receita: number };
 /** Oportunidades marcadas como Perdidas no período (por evento: data da perda), pelo motivo obrigatório. */
