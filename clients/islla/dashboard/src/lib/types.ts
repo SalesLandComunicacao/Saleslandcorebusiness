@@ -1,5 +1,5 @@
-// Contrato de dados do dashboard. O Saleswork deve entregar estas mesmas formas.
-// A lista completa do que cada tela consome está em `DadosDashboard`, no fim do arquivo.
+// Contrato de dados do dashboard: o que as telas consomem, venha do modo demonstração (`mock.ts`)
+// ou da API de dados do SalesWork (`saleswork/mapear.ts`). A lista completa está em `DadosDashboard`.
 //
 // REGRA DE CONTAGEM DO FUNIL (coorte): cada linha conta as oportunidades que ENTRARAM EM RECEPÇÃO
 // no período. Os campos de etapa dizem quantas dessas chegaram àquela etapa OU A UMA POSTERIOR,
@@ -161,7 +161,30 @@ export type ReceitaMes = { mes: string; valor: number };
  * da Visão Geral são reduzidos pela fatia de leads do canal só para a tela não se contradizer; se quiser
  * isso com dado real, `followup`, `motivosPerda` e `atendimento` precisam vir também por canal.
  */
+/**
+ * Blocos que a API de dados do SalesWork v1 ainda não entrega (não há agendamentos nem campos
+ * personalizados nela). A tela mostra "ainda não disponível" em vez de zero.
+ */
+export type Indisponivel =
+  | "faltas"
+  | "consultasPagas"
+  | "atendimento"
+  | "motivosPerda"
+  | "procedimentos"
+  | "queixas"
+  | "carteira"
+  | "retencao"
+  | "pacienteModelo"
+  | "cursosPorCurso"
+  | "receitaMensal";
+
 export type DadosDashboard = {
+  /** De onde vieram os números: dados fictícios ou a API do SalesWork. */
+  fonte: "demo" | "saleswork";
+  /** Blocos sem dado nesta fonte. Vazio na demonstração. */
+  indisponiveis: Indisponivel[];
+  /** Avisos para quem opera (ex.: Meta não conectada, pipeline não encontrado). */
+  avisos: string[];
   /** Uma linha por campanha (pago) e por origem (orgânico). Base dos cards, funil, origens, campanhas e Financeiro. */
   linhas: LinhaOrigem[];
   /** Horário da última sincronização com o CRM (ISO), mostrado no cabeçalho. */
@@ -184,8 +207,8 @@ export type DadosDashboard = {
   queixas: QueixaResumo[];
   primeiraVez: PrimeiraVezResumo[];
   carteira: PacienteCiclo[];
-  retencao: Retencao;
-  pacienteModelo: PacienteModelo;
+  retencao: Retencao | null;
+  pacienteModelo: PacienteModelo | null;
   cursos: CursosResumo;
   /** Últimos 12 meses, todos os canais. O mês corrente é parcial. */
   receitaMensal: ReceitaMes[];

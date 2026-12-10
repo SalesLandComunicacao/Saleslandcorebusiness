@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { receita, somar } from "./metrics";
-import { dadosDoPeriodo, PERIODOS } from "./mock";
+import { dadosDoPeriodo } from "./mock";
+import { PERIODOS } from "./periodos";
 
 describe("dadosDoPeriodo (contrato completo)", () => {
   it.each(PERIODOS.map((p) => p.chave))("%s: listas auxiliares batem com as linhas", (chave) => {

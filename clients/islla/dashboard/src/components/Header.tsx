@@ -1,4 +1,4 @@
-import { PERIODOS, type ChavePeriodo } from "@/lib/mock";
+import { PERIODOS, type ChavePeriodo } from "@/lib/periodos";
 import { podeVer } from "@/lib/permissoes";
 import type { Aba, FiltroCanal, Papel } from "@/lib/types";
 
@@ -34,12 +34,20 @@ type Props = {
   setCanal: (c: FiltroCanal) => void;
   papel: Papel;
   setPapel: (p: Papel) => void;
+  /** Só o admin (ou a demonstração aberta) pode ver como outro perfil. */
+  podeTrocarPapel: boolean;
+  /** Intervalo de datas do período, já formatado. */
+  intervalo: string;
+  /** "demo" mostra o selo de dados fictícios. */
+  fonte: "demo" | "saleswork" | null;
   atualizadoAs: string;
+  atualizando: boolean;
   onAtualizar: () => void;
+  /** Presente quando há sessão aberta. */
+  onSair?: () => void;
 };
 
 export function Header(p: Props) {
-  const intervalo = PERIODOS.find((x) => x.chave === p.periodo)?.intervalo;
   const abas = ABAS.filter((a) => a.chave !== "financeiro" || podeVer(p.papel, "abaFinanceiro"));
   return (
     <header className="relative z-10 border-b border-line bg-clinic/85 backdrop-blur">
@@ -52,7 +60,8 @@ export function Header(p: Props) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
-          <label className="flex items-center gap-2 text-xs text-muted">
+          {p.fonte === "demo" && <span className="rounded-full border border-champagne bg-champagne-light/50 px-3 py-1 text-xs font-semibold text-espresso">Demonstração · dados fictícios</span>}
+          {p.podeTrocarPapel && <label className="flex items-center gap-2 text-xs text-muted">
             Ver como
             <select
               value={p.papel}
@@ -62,14 +71,15 @@ export function Header(p: Props) {
               <option value="admin">Dra. Islla (admin)</option>
               <option value="atendimento">Madu (atendimento)</option>
             </select>
-          </label>
+          </label>}
           <span role="status" className="flex items-center gap-2 text-espresso">
             <span className="h-2 w-2 rounded-full bg-pos" aria-hidden="true" />
-            GoHighLevel · atualizado às {p.atualizadoAs}
+            {p.fonte === "demo" ? "Dados de exemplo" : "SalesWork"} · atualizado às {p.atualizadoAs}
           </span>
-          <button type="button" onClick={p.onAtualizar} className="min-h-11 rounded-lg bg-champagne px-3.5 text-sm font-semibold text-espresso hover:bg-champagne-2">
-            ↻ Atualizar
+          <button type="button" onClick={p.onAtualizar} disabled={p.atualizando} className="min-h-11 rounded-lg bg-champagne px-3.5 text-sm font-semibold text-espresso hover:bg-champagne-2 disabled:opacity-60">
+            {p.atualizando ? "Atualizando…" : "↻ Atualizar"}
           </button>
+          {p.onSair && <button type="button" onClick={p.onSair} className="min-h-11 rounded-lg border border-line bg-white/70 px-3 text-sm text-espresso">Sair</button>}
         </div>
       </div>
 
@@ -109,7 +119,7 @@ export function Header(p: Props) {
               );
             })}
           </div>
-          <span className="num rounded-lg border border-line bg-white/70 px-3 py-1.5 text-[13px] text-espresso">{intervalo}</span>
+          <span className="num rounded-lg border border-line bg-white/70 px-3 py-1.5 text-[13px] text-espresso">{p.intervalo}</span>
           {p.mostrarCanal && <select
             aria-label="Canal"
             value={p.canal}

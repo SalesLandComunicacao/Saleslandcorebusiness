@@ -1,9 +1,8 @@
 import { dataBR, inteiro, pct, reais } from "@/lib/format";
 import { carteiraDeRenovacao, DIAS_CICLO, dividir } from "@/lib/metrics";
-import { CARTEIRA, followupDoPeriodo, HOJE, PACIENTE_MODELO_BASE, pacientesDoPeriodo, RETENCAO } from "@/lib/mock";
 import { podeVer } from "@/lib/permissoes";
-import type { CicloRenovacao, FaixaRenovacao, Papel, Totais } from "@/lib/types";
-import { LinhaBarra, Painel, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
+import type { CicloRenovacao, DadosDashboard, FaixaRenovacao, Papel } from "@/lib/types";
+import { LinhaBarra, Painel, Pendente, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
 const CICLOS = Object.keys(DIAS_CICLO) as CicloRenovacao[];
 const FAIXAS: { chave: FaixaRenovacao; rotulo: string }[] = [
@@ -23,30 +22,32 @@ function Numero({ rotulo, valor, nota }: { rotulo: string; valor: string; nota?:
   );
 }
 
-/** `totais` são os do período com todos os canais: as listas desta aba são repartidas a partir deles. */
-export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: number; papel: Papel }) {
+const SEM_CAMPOS = "Depende de campos do card no CRM (procedimento, queixa, data do procedimento), que a API do SalesWork ainda não envia.";
+
+/** Esta aba ignora o filtro de canal: tudo aqui é de todos os canais. */
+export function Pacientes({ d, papel }: { d: DadosDashboard; papel: Papel }) {
   const verReceita = podeVer(papel, "receita");
-  const { procedimentos: procs, queixas, primeiraVez: primeira } = pacientesDoPeriodo(totais);
-  const fu = followupDoPeriodo(fator);
-  const modelo = { contatos: Math.round(PACIENTE_MODELO_BASE.contatos * fator), agendados: Math.round(PACIENTE_MODELO_BASE.agendados * fator) };
+  const falta = (b: DadosDashboard["indisponiveis"][number]) => d.indisponiveis.includes(b);
+  const { procedimentos: procs, queixas, primeiraVez: primeira, followup: fu, retencao, pacienteModelo: modelo } = d;
   const maxProc = Math.max(...procs.map((p) => p.procurados), 1);
   const receitaTotal = procs.reduce((s, p) => s + p.receita, 0);
 
-  const carteira = carteiraDeRenovacao(CARTEIRA, HOJE);
+  const carteira = carteiraDeRenovacao(d.carteira, d.dataReferencia);
   const conta = (ciclo: CicloRenovacao, faixa: FaixaRenovacao) => carteira.filter((p) => p.ciclo === ciclo && p.faixa === faixa).length;
 
   return (
     <div className="space-y-4">
       <h2 className={tituloAba}>Pacientes</h2>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Numero rotulo="Taxa de renovação no prazo" valor={pct(dividir(RETENCAO.renovaram, RETENCAO.ciclosVencidos))} nota={`${RETENCAO.renovaram} de ${RETENCAO.ciclosVencidos} ciclos vencidos em 12 meses, renovados em até 30 dias`} />
-        <Numero rotulo="Pacientes com 2+ procedimentos" valor={pct(dividir(RETENCAO.comDoisOuMais, RETENCAO.pacientesAtivos))} nota={`${RETENCAO.comDoisOuMais} de ${RETENCAO.pacientesAtivos} pacientes`} />
-        {verReceita && <Numero rotulo="LTV médio por paciente" valor={reais(RETENCAO.ltvMedio)} nota="Soma dos protocolos do mesmo contato" />}
+      {retencao && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Numero rotulo="Taxa de renovação no prazo" valor={pct(dividir(retencao.renovaram, retencao.ciclosVencidos))} nota={`${retencao.renovaram} de ${retencao.ciclosVencidos} ciclos vencidos em 12 meses, renovados em até 30 dias`} />
+        <Numero rotulo="Pacientes com 2+ procedimentos" valor={pct(dividir(retencao.comDoisOuMais, retencao.pacientesAtivos))} nota={`${retencao.comDoisOuMais} de ${retencao.pacientesAtivos} pacientes`} />
+        {verReceita && <Numero rotulo="LTV médio por paciente" valor={reais(retencao.ltvMedio)} nota="Soma dos protocolos do mesmo contato" />}
         <Numero rotulo="Renovações nos próximos 30 dias" valor={inteiro(carteira.filter((p) => p.faixa === "30").length)} nota="Carteira abaixo" />
-      </div>
+      </div>}
 
-      <Painel titulo="Carteira de renovação" sub={`Ciclos já vencidos e os que vencem nos próximos 90 dias, contados a partir de hoje (${dataBR(HOJE)}). Independe do período selecionado.`}>
+      <Painel titulo="Carteira de renovação" sub={`Ciclos já vencidos e os que vencem nos próximos 90 dias, contados a partir de hoje (${dataBR(d.dataReferencia)}). Independe do período selecionado.`}>
+        {falta("carteira") ? <Pendente>{SEM_CAMPOS} Sem a data e o tipo do procedimento não dá para calcular os ciclos de 120 e 180 dias nem a retenção.</Pendente> : <>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse">
             <thead>
@@ -81,12 +82,13 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-muted">No Saleswork, cada linha abre o card do paciente no CRM (pelo id do contato). Nomes fictícios.</p>
+        {d.fonte === "demo" && <p className="mt-2 text-[11px] text-muted">Nomes fictícios.</p>}
+        </>}
       </Painel>
 
       <div className="grid gap-4 xl:grid-cols-2">
         <Painel titulo="Procedimentos" sub="Mais procurados (interesse do lead) × fechados no período.">
-          <ul className="space-y-3">
+          {falta("procedimentos") ? <Pendente>{SEM_CAMPOS}</Pendente> : <ul className="space-y-3">
             {procs.map((p) => (
               <LinhaBarra
                 key={p.nome}
@@ -101,11 +103,11 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
                 }
               />
             ))}
-          </ul>
+          </ul>}
         </Painel>
 
         <Painel titulo="Conversão por queixa principal" sub="Fechados ÷ leads de cada queixa.">
-          <table className="w-full border-collapse">
+          {falta("queixas") ? <Pendente>{SEM_CAMPOS}</Pendente> : <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-line">
                 <th scope="col" className={th}>Queixa</th>
@@ -127,7 +129,7 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table>}
         </Painel>
 
         <Painel titulo="Recuperação pelo follow-up" sub="Leads que responderam em cada etapa e voltaram para Qualificado.">
@@ -158,11 +160,11 @@ export function Pacientes({ totais, fator, papel }: { totais: Totais; fator: num
         </Painel>
 
         <Painel titulo="Paciente modelo" sub="Público do curso mensal: recebe o valor direto e fica fora do ticket médio.">
-          <div className="grid gap-3 sm:grid-cols-3">
+          {!modelo ? <Pendente>Depende do campo Tipo de contato, que a API do SalesWork ainda não envia.</Pendente> : <div className="grid gap-3 sm:grid-cols-3">
             <Numero rotulo="Contatos no período" valor={inteiro(modelo.contatos)} />
             <Numero rotulo="Agendados" valor={inteiro(modelo.agendados)} />
-            <Numero rotulo="Próximo curso" valor={dataBR(PACIENTE_MODELO_BASE.proximoCurso)} />
-          </div>
+            <Numero rotulo="Próximo curso" valor={dataBR(modelo.proximoCurso)} />
+          </div>}
         </Painel>
       </div>
     </div>

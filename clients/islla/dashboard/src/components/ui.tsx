@@ -99,6 +99,16 @@ export function Vazio({ children }: { children: ReactNode }) {
   return <p className="rounded-xl border border-dashed border-line bg-white/50 px-4 py-6 text-center text-sm text-muted">{children}</p>;
 }
 
+/** Bloco que a API do SalesWork ainda não alimenta. */
+export function Pendente({ children }: { children: ReactNode }) {
+  return (
+    <p className="rounded-xl border border-dashed border-champagne bg-champagne-light/25 px-4 py-5 text-sm text-espresso">
+      <strong className="block text-xs uppercase tracking-[0.06em] text-muted">Ainda não disponível</strong>
+      {children}
+    </p>
+  );
+}
+
 export const th = "px-2 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-muted";
 export const thNum = `${th} text-right`;
 export const td = "px-2 py-2.5 text-sm";

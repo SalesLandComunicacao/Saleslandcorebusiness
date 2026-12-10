@@ -22,6 +22,7 @@ import type {
   ReceitaMes,
   Retencao,
 } from "./types";
+import { intervaloDoPeriodo, type ChavePeriodo } from "./periodos";
 
 type Bruta = [
   id: string, nome: string, investimento: number, leads: number, ia: number, qual: number, neg: number,
@@ -59,17 +60,16 @@ export const LINHAS_BASE: LinhaOrigem[] = [...PAGO.map(paraLinha("pago")), ...OR
 
 export const HOJE = "2026-12-09";
 
-export type ChavePeriodo = "hoje" | "7d" | "14d" | "30d" | "mes" | "mesPassado" | "90d";
-
-export const PERIODOS: { chave: ChavePeriodo; rotulo: string; intervalo: string; dias: number; fator: number; fatorAnterior: number }[] = [
-  { chave: "hoje", dias: 1, rotulo: "Hoje", intervalo: "09/12/2026", fator: 0.033, fatorAnterior: 0.03 },
-  { chave: "7d", dias: 7, rotulo: "7 dias", intervalo: "03/12/2026 até 09/12/2026", fator: 0.23, fatorAnterior: 0.25 },
-  { chave: "14d", dias: 14, rotulo: "14 dias", intervalo: "26/11/2026 até 09/12/2026", fator: 0.47, fatorAnterior: 0.44 },
-  { chave: "30d", dias: 30, rotulo: "30 dias", intervalo: "10/11/2026 até 09/12/2026", fator: 1, fatorAnterior: 0.9 },
-  { chave: "mes", dias: 9, rotulo: "Este mês", intervalo: "01/12/2026 até 09/12/2026", fator: 0.3, fatorAnterior: 0.28 },
-  { chave: "mesPassado", dias: 30, rotulo: "Mês passado", intervalo: "01/11/2026 até 30/11/2026", fator: 1.02, fatorAnterior: 0.88 },
-  { chave: "90d", dias: 90, rotulo: "90 dias", intervalo: "11/09/2026 até 09/12/2026", fator: 2.9, fatorAnterior: 2.5 },
-];
+/** Quanto cada período (e o seu período de comparação) representa dos 30 dias-base. */
+export const FATORES: Record<ChavePeriodo, { fator: number; fatorAnterior: number }> = {
+  hoje: { fator: 0.033, fatorAnterior: 0.03 },
+  "7d": { fator: 0.23, fatorAnterior: 0.25 },
+  "14d": { fator: 0.47, fatorAnterior: 0.44 },
+  "30d": { fator: 1, fatorAnterior: 0.9 },
+  mes: { fator: 0.3, fatorAnterior: 0.28 },
+  mesPassado: { fator: 1.02, fatorAnterior: 0.88 },
+  "90d": { fator: 2.9, fatorAnterior: 2.5 },
+};
 
 /** Reescala uma linha para outro período, mantendo o funil coerente. */
 export function escalarLinha(l: LinhaOrigem, fator: number): LinhaOrigem {
@@ -119,7 +119,7 @@ export function distribuir(total: number, pesos: number[]): number[] {
 }
 
 export function linhasDoPeriodo(chave: ChavePeriodo): { atual: LinhaOrigem[]; anterior: LinhaOrigem[]; fator: number } {
-  const p = PERIODOS.find((x) => x.chave === chave)!;
+  const p = FATORES[chave];
   return {
     atual: LINHAS_BASE.map((l) => escalarLinha(l, p.fator)),
     anterior: LINHAS_BASE.map((l) => escalarLinha(l, p.fatorAnterior)),
@@ -309,22 +309,16 @@ export function cursosDoPeriodo(fator: number): CursosResumo {
 }
 
 /**
- * O contrato completo para um período, montado a partir das peças acima. As telas da demonstração
- * consomem as peças direto (para reagir ao filtro de canal); esta função existe para o compilador
- * garantir que o mock cobre `DadosDashboard` e para servir de exemplo de resposta ao Saleswork.
+ * O contrato completo para um período, com dados fictícios: é o que o dashboard mostra enquanto
+ * não há chave da API do SalesWork configurada.
  */
-/** "dd/mm/aaaa até dd/mm/aaaa" (ou um dia só) → início e fim em ISO. */
-function limites(intervalo: string): { inicio: string; fim: string } {
-  const iso = (d: string) => d.split("/").reverse().join("-");
-  const [de, ate = de] = intervalo.split(" até ");
-  return { inicio: iso(de), fim: iso(ate) };
-}
-
 export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
-  const p = PERIODOS.find((x) => x.chave === chave)!;
   const { atual, anterior, fator } = linhasDoPeriodo(chave);
   const t = somar(atual);
   return {
+    fonte: "demo",
+    indisponiveis: [],
+    avisos: [],
     atualizadoEm: `${HOJE}T11:51:00-03:00`,
     dataReferencia: HOJE,
     linhas: atual,
@@ -349,8 +343,7 @@ export function dadosDoPeriodo(chave: ChavePeriodo): DadosDashboard {
     cursos: cursosDoPeriodo(fator),
     receitaMensal: receita12Meses(),
     custosFixos: CUSTOS_FIXOS_PADRAO,
-    ...limites(p.intervalo),
-    dias: p.dias,
+    ...intervaloDoPeriodo(chave, HOJE),
     metas: METAS_PADRAO,
   };
 }

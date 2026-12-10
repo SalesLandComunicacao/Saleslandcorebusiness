@@ -3,15 +3,14 @@
 import { useState } from "react";
 import { inteiro, pct, reais, reaisCentavos, vezes } from "@/lib/format";
 import { conversaoLead, dividir, metricasCampanha, receita, soOrganico, soPago, somar } from "@/lib/metrics";
-import { ATENDIMENTO_BASE, escalar, followupDoPeriodo, MOTIVOS_PERDA_BASE } from "@/lib/mock";
 import { podeVer } from "@/lib/permissoes";
-import type { LinhaOrigem, Metas, Papel, Totais } from "@/lib/types";
+import type { DadosDashboard, LinhaOrigem, Metas, Papel, Totais } from "@/lib/types";
 import { KpiCards } from "./KpiCards";
 import { SpiralFunnel } from "./SpiralFunnel";
-import { botaoSecundario, LinhaBarra, Painel, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
+import { botaoSecundario, LinhaBarra, Painel, Pendente, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
-/** `fator` já vem proporcional ao filtro de canal, para as listas auxiliares acompanharem os cards. */
-type Props = { linhas: LinhaOrigem[]; anteriores: LinhaOrigem[]; fator: number; comparar: boolean; papel: Papel; metas: Metas };
+/** `linhas` e `anteriores` já vêm com o filtro de canal aplicado; o resto de `d` é sempre de todos os canais. */
+type Props = { d: DadosDashboard; linhas: LinhaOrigem[]; anteriores: LinhaOrigem[]; comparar: boolean; papel: Papel; metas: Metas };
 
 function ReceitaPorOrigem({ linhas, papel }: { linhas: LinhaOrigem[]; papel: Papel }) {
   const [aberto, setAberto] = useState(false);
@@ -87,25 +86,27 @@ function ReceitaPorOrigem({ linhas, papel }: { linhas: LinhaOrigem[]; papel: Pap
   );
 }
 
-function Atendimento({ linhas, fator, papel, metaResposta }: { linhas: LinhaOrigem[]; fator: number; papel: Papel; metaResposta: number }) {
+function Atendimento({ d, linhas, papel, metaResposta }: { d: DadosDashboard; linhas: LinhaOrigem[]; papel: Papel; metaResposta: number }) {
   const t = somar(linhas);
-  const fu = followupDoPeriodo(fator);
-  const voltaram = fu.reduce((s, f) => s + f.voltaram, 0);
-  const recuperado = fu.reduce((s, f) => s + f.receita, 0);
-  const outros = Math.min(Math.round(ATENDIMENTO_BASE.agendadosPorOutros * fator), t.agendados);
-  const { respostaMediaMin: media, respostaMedianaMin: mediana } = ATENDIMENTO_BASE;
+  const semAtendimento = d.indisponiveis.includes("atendimento");
+  const voltaram = d.followup.reduce((s, f) => s + f.voltaram, 0);
+  const recuperado = d.followup.reduce((s, f) => s + f.receita, 0);
+  const outros = Math.min(d.atendimento.agendadosPorOutros, t.agendados);
+  const { respostaMediaMin: media, respostaMedianaMin: mediana } = d.atendimento;
   const min = (n: number | null) => (n === null ? "—" : n.toLocaleString("pt-BR"));
   // Meta zerada = sem meta, como no CPLQ.
   const temMeta = metaResposta > 0 && media !== null;
-  const tempo = media === null ? "sem repasse no período" : `${min(media)} min (mediana ${min(mediana)})`;
+  const tempo = semAtendimento ? "ainda não vem da API" : media === null ? "sem repasse no período" : `${min(media)} min (mediana ${min(mediana)})`;
   const itens = [
     { rotulo: "Qualificados pela I.A", valor: `${inteiro(t.qualificados)} leads (${pct(dividir(t.qualificados, t.atendimentoIA))} dos que responderam)` },
-    { rotulo: "Agendamentos pela Madu", valor: `${inteiro(t.agendados - outros)} de ${inteiro(t.agendados)}` },
+    semAtendimento
+      ? { rotulo: "Agendamentos", valor: inteiro(t.agendados) }
+      : { rotulo: "Agendamentos pela Madu", valor: `${inteiro(t.agendados - outros)} de ${inteiro(t.agendados)}` },
     { rotulo: "Tempo médio de resposta (Madu)", valor: temMeta ? `${tempo} · meta: até ${metaResposta} min` : tempo, tom: temMeta ? (media! <= metaResposta ? "text-pos" : "text-neg") : undefined },
     { rotulo: "Recuperados pelo follow-up", valor: podeVer(papel, "receita") ? `${inteiro(voltaram)} contatos | ${reais(recuperado)}` : `${inteiro(voltaram)} contatos` },
   ];
   return (
-    <Painel titulo="Atendimento & qualificação (I.A + Madu)" sub="Tempo de resposta conta só o horário comercial, a partir do repasse da I.A.">
+    <Painel titulo="Atendimento & qualificação (I.A + Madu)" sub="Tempo de resposta conta só o horário comercial, a partir do repasse da I.A. Follow-up e tempo de resposta: todos os canais.">
       <dl>
         {itens.map((i) => (
           <div key={i.rotulo} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line/60 py-2.5 last:border-0">
@@ -118,12 +119,14 @@ function Atendimento({ linhas, fator, papel, metaResposta }: { linhas: LinhaOrig
   );
 }
 
-function MotivosPerda({ fator }: { fator: number }) {
-  const motivos = escalar(MOTIVOS_PERDA_BASE, fator, ["qtd"]).filter((m) => m.qtd > 0);
+function MotivosPerda({ d }: { d: DadosDashboard }) {
+  const motivos = [...d.motivosPerda].filter((m) => m.qtd > 0).sort((a, b) => b.qtd - a.qtd);
   const total = motivos.reduce((s, m) => s + m.qtd, 0);
   return (
-    <Painel titulo="Motivos de perda" sub="Campo obrigatório ao marcar o lead como Perdido. Estimativa proporcional ao filtro de canal.">
-      {total === 0 ? (
+    <Painel titulo="Motivos de perda" sub="Campo obrigatório ao marcar o lead como Perdido. Todos os canais.">
+      {d.indisponiveis.includes("motivosPerda") ? (
+        <Pendente>O motivo de perda é um campo do card no CRM, e a API do SalesWork ainda não envia campos personalizados.</Pendente>
+      ) : total === 0 ? (
         <Vazio>Nenhum lead perdido no período.</Vazio>
       ) : (
         <ul className="space-y-3">
@@ -220,11 +223,11 @@ function Campanhas({ linhas }: { linhas: LinhaOrigem[] }) {
   );
 }
 
-export function VisaoGeral({ linhas, anteriores, fator, comparar, papel, metas }: Props) {
+export function VisaoGeral({ d, linhas, anteriores, comparar, papel, metas }: Props) {
   return (
     <div className="space-y-4">
       <h2 className={tituloAba}>Visão geral</h2>
-      <KpiCards linhas={linhas} anteriores={anteriores} comparar={comparar} papel={papel} metaCplq={metas.cplq} />
+      <KpiCards linhas={linhas} anteriores={anteriores} comparar={comparar} papel={papel} metaCplq={metas.cplq} tendencia={d.tendenciaLeads} semFaltas={d.indisponiveis.includes("faltas")} />
       <div className="grid gap-4 2xl:grid-cols-[1.55fr_1fr]">
         <div className="min-w-0 space-y-4">
           <SpiralFunnel totais={somar(linhas)} papel={papel} />
@@ -232,8 +235,8 @@ export function VisaoGeral({ linhas, anteriores, fator, comparar, papel, metas }
         </div>
         <div className="min-w-0 space-y-4">
           <ReceitaPorOrigem linhas={linhas} papel={papel} />
-          <Atendimento linhas={linhas} fator={fator} papel={papel} metaResposta={metas.respostaMin} />
-          <MotivosPerda fator={fator} />
+          <Atendimento d={d} linhas={linhas} papel={papel} metaResposta={metas.respostaMin} />
+          <MotivosPerda d={d} />
         </div>
       </div>
     </div>

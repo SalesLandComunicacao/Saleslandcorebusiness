@@ -19,7 +19,8 @@ import {
   ticketMedio,
   variacao,
 } from "./metrics";
-import { cursosDoPeriodo, distribuir, escalarLinha, followupDoPeriodo, LINHAS_BASE, linhasDoPeriodo, pacientesDoPeriodo, PERIODOS, receita12Meses } from "./mock";
+import { cursosDoPeriodo, distribuir, escalarLinha, followupDoPeriodo, LINHAS_BASE, linhasDoPeriodo, pacientesDoPeriodo, FATORES, receita12Meses } from "./mock";
+import { PERIODOS } from "./periodos";
 import { podeVer } from "./permissoes";
 import type { LinhaOrigem } from "./types";
 
@@ -217,7 +218,7 @@ describe("permissões", () => {
 
 describe("escalarLinha", () => {
   it("preserva a ordem do funil em qualquer fator", () => {
-    for (const f of PERIODOS.flatMap((p) => [p.fator, p.fatorAnterior])) {
+    for (const f of Object.values(FATORES).flatMap((p) => [p.fator, p.fatorAnterior])) {
       for (const base of LINHAS_BASE) {
         const l = escalarLinha(base, f);
         const ordem = [l.leads, l.atendimentoIA, l.qualificados, l.negociacao, l.agendados, l.confirmados, l.compareceram, l.orcados, l.protocolos];
@@ -234,7 +235,7 @@ describe("escalarLinha", () => {
 });
 
 describe("listas auxiliares por período", () => {
-  const fatores = PERIODOS.map((p) => p.fator);
+  const fatores = Object.values(FATORES).map((p) => p.fator);
   it("aba Pacientes soma exatamente os totais dos cards, em todos os períodos", () => {
     for (const p of PERIODOS) {
       const t = somar(linhasDoPeriodo(p.chave).atual);

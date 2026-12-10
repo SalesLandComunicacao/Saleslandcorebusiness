@@ -1,14 +1,14 @@
 import { inteiro, pct, reais } from "@/lib/format";
 import { dividir } from "@/lib/metrics";
-import { cursosDoPeriodo } from "@/lib/mock";
 import { podeVer } from "@/lib/permissoes";
-import type { Papel } from "@/lib/types";
+import type { DadosDashboard, Papel } from "@/lib/types";
 import { LinhaBarra, Painel, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
-export function Cursos({ fator, papel }: { fator: number; papel: Papel }) {
+export function Cursos({ d, papel }: { d: DadosDashboard; papel: Papel }) {
   const verReceita = podeVer(papel, "receita");
-  const { funil, porCurso, origens, cicloMedioDias } = cursosDoPeriodo(fator);
-  const topo = funil[0].qtd;
+  const { funil, porCurso, origens, cicloMedioDias } = d.cursos;
+  const topo = funil[0]?.qtd ?? 0;
+  const semDetalhe = d.indisponiveis.includes("cursosPorCurso");
   const maxOrigem = Math.max(...origens.map((o) => o.leads), 1);
 
   return (
@@ -55,7 +55,9 @@ export function Cursos({ fator, papel }: { fator: number; papel: Papel }) {
             <p className="mt-4 text-sm">
               Ciclo médio até a matrícula: <strong className="num">{cicloMedioDias === null ? "sem matrícula no período" : `${cicloMedioDias} dias`}</strong>
             </p>
-            <p className="mt-1 text-[11px] text-muted">Etapas e valores dos cursos são provisórios, até a clínica confirmar.</p>
+            <p className="mt-1 text-[11px] text-muted">
+              {semDetalhe ? "A divisão por curso depende de um campo do card, que a API do SalesWork ainda não envia: por enquanto aparece o total." : "Etapas e valores dos cursos são provisórios, até a clínica confirmar."}
+            </p>
           </Painel>
 
           <Painel titulo="Leads de curso por origem" className="xl:col-span-2">

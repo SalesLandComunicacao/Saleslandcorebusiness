@@ -1,48 +1,83 @@
 # Dashboard comercial · The Clinic | Dra. Islla
 
-Front de referência do dashboard da Dra. Islla Paiva, para ser portado ao Saleswork.
-**Todos os números são de demonstração.**
+Dashboard externo da Dra. Islla Paiva. Lê os dados da **API de dados do SalesWork**
+(https://saleswork.online/docs/api) e, enquanto não há chave configurada, roda em **modo demonstração**
+com dados fictícios.
 
 ## Rodar
 ```bash
 npm install
 npm run dev      # http://localhost:3040
-npm test         # fórmulas e geometria da espiral
+npm test
 npm run lint && npm run typecheck && npm run build
 ```
+
+## Ligar nos dados reais
+1. No SalesWork, abrir o cliente → **Chaves de API** → gerar uma chave de **leitura**.
+2. Copiar `.env.example` para `.env.local` (ou cadastrar as variáveis na Vercel) e preencher:
+   - `SALESWORK_CHAVE`: a chave `swk_...`.
+   - `DASH_SENHA_ADMIN` e `DASH_SENHA_EQUIPE`: senhas da Dra. e da Madu, diferentes entre si.
+3. Subir de novo. O selo "Demonstração" some e aparece a tela de senha.
+
+Com chave e sem senhas, o dashboard não serve nada (evita publicar receita sem proteção).
+Sem chave e com senhas, a demonstração fica protegida por senha.
+
+## Como os números são montados (modo real)
+Tudo em `src/lib/saleswork/mapear.ts`, com testes. O dashboard pede ao SalesWork os pipelines, as
+oportunidades, o histórico de etapas e o investimento da Meta, e monta o funil **por coorte**: dos leads
+criados no período, até onde cada um chegou.
+
+Convenções do CRM das quais o cálculo depende:
+- Pipelines chamados **Atendimento**, **Follow-up**, **Pós-venda** e **Cursos**.
+- Atendimento com 7 etapas, de Recepção a Compareceu, nessa ordem.
+- Pós-venda com **Paciente** na 1ª etapa (orçamento aberto) e **Protocolo fechado** na 2ª.
+- **O valor da oportunidade no Pós-venda é o valor do orçamento e, depois, da venda.**
+- Lead = oportunidade que está ou já esteve no Atendimento. Quem está no pipeline Cursos conta só na aba Cursos.
+- O Pós-venda pode ser a mesma oportunidade movida ou uma nova do mesmo contato, criada depois do lead.
+
+## O que a API do SalesWork ainda não entrega
+A v1 não tem agendamentos nem campos personalizados. Esses blocos aparecem como "Ainda não disponível":
+
+| Bloco | O que falta na API |
+|---|---|
+| No-show e show-up | Status dos agendamentos (compareceu / faltou) |
+| Tempo de resposta e "agendados por outros" | Horário do repasse da I.A e da 1ª resposta humana |
+| Motivos de perda | Campo "Motivo de perda" da oportunidade |
+| Procedimentos, queixas, primeira vez | Campos do contato e da oportunidade |
+| Carteira de renovação e retenção | Procedimento fechado e data do procedimento |
+| Paciente modelo | Campo "Tipo de contato" |
+| Matrículas por curso | Campo com o nome do curso (hoje aparece só o total) |
+| Consultas de R$ 250 pagas | Campo "Consulta paga" |
+
+Quando a API passar a enviar esses dados, basta preencher os campos correspondentes em
+`servidor/dados.ts` e tirar o bloco de `SEM_DADO_NA_API`.
 
 ## Onde está cada coisa
 | Arquivo | Conteúdo |
 |---|---|
-| `src/lib/types.ts` | Contrato de dados. `DadosDashboard` lista tudo o que as telas consomem; o topo do arquivo traz a regra de contagem do funil |
-| `src/lib/metrics.ts` | Fórmulas (CPLQ, ROAS, ROI, no-show, gargalo, renovação) |
-| `src/lib/permissoes.ts` | O que cada perfil enxerga |
-| `src/lib/spiral.ts` | Geometria do funil em espiral (adapta-se ao número de etapas) |
-| `src/lib/mock.ts` | Dados de demonstração; trocar pela leitura real do GHL |
+| `src/lib/types.ts` | Contrato de dados das telas (`DadosDashboard`) e a regra de contagem do funil |
+| `src/lib/metrics.ts` | Fórmulas (CPLQ, ROAS, ROI, no-show, gargalo, renovação, rateio de custos) |
+| `src/lib/periodos.ts` | Intervalos de datas de cada período e do período de comparação |
+| `src/lib/saleswork/` | Cliente HTTP da API e conversão das respostas para o contrato |
+| `src/lib/servidor/` | Carga dos dados (com guarda de 5 min), sessão por senha e controle de acesso |
+| `src/lib/recorte.ts` | Tira os valores em dinheiro da resposta para o perfil Atendimento, no servidor |
+| `src/lib/mock.ts` | Dados fictícios do modo demonstração |
+| `src/app/api/` | Rotas `dados`, `atualizar`, `login` e `logout` |
 | `src/components/` | Abas Visão Geral, Pacientes, Cursos e Financeiro |
 
-## O que é demonstração e precisa virar real no Saleswork
-- **Permissões:** o seletor "Ver como" só mostra o que cada perfil enxerga; neste front todos os dados chegam ao navegador. No Saleswork a API não pode enviar receita, CPLQ, ROAS, investimento nem custos ao perfil Atendimento: o filtro é no servidor.
-- **Listas auxiliares:** procedimentos, queixas e "primeira vez" são repartidos a partir dos totais dos cards; motivos de perda, follow-up e cursos têm base própria no mock. Com dado real, cada uma é uma consulta própria, com a forma descrita em `DadosDashboard`.
-- **Regra de contagem do funil:** por coorte (leads que entraram no período e até onde chegaram), descrita no topo de `types.ts`. É o que mantém o funil decrescente. Se a decisão for contar por evento, o funil e os tooltips precisam mudar.
-- **Custos fixos:** o contrato entrega o valor mensal cheio; o rateio pelos dias do período é feito por `ratearCustos` (mês de 30 dias na demonstração; no real, usar `inicio` e `fim` do período e os dias reais de cada mês).
-- **`dadosDoPeriodo` em `mock.ts`:** monta o `DadosDashboard` inteiro e serve de exemplo de resposta. As telas ainda leem as peças do mock direto; ao portar, trocar por uma única consulta.
-- **Minigráfico do card de leads:** série fixa; no real, leads por dia do período.
-- **Gargalo:** menor passagem com base de pelo menos 20 oportunidades e abaixo de 70% (`LIMITE_GARGALO`). O limite é uma proposta; ajustar com o Ives.
-- **Atualizar:** só troca o horário; no Saleswork dispara a reconciliação com o GHL.
-- **Períodos:** os dados são reescalados a partir dos 30 dias; não há intervalo livre de datas.
-- **Custos fixos e metas:** ficam em memória; precisam ser persistidos.
-- **Receita mensal:** no real é por data de fechamento; os cards são por coorte. Na demonstração os dois batem de propósito.
-- **Período de comparação:** regra por tipo de período descrita em `linhasAnteriores` (`types.ts`).
-- **Filtro por tipo de contato** (Paciente / Paciente modelo): previsto na especificação, ainda não implementado aqui.
-- **Carteira de renovação:** cada paciente deve abrir o card no CRM.
+## Limites conhecidos
+- **Sem teste contra a API real:** ainda não existe chave para este cliente. A integração foi conferida
+  com testes e com uma API simulada que segue a documentação. Validar os números com a primeira chave.
+- **Metas e custos fixos** não existem na API: o admin ajusta na aba Financeiro e o navegador guarda
+  (não sincroniza entre aparelhos). Meta inicial de CPLQ: R$ 30.
+- **Receita mensal (12 meses):** usa a série `trend` do `/resumo` do SalesWork, pelas regras de lá.
+- **Histórico de etapas:** só existe a partir de quando o SalesWork começou a gravar. Antes disso, vale a
+  etapa atual da oportunidade.
+- **Gargalo:** menor passagem com base de pelo menos 20 oportunidades e abaixo de 70%. O limite é uma proposta.
+- **Períodos:** não há intervalo livre de datas.
 - **Logo:** monograma provisório, até a clínica enviar o arquivo.
 
-## Decisões do Ives (09/12)
-- Meta inicial de CPLQ: R$ 30 (editável na aba Financeiro).
-- Funil de atendimento com 9 etapas.
-
-## A confirmar
-- Regra de contagem do funil: coorte (adotada aqui) ou evento.
+## A confirmar com o Ives
+- Regra de contagem do funil: coorte (adotada) ou evento.
 - Etapas e valores do pipeline Cursos.
 - Limite do gargalo (70%).

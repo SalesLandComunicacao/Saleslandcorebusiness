@@ -1,0 +1,27 @@
+import { cookies } from "next/headers";
+import type { Papel } from "../types";
+import { chaveDoSaleswork } from "./dados";
+import { COOKIE_SESSAO, lerSessao, senhasDoAmbiente } from "./sessao";
+
+export type Acesso =
+  /** Demonstração sem senhas: qualquer um vê, e o perfil é escolhido na tela. */
+  | { tipo: "aberto" }
+  | { tipo: "logado"; papel: Papel }
+  | { tipo: "sem-login" }
+  /** Há chave do SalesWork (dados reais) mas faltam as senhas: nada é servido. */
+  | { tipo: "mal-configurado" };
+
+export async function acessoAtual(): Promise<Acesso> {
+  const senhas = senhasDoAmbiente();
+  if (!senhas) return chaveDoSaleswork() ? { tipo: "mal-configurado" } : { tipo: "aberto" };
+  const papel = lerSessao((await cookies()).get(COOKIE_SESSAO)?.value, senhas);
+  return papel ? { tipo: "logado", papel } : { tipo: "sem-login" };
+}
+
+export const erro = (status: number, codigo: string, mensagem: string) => Response.json({ erro: { codigo, mensagem } }, { status });
+
+export function recusa(a: Acesso): Response | null {
+  if (a.tipo === "sem-login") return erro(401, "sem_login", "Entre com a sua senha.");
+  if (a.tipo === "mal-configurado") return erro(503, "sem_senhas", "Defina DASH_SENHA_ADMIN e DASH_SENHA_EQUIPE (diferentes entre si) para liberar os dados reais.");
+  return null;
+}

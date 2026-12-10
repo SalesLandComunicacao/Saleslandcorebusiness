@@ -1,39 +1,107 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Cursos } from "@/components/Cursos";
 import { Financeiro } from "@/components/Financeiro";
 import { Header } from "@/components/Header";
+import { Login } from "@/components/Login";
 import { Pacientes } from "@/components/Pacientes";
 import { VisaoGeral } from "@/components/VisaoGeral";
 import { Watermarks } from "@/components/Watermarks";
-import { somar } from "@/lib/metrics";
+import { intervaloBR, type ChavePeriodo } from "@/lib/periodos";
 import { podeVer } from "@/lib/permissoes";
-import { CUSTOS_FIXOS_PADRAO, linhasDoPeriodo, METAS_PADRAO, PERIODOS, type ChavePeriodo } from "@/lib/mock";
 import type { Aba, Custo, FiltroCanal, Metas, Papel } from "@/lib/types";
+import type { RespostaDados } from "./api/dados/route";
 
-const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Fortaleza" });
+type Falha = { status: number; codigo: string; mensagem: string };
+type Resultado = { pedido: string; resposta?: RespostaDados; falha?: Falha };
+type Ajustes = { custos?: Custo[]; metas?: Metas };
+
+const hora = (iso: string) => new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Fortaleza" });
+
+// Metas e custos fixos não existem na API do SalesWork: o admin ajusta aqui e o navegador guarda.
+const CHAVE_AJUSTES = "islla-dashboard:ajustes";
+function lerAjustes(): Ajustes {
+  if (typeof window === "undefined") return {};
+  try {
+    return JSON.parse(window.localStorage.getItem(CHAVE_AJUSTES) ?? "{}") as Ajustes;
+  } catch {
+    return {};
+  }
+}
 
 export default function Dashboard() {
   const [aba, setAba] = useState<Aba>("visao");
   const [periodo, setPeriodo] = useState<ChavePeriodo>("30d");
   const [comparar, setComparar] = useState(true);
   const [canal, setCanal] = useState<FiltroCanal>("todos");
-  const [papel, setPapel] = useState<Papel>("admin");
-  const [custos, setCustos] = useState<Custo[]>(CUSTOS_FIXOS_PADRAO);
-  const [metas, setMetas] = useState<Metas>(METAS_PADRAO);
-  const [atualizadoAs, setAtualizadoAs] = useState("11:51");
+  const [verComo, setVerComo] = useState<Papel>("admin");
+  const [versao, setVersao] = useState(0);
+  const [resultado, setResultado] = useState<Resultado | null>(null);
+  const [atualizando, setAtualizando] = useState(false);
+  const [ajustes, setAjustes] = useState<Ajustes>(lerAjustes);
 
-  const dados = useMemo(() => {
-    const { atual, anterior, fator } = linhasDoPeriodo(periodo);
-    const filtrar = (l: typeof atual) => (canal === "todos" ? l : l.filter((x) => x.canal === canal));
-    const linhas = filtrar(atual);
-    const todos = somar(atual).leads;
-    // As listas auxiliares da Visão Geral não têm canal; acompanham a fatia de leads do filtro.
-    const fatorCanal = todos === 0 ? 0 : fator * (somar(linhas).leads / todos);
-    const dias = PERIODOS.find((p) => p.chave === periodo)!.dias;
-    return { dias, linhas, linhasTodas: atual, anteriores: filtrar(anterior), fator, fatorCanal, totaisTodos: somar(atual) };
-  }, [periodo, canal]);
+  const pedido = `${periodo}|${verComo}|${versao}`;
+  useEffect(() => {
+    let ativo = true;
+    fetch(`/api/dados?periodo=${periodo}&verComo=${verComo}`, { cache: "no-store" })
+      .then(async (r) => {
+        const corpo = await r.json().catch(() => null);
+        if (!ativo) return;
+        if (r.ok && corpo?.dados) setResultado({ pedido, resposta: corpo as RespostaDados });
+        else setResultado({ pedido, falha: { status: r.status, codigo: corpo?.erro?.codigo ?? "erro", mensagem: corpo?.erro?.mensagem ?? "Não foi possível carregar os dados." } });
+      })
+      .catch(() => ativo && setResultado({ pedido, falha: { status: 0, codigo: "sem_conexao", mensagem: "Sem conexão com o servidor." } }));
+    return () => {
+      ativo = false;
+    };
+  }, [pedido, periodo, verComo]);
+
+  // Enquanto o pedido novo não volta, a tela mantém os dados anteriores, esmaecidos.
+  const [ultima, setUltima] = useState<RespostaDados | null>(null);
+  if (resultado?.resposta && resultado.resposta !== ultima) setUltima(resultado.resposta);
+  const carregando = resultado?.pedido !== pedido;
+  const falha = carregando ? undefined : resultado?.falha;
+  const resposta = falha ? null : ultima;
+  const d = resposta?.dados;
+
+  const linhas = useMemo(() => (d ? (canal === "todos" ? d.linhas : d.linhas.filter((l) => l.canal === canal)) : []), [d, canal]);
+  const anteriores = useMemo(() => (d ? (canal === "todos" ? d.linhasAnteriores : d.linhasAnteriores.filter((l) => l.canal === canal)) : []), [d, canal]);
+
+  const recarregar = () => setVersao((v) => v + 1);
+
+  if (falha?.status === 401) return (<><Watermarks /><Login onEntrar={recarregar} /></>);
+
+  const papel: Papel = resposta?.papel ?? "atendimento";
+  const metas = ajustes.metas ?? d?.metas ?? { cplq: 0, respostaMin: 0 };
+  const custos = ajustes.custos ?? d?.custosFixos ?? [];
+  const guardar = (novo: Ajustes) => {
+    const tudo = { ...ajustes, ...novo };
+    setAjustes(tudo);
+    try {
+      window.localStorage.setItem(CHAVE_AJUSTES, JSON.stringify(tudo));
+    } catch {
+      // navegador sem armazenamento: o ajuste vale só nesta sessão
+    }
+  };
+
+  async function atualizar() {
+    setAtualizando(true);
+    try {
+      await fetch("/api/atualizar", { method: "POST" });
+      // A coleta do SalesWork leva alguns segundos; a demonstração não tem o que esperar.
+      if (d?.fonte === "saleswork") await new Promise((r) => setTimeout(r, 8000));
+    } finally {
+      setAtualizando(false);
+      recarregar();
+    }
+  }
+
+  async function sair() {
+    await fetch("/api/logout", { method: "POST" });
+    setUltima(null);
+    recarregar();
+  }
 
   // Quem não é admin nunca fica na aba Financeiro, mesmo que ela estivesse aberta ao trocar de perfil.
   const abaVisivel: Aba = aba === "financeiro" && !podeVer(papel, "abaFinanceiro") ? "visao" : aba;
@@ -53,17 +121,44 @@ export default function Dashboard() {
         canal={canal}
         setCanal={setCanal}
         papel={papel}
-        setPapel={setPapel}
-        atualizadoAs={atualizadoAs}
-        onAtualizar={() => setAtualizadoAs(hora())}
+        setPapel={setVerComo}
+        podeTrocarPapel={resposta?.podeTrocarPapel ?? false}
+        intervalo={d ? intervaloBR(d) : "…"}
+        fonte={d?.fonte ?? null}
+        atualizadoAs={d ? hora(d.atualizadoEm) : "…"}
+        atualizando={atualizando}
+        onAtualizar={atualizar}
+        onSair={resposta?.logado ? sair : undefined}
       />
-      <main className="relative z-10 mx-auto max-w-[1500px] px-4 py-6 md:px-8">
-        {abaVisivel === "visao" && <VisaoGeral linhas={dados.linhas} anteriores={dados.anteriores} fator={dados.fatorCanal} comparar={comparar} papel={papel} metas={metas} />}
-        {abaVisivel === "pacientes" && <Pacientes totais={dados.totaisTodos} fator={dados.fator} papel={papel} />}
-        {abaVisivel === "cursos" && <Cursos fator={dados.fator} papel={papel} />}
-        {abaVisivel === "financeiro" && <Financeiro linhas={dados.linhas} linhasTodas={dados.linhasTodas} dias={dados.dias} custos={custos} setCustos={setCustos} metas={metas} setMetas={setMetas} />}
+      <main className="relative z-10 mx-auto max-w-[1500px] px-4 py-6 md:px-8" aria-busy={carregando}>
+        {falha && (
+          <div role="alert" className="rounded-2xl border border-neg/40 bg-white/70 p-5 text-sm text-espresso">
+            <p className="font-semibold">Não foi possível carregar os dados.</p>
+            <p className="mt-1">{falha.mensagem}</p>
+            <button type="button" onClick={recarregar} className="mt-3 min-h-11 rounded-lg bg-espresso px-4 text-sm font-semibold text-champagne-light">Tentar de novo</button>
+          </div>
+        )}
+        {!d && !falha && <p role="status" className="py-16 text-center text-sm text-muted">Carregando…</p>}
+        {d && (
+          <div className={carregando ? "opacity-60 transition-opacity" : "transition-opacity"}>
+            {d.avisos.length > 0 && podeVer(papel, "abaFinanceiro") && (
+              <ul className="mb-4 space-y-1 rounded-2xl border border-dashed border-champagne bg-champagne-light/30 p-4 text-sm text-espresso">
+                {d.avisos.map((a) => <li key={a}>⚠ {a}</li>)}
+              </ul>
+            )}
+            {abaVisivel === "visao" && <VisaoGeral d={d} linhas={linhas} anteriores={anteriores} comparar={comparar} papel={papel} metas={metas} />}
+            {abaVisivel === "pacientes" && <Pacientes d={d} papel={papel} />}
+            {abaVisivel === "cursos" && <Cursos d={d} papel={papel} />}
+            {abaVisivel === "financeiro" && (
+              <Financeiro linhas={linhas} linhasTodas={d.linhas} dias={d.dias} meses={d.receitaMensal} custos={custos} setCustos={(c) => guardar({ custos: c })} metas={metas} setMetas={(m) => guardar({ metas: m })} />
+            )}
+          </div>
+        )}
         <footer className="mt-10 border-t border-line pt-4 text-xs text-muted">
-          Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” só demonstra o que cada pessoa enxerga; o bloqueio de verdade é feito no servidor do Saleswork. Front de referência · Sales Land.
+          {d?.fonte === "saleswork"
+            ? "Dados do CRM e da Meta, lidos pelo SalesWork a cada 10 minutos. Metas e custos fixos ficam salvos neste navegador."
+            : "Dados de demonstração: nenhum número desta tela é real. A troca de perfil em “Ver como” mostra o que cada pessoa enxerga."}{" "}
+          Sales Land.
         </footer>
       </main>
     </>

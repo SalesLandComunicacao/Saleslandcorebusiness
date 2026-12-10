@@ -1,7 +1,6 @@
 import { inteiro, pct, reais, reaisCentavos, sinalPct, vezes } from "@/lib/format";
 import { conversaoAvaliacao, cplq, dividir, noShow, receita, roas, showUp, somar, statusMeta, variacao } from "@/lib/metrics";
 import { podeVer } from "@/lib/permissoes";
-import { TENDENCIA_LEADS } from "@/lib/mock";
 import type { LinhaOrigem, Papel, StatusMeta } from "@/lib/types";
 import { Info } from "./ui";
 
@@ -51,19 +50,33 @@ function Medidor({ valor, meta }: { valor: number | null; meta: number }) {
   );
 }
 
-export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq }: { linhas: LinhaOrigem[]; anteriores: LinhaOrigem[]; comparar: boolean; papel: Papel; metaCplq: number }) {
+type Props = {
+  linhas: LinhaOrigem[];
+  anteriores: LinhaOrigem[];
+  comparar: boolean;
+  papel: Papel;
+  metaCplq: number;
+  /** Leads por dia, para o minigráfico. */
+  tendencia: number[];
+  /** A fonte de dados ainda não informa faltas: no-show e show-up ficam sem valor. */
+  semFaltas: boolean;
+};
+
+export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq, tendencia, semFaltas }: Props) {
   const t = somar(linhas);
   const a = somar(anteriores);
   const delta = (atual: number | null, ant: number | null) => (comparar ? variacao(atual, ant) : null);
   const custo = cplq(linhas);
-  const ns = noShow(t);
+  const ns = semFaltas ? null : noShow(t);
+  const nsAnterior = semFaltas ? null : noShow(a);
+  const rodapeFaltas = semFaltas ? "Faltas: ainda não vêm da API" : `Faltas no período: ${inteiro(t.faltas)}`;
   const statusCplq = statusMeta(custo, metaCplq);
 
   const cards: Card[] = [
-    { titulo: "Leads captados", valor: inteiro(t.leads), delta: delta(t.leads, a.leads), rodape: "Novos contatos no período", info: "Oportunidades que entraram na etapa Recepção no período. Alunas ficam no pipeline Cursos.", extra: <Sparkline pontos={TENDENCIA_LEADS} /> },
+    { titulo: "Leads captados", valor: inteiro(t.leads), delta: delta(t.leads, a.leads), rodape: "Novos contatos no período", info: "Oportunidades que entraram na etapa Recepção no período. Alunas ficam no pipeline Cursos.", extra: <Sparkline pontos={tendencia} /> },
     { titulo: "Qualificados", valor: inteiro(t.qualificados), delta: delta(t.qualificados, a.qualificados), rodape: "Repassados à Madu pela I.A", info: "Dos leads do período, quantos responderam à I.A e foram repassados à Madu (chegaram à etapa Qualificado)." },
     { titulo: "Agendados", valor: inteiro(t.agendados), detalhe: `${pct(dividir(t.confirmados, t.agendados))} confirmados`, delta: delta(t.agendados, a.agendados), rodape: "Avaliações marcadas", info: "Dos leads do período, quantos chegaram à etapa Agendado. Confirmados = chegaram à etapa Confirmado, após a confirmação de D-1." },
-    { titulo: "Compareceram", valor: inteiro(t.compareceram), detalhe: `${pct(showUp(t))} de show-up`, delta: delta(t.compareceram, a.compareceram), rodape: "Presença na avaliação", info: "Dos leads do período, quantos chegaram à etapa Compareceu. Show-up = compareceram ÷ (compareceram + faltas)." },
+    { titulo: "Compareceram", valor: inteiro(t.compareceram), detalhe: semFaltas ? undefined : `${pct(showUp(t))} de show-up`, delta: delta(t.compareceram, a.compareceram), rodape: "Presença na avaliação", info: "Dos leads do período, quantos chegaram à etapa Compareceu. Show-up = compareceram ÷ (compareceram + faltas)." },
     { titulo: "Protocolos fechados", valor: inteiro(t.protocolos), detalhe: `${pct(conversaoAvaliacao(t))} dos que vieram`, delta: delta(t.protocolos, a.protocolos), rodape: "Tratamentos vendidos", info: "Dos leads do período, quantos fecharam protocolo. Conversão = protocolos ÷ compareceram." },
   ];
 
@@ -75,8 +88,8 @@ export function KpiCards({ linhas, anteriores, comparar, papel, metaCplq }: { li
   }
   cards.push(
     podeVer(papel, "roas")
-      ? { titulo: "ROAS · No-show", valor: `${vezes(roas(linhas))} · ${pct(ns)}`, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "ROAS = receita vinda do pago ÷ investimento em anúncio. No-show = faltas ÷ (faltas + compareceram); cancelados e remarcados não contam." }
-      : { titulo: "No-show", valor: pct(ns), delta: delta(ns, noShow(a)), menorMelhor: true, rodape: `Faltas no período: ${inteiro(t.faltas)}`, info: "Faltas ÷ (faltas + compareceram). Cancelados e remarcados não contam." },
+      ? { titulo: "ROAS · No-show", valor: `${vezes(roas(linhas))} · ${pct(ns)}`, rodape: rodapeFaltas, info: "ROAS = receita vinda do pago ÷ investimento em anúncio. No-show = faltas ÷ (faltas + compareceram); cancelados e remarcados não contam." }
+      : { titulo: "No-show", valor: pct(ns), delta: delta(ns, nsAnterior), menorMelhor: true, rodape: rodapeFaltas, info: "Faltas ÷ (faltas + compareceram). Cancelados e remarcados não contam." },
   );
 
   // 8 cards lado a lado só cabem com folga a partir do breakpoint 2xl (1536 px); abaixo disso ficam em 4 × 2.

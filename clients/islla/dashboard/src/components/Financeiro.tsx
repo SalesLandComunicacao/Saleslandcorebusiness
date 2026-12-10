@@ -2,24 +2,22 @@
 
 import { reais, reaisCentavos, vezes } from "@/lib/format";
 import { cplq, ratearCustos, receita, roas, roi, soPago, somar, statusMeta } from "@/lib/metrics";
-import { receita12Meses } from "@/lib/mock";
-import type { Custo, LinhaOrigem, Metas } from "@/lib/types";
+import type { Custo, LinhaOrigem, Metas, ReceitaMes } from "@/lib/types";
 import { ROTULO_META } from "./KpiCards";
-import { botaoSecundario, Painel, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
+import { botaoSecundario, Painel, Pendente, td, tdNum, th, thNum, tituloAba, Vazio } from "./ui";
 
 /** `linhas` segue o filtro de canal; `linhasTodas` não, e é a base do ROI (os custos fixos são da operação inteira). */
-type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; dias: number; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
+type Props = { linhas: LinhaOrigem[]; linhasTodas: LinhaOrigem[]; dias: number; meses: ReceitaMes[]; custos: Custo[]; setCustos: (c: Custo[]) => void; metas: Metas; setMetas: (m: Metas) => void };
 
 const campo = "num min-h-11 w-28 rounded-lg border border-line bg-white px-2 text-right text-sm text-espresso";
 const COR_STATUS = { ok: "text-pos", limite: "text-amber-text", acima: "text-neg" } as const;
 const numero = (v: string) => Math.max(0, Number(v) || 0);
 
-export function Financeiro({ linhas, linhasTodas, dias, custos, setCustos, metas, setMetas }: Props) {
+export function Financeiro({ linhas, linhasTodas, dias, meses, custos, setCustos, metas, setMetas }: Props) {
   const t = somar(linhas);
   const tTodas = somar(linhasTodas);
   const fixosMes = custos.reduce((s, c) => s + c.valor, 0);
   const fixos = ratearCustos(fixosMes, dias);
-  const meses = receita12Meses();
   const max = Math.max(...meses.map((m) => m.valor), 1);
   const custo = cplq(linhas);
   const status = statusMeta(custo, metas.cplq);
@@ -97,7 +95,7 @@ export function Financeiro({ linhas, linhasTodas, dias, custos, setCustos, metas
           </div>
         </Painel>
 
-        <Painel titulo="Investimento por campanha" sub="Sincronizado da API da Meta no Saleswork.">
+        <Painel titulo="Investimento por campanha" sub="Vem da conta de anúncios da Meta, pelo SalesWork.">
           {pago.length === 0 ? <Vazio>O filtro atual não inclui tráfego pago.</Vazio> : <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-line">
@@ -122,16 +120,16 @@ export function Financeiro({ linhas, linhasTodas, dias, custos, setCustos, metas
           </table>}
         </Painel>
 
-        <Painel titulo="Receita mensal · 12 meses" sub="Pela data do fechamento. Dezembro é parcial. Todos os canais, sem o filtro de canal." className="xl:col-span-2">
-          <div className="flex h-48 items-end gap-2" role="img" aria-label={`Receita mensal: ${meses.map((m) => `${m.mes} ${reais(m.valor)}`).join(", ")}`}>
+        <Painel titulo="Receita mensal · 12 meses" sub="Pela data do fechamento. O mês atual é parcial. Todos os canais, sem o filtro de canal." className="xl:col-span-2">
+          {meses.length === 0 ? <Pendente>O SalesWork ainda não devolveu a série mensal de receita para este cliente.</Pendente> : <div className="flex h-48 items-end gap-2" role="img" aria-label={`Receita mensal: ${meses.map((m) => `${m.mes} ${reais(m.valor)}`).join(", ")}`}>
             {meses.map((m, i) => (
-              <div key={m.mes} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+              <div key={`${m.mes}-${i}`} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                 <span className="num text-[10px] text-muted">{(m.valor / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}k</span>
                 <div className={`w-full rounded-t-md ${i === meses.length - 1 ? "bg-champagne" : "bg-espresso"}`} style={{ height: `${(m.valor / max) * 80}%` }} />
                 <span className="text-[11px] text-muted">{m.mes}</span>
               </div>
             ))}
-          </div>
+          </div>}
         </Painel>
       </div>
     </div>
