@@ -4,14 +4,21 @@ import { chaveDoSaleswork } from "./dados";
 import { COOKIE_SESSAO, lerSessao, senhasDoAmbiente, senhasInformadas } from "./sessao";
 
 export type Acesso =
-  /** Demonstração sem senhas: qualquer um vê, e o perfil é escolhido na tela. */
+  /** Sem login: demonstração sem senhas, ou DASH_ACESSO_ABERTO=sim. Qualquer um com o link vê tudo. */
   | { tipo: "aberto" }
   | { tipo: "logado"; papel: Papel }
   | { tipo: "sem-login" }
   /** Há chave do SalesWork, ou senhas incompletas, sem o acesso por senha estar válido: nada é servido. */
   | { tipo: "mal-configurado" };
 
+/**
+ * DASH_ACESSO_ABERTO=sim desliga a tela de senha, mesmo com dados reais: quem tiver o link vê
+ * receita, ROAS e custos. É escolha explícita de quem publica; para voltar a exigir senha, apague a variável.
+ */
+export const acessoAberto = (env: Record<string, string | undefined> = process.env) => env.DASH_ACESSO_ABERTO?.trim().toLowerCase() === "sim";
+
 export async function acessoAtual(): Promise<Acesso> {
+  if (acessoAberto()) return { tipo: "aberto" };
   const senhas = senhasDoAmbiente();
   if (!senhas) return chaveDoSaleswork() || senhasInformadas() ? { tipo: "mal-configurado" } : { tipo: "aberto" };
   const papel = lerSessao((await cookies()).get(COOKIE_SESSAO)?.value, senhas);

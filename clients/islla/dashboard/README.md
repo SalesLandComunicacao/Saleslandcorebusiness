@@ -20,6 +20,7 @@ npm run lint && npm run typecheck && npm run build
 3. Subir de novo. O selo "Demonstração" some e aparece a tela de senha.
 
 Com chave e sem senhas válidas, o dashboard não serve nada (evita publicar receita sem proteção).
+Para abrir sem senha de propósito, defina `DASH_ACESSO_ABERTO=sim`: qualquer pessoa com o link vê tudo, inclusive receita e custos. Para voltar a exigir senha, apague a variável e publique de novo.
 Para proteger a demonstração por senha (sem chave), defina as duas senhas e também `DASH_SEGREDO_SESSAO`.
 
 ## Como os números são montados (modo real)
