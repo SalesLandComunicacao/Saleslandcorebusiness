@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg-clinic: #f5f0e8;
+  --espresso: #2a211c;
+  --espresso-2: #3a2e27;
+  --champagne: #c9a27e;
+  --champagne-2: #d8b28e;
+  --champagne-light: #e8d5c4;
+  --card-light: #faf7f2;
+  --muted: #6b5d52;
+  --line: #e2d6c8;
+  --pos: #2f7d5b;
+  --neg: #a8452f;
+  --pos-dark: #86cfa6;
+  --neg-dark: #eba28d;
+  --amber: #b9741f;
+  --amber-text: #8a5510;
+  --amber-bg: #fbefdc;
+}
+
+@theme inline {
+  --color-clinic: var(--bg-clinic);
+  --color-espresso: var(--espresso);
+  --color-espresso-2: var(--espresso-2);
+  --color-champagne: var(--champagne);
+  --color-champagne-2: var(--champagne-2);
+  --color-champagne-light: var(--champagne-light);
+  --color-card: var(--card-light);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-pos-dark: var(--pos-dark);
+  --color-neg-dark: var(--neg-dark);
+  --color-amber: var(--amber);
+  --color-amber-text: var(--amber-text);
+  --color-amber-bg: var(--amber-bg);
+  --font-sans: var(--font-corpo);
+  --font-serif: var(--font-marca);
+}
+
+html,
+body {
+  background: var(--bg-clinic);
+  color: var(--espresso);
+  font-family: var(--font-corpo), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--espresso);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 2px;
+}
+
+.card-dark :focus-visible {
+  outline-color: var(--champagne);
+}
+
+/* Fluxo descendo pela espiral do funil */
+.fluxo {
+  stroke-dasharray: 5 26;
+  animation: fluxo 2.4s linear infinite;
+}
+
+@keyframes fluxo {
+  to {
+    stroke-dashoffset: -62;
+  }
+}
+
+.pulso {
+  animation: pulso 2s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluxo,
+  .pulso {
+    animation: none;
+  }
+}
