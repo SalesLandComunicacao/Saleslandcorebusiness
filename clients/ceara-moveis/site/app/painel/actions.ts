@@ -6,14 +6,13 @@ import { revalidatePath } from 'next/cache';
 import { COOKIE, MAX_AGE, checkCredentials, createSession, hashIp } from '@/lib/auth/session';
 import { del } from '@vercel/blob';
 import { exigirSessao } from '@/lib/auth/guard';
+import { JANELA_MIN, tentarLogin } from '@/lib/auth/limite';
 import { devLiberado } from '@/lib/ambiente';
 import { getStore } from '@/lib/store';
 import { parcelaAoSalvar, validarProduto } from '@/lib/produto-form';
 import { hostDoBlob, urlsDoBlob, validarFotos } from '@/lib/fotos';
 import type { Foto } from '@/lib/types';
 
-const JANELA_MIN = 15;
-const MAX_FALHAS = 5;
 
 export type EstadoLogin = { erro?: string };
 /** `valores`: o que foi digitado, devolvido quando há erro. `n` muda a cada envio e remonta o formulário. */
@@ -37,21 +36,11 @@ export async function entrar(_: EstadoLogin, form: FormData): Promise<EstadoLogi
   const h = await headers();
   // Na Vercel, x-real-ip é definido pela plataforma e não pode ser forjado pelo cliente.
   const ip = h.get('x-real-ip') || h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
-  const ipHash = hashIp(ip);
-  const store = getStore();
-  // Grava a tentativa como falha ANTES de contar e de conferir a senha: em uma rajada paralela,
-  // a k-ésima gravação já enxerga k falhas, então no máximo MAX_FALHAS senhas são testadas por janela.
-  await store.recordLoginAttempt(ipHash, false);
-  if ((await store.countRecentFailures(ipHash, JANELA_MIN)) > MAX_FALHAS) {
-    return { erro: `Muitas tentativas. Aguarde ${JANELA_MIN} minutos e tente de novo.` };
-  }
   const user = String(form.get('usuario') ?? '');
   const pass = String(form.get('senha') ?? '');
-  const ok = checkCredentials(user, pass);
-  if (!ok) return { erro: 'Usuário ou senha incorretos.' };
-  // Entrou: as falhas deste IP (inclusive a gravada acima) deixam de contar.
-  await store.limparFalhas(ipHash);
-  await store.recordLoginAttempt(ipHash, true);
+  const r = await tentarLogin(getStore(), hashIp(ip), () => checkCredentials(user, pass));
+  if (r === 'bloqueado') return { erro: `Muitas tentativas. Aguarde ${JANELA_MIN} minutos e tente de novo.` };
+  if (r === 'incorreto') return { erro: 'Usuário ou senha incorretos.' };
 
   (await cookies()).set(COOKIE, createSession(user.trim().toLowerCase()), {
     httpOnly: true,
@@ -88,7 +77,10 @@ export async function salvarProduto(id: string | null, _: EstadoProduto, form: F
 
 export async function salvarFotos(id: string, fotos: unknown): Promise<{ ok: boolean; erro?: string }> {
   await exigirSessao();
-  const lista = validarFotos(fotos, { permitirData: devLiberado(), blobHost: hostDoBlob(process.env.BLOB_READ_WRITE_TOKEN) });
+  const blobHost = hostDoBlob(process.env.BLOB_READ_WRITE_TOKEN);
+  // Fora de desenvolvimento, sem saber qual é o Blob da loja não se aceita foto de Blob nenhum.
+  if (!blobHost && !devLiberado()) return { ok: false, erro: 'Armazenamento de fotos não configurado.' };
+  const lista = validarFotos(fotos, { permitirData: devLiberado(), blobHost });
   if (!lista) return { ok: false, erro: 'Lista de fotos inválida. Recarregue a página e tente de novo.' };
   const store = getStore();
   const antes = await store.porId(id);

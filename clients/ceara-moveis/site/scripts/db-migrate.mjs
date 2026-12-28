@@ -3,7 +3,7 @@ import { neon } from '@neondatabase/serverless';
 import fs from 'node:fs';
 const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
 if (!url) {
-  console.error('DATABASE_URL ausente. Rode `vercel env pull .env.local` depois de provisionar o Neon.');
+  console.error('DATABASE_URL ausente. Rode `vercel env pull .vercel/.env.local` depois de provisionar o Neon.');
   process.exit(1);
 }
 const sql = neon(url);

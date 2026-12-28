@@ -23,7 +23,7 @@ const novo = {
   destaque: false,
 };
 
-describe('store em memória (mesmo contrato do banco)', () => {
+describe('store em memória', () => {
   it('carrega os 71 produtos do catálogo com slugs únicos', async () => {
     const todos = await s.listar({ incluirInativos: true });
     expect(todos).toHaveLength(71);
