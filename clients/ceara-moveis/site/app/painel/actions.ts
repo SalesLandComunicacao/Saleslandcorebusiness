@@ -13,7 +13,6 @@ import { parcelaAoSalvar, validarProduto } from '@/lib/produto-form';
 import { hostDoBlob, urlsDoBlob, validarFotos } from '@/lib/fotos';
 import type { Foto } from '@/lib/types';
 
-
 export type EstadoLogin = { erro?: string };
 /** `valores`: o que foi digitado, devolvido quando há erro. `n` muda a cada envio e remonta o formulário. */
 export type EstadoProduto = { erros?: Record<string, string>; ok?: boolean; valores?: Record<string, string>; n?: number };
