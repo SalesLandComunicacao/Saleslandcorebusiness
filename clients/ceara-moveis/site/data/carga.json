@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "p1",
+    "slug": "armario-izis",
+    "nome": "Armário Izis",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 188 cm de altura, 90 cm de largura e 41 cm de profundidade. Material: MDP.",
+    "altura_cm": 188,
+    "largura_cm": 90,
+    "profundidade_cm": 41,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 749,
+    "parcela_12x": 62.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/13.webp"
+      },
+      {
+        "url": "/produtos/47.webp"
+      },
+      {
+        "url": "/produtos/14.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 1,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p2",
+    "slug": "armario-livia",
+    "nome": "Armário Livia",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 188 cm de altura, 110 cm de largura e 45 cm de profundidade. Material: MDP.",
+    "altura_cm": 188,
+    "largura_cm": 110,
+    "profundidade_cm": 45,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 799,
+    "parcela_12x": 66.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/15.webp"
+      },
+      {
+        "url": "/produtos/48.webp"
+      },
+      {
+        "url": "/produtos/16.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 2,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p3",
+    "slug": "armario-flavia",
+    "nome": "Armário Flavia",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 186 cm de altura, 140 cm de largura e 45 cm de profundidade. Material: MDP.",
+    "altura_cm": 186,
+    "largura_cm": 140,
+    "profundidade_cm": 45,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 899,
+    "parcela_12x": 74.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/49.webp"
+      },
+      {
+        "url": "/produtos/51.webp"
+      },
+      {
+        "url": "/produtos/50.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 3,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p4",
+    "slug": "armario-sicilia",
+    "nome": "Armário Sicília",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 188 cm de altura, 160 cm de largura e 41 cm de profundidade. Material: MDP.",
+    "altura_cm": 188,
+    "largura_cm": 160,
+    "profundidade_cm": 41,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1049,
+    "parcela_12x": 87.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/34.webp"
+      },
+      {
+        "url": "/produtos/52.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 4,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p5",
+    "slug": "armario-catar",
+    "nome": "Armário Catar",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 200 cm de altura, 200 cm de largura e 45 cm de profundidade. Material: MDP.",
+    "altura_cm": 200,
+    "largura_cm": 200,
+    "profundidade_cm": 45,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1549,
+    "parcela_12x": 129.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/17.webp"
+      },
+      {
+        "url": "/produtos/53.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 5,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p6",
+    "slug": "armario-pilar",
+    "nome": "Armário Pilar",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 200 cm de altura, 220 cm de largura e 38 cm de profundidade. Material: MDP.",
+    "altura_cm": 200,
+    "largura_cm": 220,
+    "profundidade_cm": 38,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1599,
+    "parcela_12x": 133.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/18.webp"
+      },
+      {
+        "url": "/produtos/54.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 6,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p7",
+    "slug": "armario-murano",
+    "nome": "Armário Murano",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 212 cm de altura, 182 cm de largura e 48 cm de profundidade. Material: MDF / Vidro / Led.",
+    "altura_cm": 212,
+    "largura_cm": 182,
+    "profundidade_cm": 48,
+    "material": "MDF / Vidro / Led",
+    "observacao": null,
+    "preco": 1599,
+    "parcela_12x": 133.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/36.webp"
+      },
+      {
+        "url": "/produtos/35.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 7,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p8",
+    "slug": "cozinha-manu",
+    "nome": "Cozinha Manu",
+    "categoria": "cozinhas",
+    "descricao": "Cozinha com 136 cm de altura, 180 cm de largura e 36 cm de profundidade. Material: MDP.",
+    "altura_cm": 136,
+    "largura_cm": 180,
+    "profundidade_cm": 36,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 849,
+    "parcela_12x": 70.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/23.webp"
+      },
+      {
+        "url": "/produtos/24.webp"
+      },
+      {
+        "url": "/produtos/55.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 8,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p9",
+    "slug": "cozinha-malta-modular",
+    "nome": "Cozinha Malta Modular",
+    "categoria": "cozinhas",
+    "descricao": "Cozinha com 218 cm de altura, 248 cm de largura e 50 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 218,
+    "largura_cm": 248,
+    "profundidade_cm": 50,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 1799,
+    "parcela_12x": 149.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/25.webp"
+      },
+      {
+        "url": "/produtos/56.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 9,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p10",
+    "slug": "cozinha-modular-ravena",
+    "nome": "Cozinha Modular Ravena",
+    "categoria": "cozinhas",
+    "descricao": "Cozinha com 220 cm de altura, 260 cm de largura e 45 cm de profundidade. Material: MDP / Vidro / Led.",
+    "altura_cm": 220,
+    "largura_cm": 260,
+    "profundidade_cm": 45,
+    "material": "MDP / Vidro / Led",
+    "observacao": null,
+    "preco": 2299,
+    "parcela_12x": 191.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/57.webp"
+      },
+      {
+        "url": "/produtos/58.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 10,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p11",
+    "slug": "armario-rose-itatiaia",
+    "nome": "Armário Rose Itatiaia",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 182 cm de altura, 105 cm de largura e 45 cm de profundidade. Material: Aço.",
+    "altura_cm": 182,
+    "largura_cm": 105,
+    "profundidade_cm": 45,
+    "material": "Aço",
+    "observacao": null,
+    "preco": 1099,
+    "parcela_12x": 91.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/59.webp"
+      },
+      {
+        "url": "/produtos/19.webp"
+      },
+      {
+        "url": "/produtos/20.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 11,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p12",
+    "slug": "armario-pratika-itatiaia",
+    "nome": "Armário Pratika Itatiaia",
+    "categoria": "armarios-de-cozinha",
+    "descricao": "Armário de cozinha com 196 cm de altura, 105 cm de largura e 45 cm de profundidade. Material: Aço.",
+    "altura_cm": 196,
+    "largura_cm": 105,
+    "profundidade_cm": 45,
+    "material": "Aço",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/21.webp"
+      },
+      {
+        "url": "/produtos/60.webp"
+      },
+      {
+        "url": "/produtos/22.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 12,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p13",
+    "slug": "cozinha-luce-itatiaia-10-portas",
+    "nome": "Cozinha Luce Itatiaia 10 portas",
+    "categoria": "cozinhas",
+    "descricao": "Cozinha com 165 cm de altura, 245 cm de largura e 45 cm de profundidade. Material: Aço / Vidro.",
+    "altura_cm": 165,
+    "largura_cm": 245,
+    "profundidade_cm": 45,
+    "material": "Aço / Vidro",
+    "observacao": null,
+    "preco": 2499,
+    "parcela_12x": 208.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/61.webp"
+      },
+      {
+        "url": "/produtos/26.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 13,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p14",
+    "slug": "roupeiro-estrela-premium-c-espelho",
+    "nome": "Roupeiro Estrela Premium C/ Espelho",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 180 cm de altura, 100 cm de largura e 40 cm de profundidade. Material: MDP.",
+    "altura_cm": 180,
+    "largura_cm": 100,
+    "profundidade_cm": 40,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 749,
+    "parcela_12x": 62.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/42.webp"
+      },
+      {
+        "url": "/produtos/41.webp"
+      },
+      {
+        "url": "/produtos/40.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 14,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p15",
+    "slug": "roupeiro-moderna-4-portas-2-gavetas",
+    "nome": "Roupeiro Moderna 4 portas 2 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 187 cm de altura, 100 cm de largura e 42 cm de profundidade. Material: MDP.",
+    "altura_cm": 187,
+    "largura_cm": 100,
+    "profundidade_cm": 42,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 790,
+    "parcela_12x": 65.83,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/64.webp"
+      },
+      {
+        "url": "/produtos/62.webp"
+      },
+      {
+        "url": "/produtos/63.webp"
+      },
+      {
+        "url": "/produtos/65.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 15,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p16",
+    "slug": "roupeiro-veneza-4-portas-3-gavetas",
+    "nome": "Roupeiro Veneza 4 portas 3 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 235 cm de altura, 140 cm de largura e 55 cm de profundidade. Material: MDF.",
+    "altura_cm": 235,
+    "largura_cm": 140,
+    "profundidade_cm": 55,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 1699,
+    "parcela_12x": 141.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/66.webp"
+      },
+      {
+        "url": "/produtos/67.webp"
+      },
+      {
+        "url": "/produtos/68.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 16,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p17",
+    "slug": "roupeiro-imperial-6-portas-3-gavetas-e-c-espelho-e-fechadura",
+    "nome": "Roupeiro Imperial 6 portas 3 gavetas e c/ espelho e fechadura",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 205 cm de altura, 179 cm de largura e 47 cm de profundidade. Material: MDP.",
+    "altura_cm": 205,
+    "largura_cm": 179,
+    "profundidade_cm": 47,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1599,
+    "parcela_12x": 133.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/71.webp"
+      },
+      {
+        "url": "/produtos/72.webp"
+      },
+      {
+        "url": "/produtos/70.webp"
+      },
+      {
+        "url": "/produtos/69.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 17,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p18",
+    "slug": "roupeiro-moderna-6-portas-2-gavetas",
+    "nome": "Roupeiro Moderna 6 portas 2 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 187 cm de altura, 150 cm de largura e 42 cm de profundidade. Material: MDP.",
+    "altura_cm": 187,
+    "largura_cm": 150,
+    "profundidade_cm": 42,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1149,
+    "parcela_12x": 95.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/74.webp"
+      },
+      {
+        "url": "/produtos/73.webp"
+      },
+      {
+        "url": "/produtos/33.webp"
+      },
+      {
+        "url": "/produtos/37.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 18,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p19",
+    "slug": "roupeiro-recife-6-portas-2-gavetas",
+    "nome": "Roupeiro Recife 6 portas 2 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 205 cm de altura, 180 cm de largura e 47 cm de profundidade. Material: MDP.",
+    "altura_cm": 205,
+    "largura_cm": 180,
+    "profundidade_cm": 47,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1499,
+    "parcela_12x": 124.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/77.webp"
+      },
+      {
+        "url": "/produtos/75.webp"
+      },
+      {
+        "url": "/produtos/76.webp"
+      },
+      {
+        "url": "/produtos/32.webp"
+      },
+      {
+        "url": "/produtos/78.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 19,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p20",
+    "slug": "roupeiro-florida-8-portas-4-gavetas-c-espelho",
+    "nome": "Roupeiro Florida 8 portas 4 gavetas c/ espelho",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 203 cm de altura, 203 cm de largura e 47 cm de profundidade. Material: MDP.",
+    "altura_cm": 203,
+    "largura_cm": 203,
+    "profundidade_cm": 47,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1999,
+    "parcela_12x": 166.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/29.webp"
+      },
+      {
+        "url": "/produtos/30.webp"
+      },
+      {
+        "url": "/produtos/31.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 20,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p21",
+    "slug": "roupeiro-londres-6-portas-e-6-gavetas-c-espelho-e-fechaduras",
+    "nome": "Roupeiro Londres 6 portas e 6 gavetas c/ espelho e fechaduras",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 220 cm de altura, 200 cm de largura e 47 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 220,
+    "largura_cm": 200,
+    "profundidade_cm": 47,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 2099,
+    "parcela_12x": 174.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/81.webp"
+      },
+      {
+        "url": "/produtos/82.webp"
+      },
+      {
+        "url": "/produtos/79.webp"
+      },
+      {
+        "url": "/produtos/80.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 21,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p22",
+    "slug": "roupeiro-italia-6-portas-6-gavetas",
+    "nome": "Roupeiro Itália 6 portas 6 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 235 cm de altura, 240 cm de largura e 55 cm de profundidade. Material: MDF.",
+    "altura_cm": 235,
+    "largura_cm": 240,
+    "profundidade_cm": 55,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 2699,
+    "parcela_12x": 224.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/77.webp"
+      },
+      {
+        "url": "/produtos/83.webp"
+      },
+      {
+        "url": "/produtos/76.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 22,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p23",
+    "slug": "mesa-granito-c-4-cadeiras-tubular",
+    "nome": "Mesa Granito c/ 4 Cadeiras Tubular",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 88 cm de altura, 110 cm de largura e 70 cm de profundidade. Material: Ferro / Pedra granito.",
+    "altura_cm": 88,
+    "largura_cm": 110,
+    "profundidade_cm": 70,
+    "material": "Ferro / Pedra granito",
+    "observacao": null,
+    "preco": 899,
+    "parcela_12x": 74.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/84.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 23,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p24",
+    "slug": "mesa-granito-c-4-cadeiras-tubular-2",
+    "nome": "Mesa Granito c/ 4 Cadeiras Tubular",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 88 cm de altura, 75 cm de largura e 70 cm de profundidade. Material: Ferro / Pedra granito.",
+    "altura_cm": 88,
+    "largura_cm": 75,
+    "profundidade_cm": 70,
+    "material": "Ferro / Pedra granito",
+    "observacao": null,
+    "preco": 799,
+    "parcela_12x": 66.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/85.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 24,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p25",
+    "slug": "conj-mesa-dubai-c-4-cadeiras",
+    "nome": "Conj. Mesa Dubai C/ 4 Cadeiras",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 78 cm de altura, 80 cm de largura e 120 cm de profundidade. Material: MDF.",
+    "altura_cm": 78,
+    "largura_cm": 80,
+    "profundidade_cm": 120,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 1999,
+    "parcela_12x": 166.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/86.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 25,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p26",
+    "slug": "conj-mesa-bellagio-c-4-cadeiras",
+    "nome": "Conj. Mesa Bellagio c/ 4 Cadeiras",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 80 cm de altura, 67 cm de largura e 108 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 80,
+    "largura_cm": 67,
+    "profundidade_cm": 108,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 899,
+    "parcela_12x": 74.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/87.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 26,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p27",
+    "slug": "mesa-simpatia-c-4-cadeiras",
+    "nome": "Mesa Simpatia c/ 4 Cadeiras",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 78 cm de altura, 90 cm de largura e 90 cm de profundidade. Material: Madeira Maciça / Tampo Laqueado MDF/ Vidro /Tecido Linho.",
+    "altura_cm": 78,
+    "largura_cm": 90,
+    "profundidade_cm": 90,
+    "material": "Madeira Maciça / Tampo Laqueado MDF/ Vidro /Tecido Linho",
+    "observacao": null,
+    "preco": 2699,
+    "parcela_12x": 224.91,
+    "preco_oferta": 2399,
+    "fotos": [
+      {
+        "url": "/produtos/12.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 27,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p28",
+    "slug": "mesa-granito-c-6-cadeiras-tubular",
+    "nome": "Mesa Granito c/ 6 Cadeiras Tubular",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 88 cm de altura, 75 cm de largura e 140 cm de profundidade. Material: Ferro/Pedra granito.",
+    "altura_cm": 88,
+    "largura_cm": 75,
+    "profundidade_cm": 140,
+    "material": "Ferro/Pedra granito",
+    "observacao": null,
+    "preco": 1249,
+    "parcela_12x": 104.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/88.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 28,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p29",
+    "slug": "mesa-madri-c-6-cadeiras",
+    "nome": "Mesa Madri c/ 6 Cadeiras",
+    "categoria": "mesas-e-cadeiras",
+    "descricao": "Mesa com 79 cm de altura, 90 cm de largura e 170 cm de profundidade. Material: MDF.",
+    "altura_cm": 79,
+    "largura_cm": 90,
+    "profundidade_cm": 170,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 2999,
+    "parcela_12x": 249.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/89.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 29,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p30",
+    "slug": "multiuso-egito-2-portas",
+    "nome": "Multiuso Egito 2 portas",
+    "categoria": "multiuso-escrivaninhas-e-penteadeiras",
+    "descricao": "Móvel com 185 cm de altura, 60 cm de largura e 35 cm de profundidade.",
+    "altura_cm": 185,
+    "largura_cm": 60,
+    "profundidade_cm": 35,
+    "material": "MDP\nAcompanha 4 pes de polietileno (plástico resistente)",
+    "observacao": "Acompanha 4 pes de polietileno (plástico resistente)",
+    "preco": 489,
+    "parcela_12x": 40.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/90.webp"
+      },
+      {
+        "url": "/produtos/91.webp"
+      },
+      {
+        "url": "/produtos/94.webp"
+      },
+      {
+        "url": "/produtos/93.webp"
+      },
+      {
+        "url": "/produtos/92.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 30,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p31",
+    "slug": "escrivaninha-andorinha-c-gaveta-e-fechadura",
+    "nome": "Escrivaninha Andorinha c/ gaveta e fechadura",
+    "categoria": "multiuso-escrivaninhas-e-penteadeiras",
+    "descricao": "Móvel com 74 cm de altura, 72 cm de largura e 38 cm de profundidade. Material: MDP.",
+    "altura_cm": 74,
+    "largura_cm": 72,
+    "profundidade_cm": 38,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 349,
+    "parcela_12x": 29.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/95.webp"
+      },
+      {
+        "url": "/produtos/96.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 31,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p32",
+    "slug": "penteadeira-valence",
+    "nome": "Penteadeira Valence",
+    "categoria": "multiuso-escrivaninhas-e-penteadeiras",
+    "descricao": "Móvel com 133 cm de altura, 90 cm de largura e 41 cm de profundidade. Material: MDP/Led/Espelho.",
+    "altura_cm": 133,
+    "largura_cm": 90,
+    "profundidade_cm": 41,
+    "material": "MDP/Led/Espelho",
+    "observacao": null,
+    "preco": 549,
+    "parcela_12x": 45.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/97.webp"
+      },
+      {
+        "url": "/produtos/98.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 32,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p33",
+    "slug": "comoda-5-gavetas",
+    "nome": "Cômoda 5 gavetas",
+    "categoria": "comodas",
+    "descricao": "Cômoda com 92 cm de altura, 56 cm de largura e 39 cm de profundidade. Material: MDP.",
+    "altura_cm": 92,
+    "largura_cm": 56,
+    "profundidade_cm": 39,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 369,
+    "parcela_12x": 30.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/99.webp"
+      },
+      {
+        "url": "/produtos/10.webp"
+      },
+      {
+        "url": "/produtos/9.webp"
+      },
+      {
+        "url": "/produtos/8.webp"
+      },
+      {
+        "url": "/produtos/7.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 33,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p34",
+    "slug": "comoda-moderna-c-sapateira",
+    "nome": "Cômoda Moderna c/ Sapateira",
+    "categoria": "comodas",
+    "descricao": "Cômoda com 92 cm de altura, 83 cm de largura e 40 cm de profundidade. Material: MDP.",
+    "altura_cm": 92,
+    "largura_cm": 83,
+    "profundidade_cm": 40,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 489,
+    "parcela_12x": 40.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/4.webp"
+      },
+      {
+        "url": "/produtos/2.webp"
+      },
+      {
+        "url": "/produtos/100.webp"
+      },
+      {
+        "url": "/produtos/101.webp"
+      },
+      {
+        "url": "/produtos/3.webp"
+      },
+      {
+        "url": "/produtos/5.webp"
+      },
+      {
+        "url": "/produtos/6.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 34,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p35",
+    "slug": "comoda-rack-madri-c-sapateira-e-fechadura",
+    "nome": "Cômoda Rack Madri c/ sapateira e fechadura",
+    "categoria": "comodas",
+    "descricao": "Cômoda com 99 cm de altura, 120 cm de largura e 47 cm de profundidade. Material: MDP.",
+    "altura_cm": 99,
+    "largura_cm": 120,
+    "profundidade_cm": 47,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 749,
+    "parcela_12x": 62.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/105.webp"
+      },
+      {
+        "url": "/produtos/103.webp"
+      },
+      {
+        "url": "/produtos/106.webp"
+      },
+      {
+        "url": "/produtos/104.webp"
+      },
+      {
+        "url": "/produtos/102.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 35,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p36",
+    "slug": "comoda-nalu-8-gavetas",
+    "nome": "Cômoda Nalu 8 gavetas",
+    "categoria": "comodas",
+    "descricao": "Cômoda com 100 cm de altura, 111 cm de largura e 45 cm de profundidade. Material: MDF.",
+    "altura_cm": 100,
+    "largura_cm": 111,
+    "profundidade_cm": 45,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 999,
+    "parcela_12x": 83.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/107.webp"
+      },
+      {
+        "url": "/produtos/108.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 36,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p37",
+    "slug": "cama-box-solteiro-nantes-topazio",
+    "nome": "Cama Box Solteiro Nantes Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 67 cm de altura, 88 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Malha fria/Suporta 120kg.",
+    "altura_cm": 67,
+    "largura_cm": 88,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Malha fria/Suporta 120kg",
+    "observacao": null,
+    "preco": 749,
+    "parcela_12x": 62.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/46.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 37,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p38",
+    "slug": "cama-box-solteiro-flex-ortonobre",
+    "nome": "Cama Box Solteiro Flex Ortonobre",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 67 cm de altura, 88 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Malha fria/Suporta 120kg.",
+    "altura_cm": 67,
+    "largura_cm": 88,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Malha fria/Suporta 120kg",
+    "observacao": null,
+    "preco": 749,
+    "parcela_12x": 62.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/1.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 38,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p39",
+    "slug": "cama-box-solteiro-spring-fit-ortobom",
+    "nome": "Cama Box Solteiro Spring Fit Ortobom",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D33/Malha fria/Base courino/Suporta 150kg.",
+    "altura_cm": 65,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D33/Malha fria/Base courino/Suporta 150kg",
+    "observacao": null,
+    "preco": 1299,
+    "parcela_12x": 108.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/109.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 39,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p40",
+    "slug": "cama-box-casal-vigor-topazio",
+    "nome": "Cama Box Casal Vigor Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top.",
+    "altura_cm": 65,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top",
+    "observacao": null,
+    "preco": 1499,
+    "parcela_12x": 124.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/110.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 40,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p41",
+    "slug": "cama-box-casal-nantes-topazio",
+    "nome": "Cama Box Casal Nantes Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 67 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria.",
+    "altura_cm": 67,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/46.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 41,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p42",
+    "slug": "cama-box-casal-airtech-ortobom",
+    "nome": "Cama Box Casal Airtech Ortobom",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 60 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais.",
+    "altura_cm": 60,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais",
+    "observacao": null,
+    "preco": 1699,
+    "parcela_12x": 141.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/111.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 42,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p43",
+    "slug": "cama-box-casal-spring-fit-ortobom",
+    "nome": "Cama Box Casal Spring Fit Ortobom",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D33/Suporta 150 kg cada lado/Malha fria.",
+    "altura_cm": 65,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D33/Suporta 150 kg cada lado/Malha fria",
+    "observacao": null,
+    "preco": 1649,
+    "parcela_12x": 137.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/109.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 43,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p44",
+    "slug": "cama-box-casal-flex-ortonobre",
+    "nome": "Cama Box Casal Flex Ortonobre",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 67 cm de altura, 138 cm de largura e 188 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria.",
+    "altura_cm": 67,
+    "largura_cm": 138,
+    "profundidade_cm": 188,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/112.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 44,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p45",
+    "slug": "cama-box-queenvigor-topazio",
+    "nome": "Cama Box QueenVigor Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 158 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top.",
+    "altura_cm": 65,
+    "largura_cm": 158,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top",
+    "observacao": null,
+    "preco": 1799,
+    "parcela_12x": 149.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/110.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 45,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p46",
+    "slug": "cama-box-queen-airtech-ortobom",
+    "nome": "Cama Box Queen Airtech Ortobom",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 60 cm de altura, 158 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais.",
+    "altura_cm": 60,
+    "largura_cm": 158,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais",
+    "observacao": null,
+    "preco": 2499,
+    "parcela_12x": 208.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/111.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 46,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p47",
+    "slug": "cama-box-king-vigor-topazio",
+    "nome": "Cama Box King Vigor Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 188 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top.",
+    "altura_cm": 65,
+    "largura_cm": 188,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top",
+    "observacao": null,
+    "preco": 2199,
+    "parcela_12x": 183.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/110.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 47,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p48",
+    "slug": "cama-box-king-turquia-topazio",
+    "nome": "Cama Box King Turquia Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 70 cm de altura, 198 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais.",
+    "altura_cm": 70,
+    "largura_cm": 198,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais",
+    "observacao": null,
+    "preco": 1999,
+    "parcela_12x": 166.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/11.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 48,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p49",
+    "slug": "cama-box-king-laca-topazio",
+    "nome": "Cama Box King Laca Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 70 cm de altura, 198 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais.",
+    "altura_cm": 70,
+    "largura_cm": 198,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais",
+    "observacao": null,
+    "preco": 1999,
+    "parcela_12x": 166.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/113.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 49,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p50",
+    "slug": "cama-box-solteirao-vigor-topazio",
+    "nome": "Cama Box Solteirão Vigor Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 65 cm de altura, 110 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top.",
+    "altura_cm": 65,
+    "largura_cm": 110,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria/Suede nas laterais/Pilow top",
+    "observacao": null,
+    "preco": 1299,
+    "parcela_12x": 108.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/110.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 50,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p51",
+    "slug": "cama-box-solteirao-nantes-topazio",
+    "nome": "Cama Box Solteirão Nantes Topázio",
+    "categoria": "camas-box",
+    "descricao": "Cama box com 67 cm de altura, 110 cm de largura e 198 cm de profundidade. Material: Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria.",
+    "altura_cm": 67,
+    "largura_cm": 110,
+    "profundidade_cm": 198,
+    "material": "Molas ensacadas/D28/Suporta 120 kg cada lado/Malha fria",
+    "observacao": null,
+    "preco": 1099,
+    "parcela_12x": 91.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/46.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 51,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p52",
+    "slug": "painel-evo-tv-55",
+    "nome": "Painel Evo Tv 55'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 135 cm de altura, 136 cm de largura e 28 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 135,
+    "largura_cm": 136,
+    "profundidade_cm": 28,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 549,
+    "parcela_12x": 45.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/38.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 52,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p53",
+    "slug": "painel-lets-tv-55",
+    "nome": "Painel Lets Tv 55'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 135 cm de altura, 160 cm de largura e 30 cm de profundidade. Material: MDP.",
+    "altura_cm": 135,
+    "largura_cm": 160,
+    "profundidade_cm": 30,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 849,
+    "parcela_12x": 70.75,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/114.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 53,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p54",
+    "slug": "painel-nobre-tv-90",
+    "nome": "Painel Nobre Tv 90'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 135 cm de altura, 208 cm de largura e 7 cm de profundidade. Material: MDP/MDF/Led.",
+    "altura_cm": 135,
+    "largura_cm": 208,
+    "profundidade_cm": 7,
+    "material": "MDP/MDF/Led",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/115.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 54,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p55",
+    "slug": "painel-link-2-0-tv-75",
+    "nome": "Painel Link 2.0 Tv 75'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 135 cm de altura, 200 cm de largura e 19 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 135,
+    "largura_cm": 200,
+    "profundidade_cm": 19,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 949,
+    "parcela_12x": 78.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/116.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 55,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p56",
+    "slug": "painel-cristal-tv-70",
+    "nome": "Painel Cristal Tv 70'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 107 cm de altura, 200 cm de largura e 18 cm de profundidade. Material: MDP/Led.",
+    "altura_cm": 107,
+    "largura_cm": 200,
+    "profundidade_cm": 18,
+    "material": "MDP/Led",
+    "observacao": null,
+    "preco": 599,
+    "parcela_12x": 49.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/117.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 56,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p57",
+    "slug": "painel-suspenso-betim-tv-50",
+    "nome": "Painel Suspenso Betim Tv 50'",
+    "categoria": "paineis-para-tv",
+    "descricao": "Painel para TV com 181 cm de altura, 136 cm de largura e 29 cm de profundidade. Material: MDP.",
+    "altura_cm": 181,
+    "largura_cm": 136,
+    "profundidade_cm": 29,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 759,
+    "parcela_12x": 63.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/118.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 57,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p58",
+    "slug": "bancada-graci-1-8",
+    "nome": "Bancada Graci 1.8",
+    "categoria": "bancadas-para-tv",
+    "descricao": "Bancada para TV com 64 cm de altura, 180 cm de largura e 40 cm de profundidade. Material: MDP/Rodanas.",
+    "altura_cm": 64,
+    "largura_cm": 180,
+    "profundidade_cm": 40,
+    "material": "MDP/Rodanas",
+    "observacao": null,
+    "preco": 999,
+    "parcela_12x": 83.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/28.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 58,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p59",
+    "slug": "bancada-graci-tv-55",
+    "nome": "Bancada Graci Tv 55'",
+    "categoria": "bancadas-para-tv",
+    "descricao": "Bancada para TV com 64 cm de altura, 136 cm de largura e 40 cm de profundidade. Material: MDP.",
+    "altura_cm": 64,
+    "largura_cm": 136,
+    "profundidade_cm": 40,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 799,
+    "parcela_12x": 66.58,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/27.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 59,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p60",
+    "slug": "bancada-chicago-tv-75",
+    "nome": "Bancada Chicago Tv 75'",
+    "categoria": "bancadas-para-tv",
+    "descricao": "Bancada para TV com 62 cm de altura, 180 cm de largura e 49 cm de profundidade. Material: MDF/Ferro.",
+    "altura_cm": 62,
+    "largura_cm": 180,
+    "profundidade_cm": 49,
+    "material": "MDF/Ferro",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/119.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 60,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p61",
+    "slug": "bancada-brasilia-tv-75",
+    "nome": "Bancada Brasília Tv 75'",
+    "categoria": "bancadas-para-tv",
+    "descricao": "Bancada para TV com 56 cm de altura, 180 cm de largura e 38 cm de profundidade. Material: MDP/Led.",
+    "altura_cm": 56,
+    "largura_cm": 180,
+    "profundidade_cm": 38,
+    "material": "MDP/Led",
+    "observacao": null,
+    "preco": 899,
+    "parcela_12x": 74.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/120.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 61,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p62",
+    "slug": "home-titan-2-0-tv-75",
+    "nome": "Home Titan 2.0 Tv 75'",
+    "categoria": "homes-para-tv",
+    "descricao": "Home para TV com 190 cm de altura, 200 cm de largura e 36 cm de profundidade. Material: MDP/MDF/Vidro/led/Rodanas.",
+    "altura_cm": 190,
+    "largura_cm": 200,
+    "profundidade_cm": 36,
+    "material": "MDP/MDF/Vidro/led/Rodanas",
+    "observacao": null,
+    "preco": 2199,
+    "parcela_12x": 183.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/121.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 62,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p63",
+    "slug": "home-artheo-tv-55",
+    "nome": "Home Artheo Tv 55'",
+    "categoria": "homes-para-tv",
+    "descricao": "Home para TV com 187 cm de altura, 160 cm de largura e 38 cm de profundidade. Material: MDP/Rodanas.",
+    "altura_cm": 187,
+    "largura_cm": 160,
+    "profundidade_cm": 38,
+    "material": "MDP/Rodanas",
+    "observacao": null,
+    "preco": 999,
+    "parcela_12x": 83.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/39.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 63,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p64",
+    "slug": "home-nt1335-tv-65",
+    "nome": "Home NT1335 Tv 65'",
+    "categoria": "homes-para-tv",
+    "descricao": "Home para TV com 184 cm de altura, 163 cm de largura e 38 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 184,
+    "largura_cm": 163,
+    "profundidade_cm": 38,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 1199,
+    "parcela_12x": 99.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/122.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 64,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p65",
+    "slug": "home-nt1340-tv-65",
+    "nome": "Home NT1340 Tv 65'",
+    "categoria": "homes-para-tv",
+    "descricao": "Home para TV com 188 cm de altura, 183 cm de largura e 38 cm de profundidade. Material: MDP.",
+    "altura_cm": 188,
+    "largura_cm": 183,
+    "profundidade_cm": 38,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 1499,
+    "parcela_12x": 124.91,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/123.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 65,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p66",
+    "slug": "roupeiro-andoleta-3-portas-2-gavetas",
+    "nome": "Roupeiro Andoleta 3 portas 2 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 180 cm de altura, 82 cm de largura e 40 cm de profundidade. Material: MDP/MDF.",
+    "altura_cm": 180,
+    "largura_cm": 82,
+    "profundidade_cm": 40,
+    "material": "MDP/MDF",
+    "observacao": null,
+    "preco": 790,
+    "parcela_12x": 65.83,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/129.webp"
+      },
+      {
+        "url": "/produtos/125.webp"
+      },
+      {
+        "url": "/produtos/126.webp"
+      },
+      {
+        "url": "/produtos/124.webp"
+      },
+      {
+        "url": "/produtos/128.webp"
+      },
+      {
+        "url": "/produtos/127.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 66,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p67",
+    "slug": "roupeiro-ciranda-4-portas-3-gavetas",
+    "nome": "Roupeiro Ciranda 4 portas 3 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 174 cm de altura, 108 cm de largura e 40 cm de profundidade. Material: MDF.",
+    "altura_cm": 174,
+    "largura_cm": 108,
+    "profundidade_cm": 40,
+    "material": "MDF",
+    "observacao": null,
+    "preco": 1049,
+    "parcela_12x": 87.41,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/130.webp"
+      },
+      {
+        "url": "/produtos/131.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 67,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p68",
+    "slug": "roupeiro-moderna-4-portas-2-gavetas-2",
+    "nome": "Roupeiro Moderna 4 portas 2 gavetas",
+    "categoria": "roupeiros",
+    "descricao": "Roupeiro com 187 cm de altura, 100 cm de largura e 42 cm de profundidade. Material: MDP.",
+    "altura_cm": 187,
+    "largura_cm": 100,
+    "profundidade_cm": 42,
+    "material": "MDP",
+    "observacao": null,
+    "preco": 790,
+    "parcela_12x": 65.83,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/132.webp"
+      },
+      {
+        "url": "/produtos/133.webp"
+      },
+      {
+        "url": "/produtos/134.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 68,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p69",
+    "slug": "estofado-jessica-cemara",
+    "nome": "Estofado Jessica Cemara",
+    "categoria": "sofas",
+    "descricao": "Sofá com 95 cm de altura, 194 cm de largura e 92 cm de profundidade.",
+    "altura_cm": 95,
+    "largura_cm": 194,
+    "profundidade_cm": 92,
+    "material": "-Retrátil e Reclinável.\n-Fabricados com madeira eucalipto 100% reflorestada.\n-Os assentos possuem espuma D28 combinada com molas Bonel e cinta elástica.\n-Encosto é feito com 100% fibra (plumante), garantindo o suporte necessário para uma postura confortável e relaxante.\n-Tecidos são 100% importados e oferecem qualidade e sofisticação.",
+    "observacao": null,
+    "preco": 2449,
+    "parcela_12x": 204.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/43.webp"
+      },
+      {
+        "url": "/produtos/44.webp"
+      },
+      {
+        "url": "/produtos/45.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": true,
+    "ordem": 69,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p70",
+    "slug": "bancada-elara-2-0",
+    "nome": "Bancada Elara 2.0",
+    "categoria": "bancadas-para-tv",
+    "descricao": "Bancada para TV com 57 cm de altura, 200 cm de largura e 42 cm de profundidade.",
+    "altura_cm": 57,
+    "largura_cm": 200,
+    "profundidade_cm": 42,
+    "material": null,
+    "observacao": null,
+    "preco": 1249,
+    "parcela_12x": 104.08,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/136.webp"
+      },
+      {
+        "url": "/produtos/135.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 70,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  },
+  {
+    "id": "p71",
+    "slug": "home-orbis-tv-55",
+    "nome": "Home Orbis Tv 55'",
+    "categoria": "homes-para-tv",
+    "descricao": "Home para TV com 190 cm de altura, 136 cm de largura e 39 cm de profundidade.",
+    "altura_cm": 190,
+    "largura_cm": 136,
+    "profundidade_cm": 39,
+    "material": null,
+    "observacao": null,
+    "preco": 999,
+    "parcela_12x": 83.25,
+    "preco_oferta": null,
+    "fotos": [
+      {
+        "url": "/produtos/137.webp"
+      }
+    ],
+    "ativo": true,
+    "destaque": false,
+    "ordem": 71,
+    "atualizado_em": "2026-12-28T12:00:00.000Z"
+  }
+]
