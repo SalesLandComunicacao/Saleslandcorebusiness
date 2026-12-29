@@ -1,6 +1,5 @@
-import { preco, type Ambiente, type Product } from "@/lib/products";
+import { aPartirDe as menor, preco, type Ambiente, type Product } from "@/lib/products";
 
-const menor = (ps: Product[]) => Math.min(...ps.map((p) => p.avista));
 const CONDICOES = "Entrega em Fortaleza e Região Metropolitana e pagamento só na entrega.";
 
 /** Título de busca de cada ambiente. */

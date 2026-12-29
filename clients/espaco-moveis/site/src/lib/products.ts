@@ -130,6 +130,15 @@ export function preco(v: number) {
   return brl.format(v);
 }
 
+const ACESSORIO = /travesseiro|saia |protetor|opcionais|acess[oó]rio|capa |kit higiene|lençol/i;
+
+/** Menor preço à vista entre os móveis, sem contar acessórios (travesseiro, protetor, saia de box…). 0 se a lista é vazia. */
+export function aPartirDe(ps: Pick<Product, "name" | "avista">[]) {
+  const moveis = ps.filter((p) => !ACESSORIO.test(p.name));
+  const base = moveis.length ? moveis : ps;
+  return base.length ? Math.min(...base.map((p) => p.avista)) : 0;
+}
+
 export function imagem(p: Pick<Product, "images">, i = 0) {
   return p.images[i] ?? p.images[0] ?? SEM_FOTO;
 }

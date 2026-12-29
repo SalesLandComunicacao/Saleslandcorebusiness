@@ -51,5 +51,5 @@ npm run db:carga     # insere os 538 móveis de data/carga.json; não sobrescrev
 - **Sair** apaga o cookie do aparelho. Para derrubar todas as sessões, troque `PAINEL_PASS`.
 - `atualizar` no Postgres lê e regrava o móvel inteiro: com duas abas salvando o mesmo móvel, vale a última.
 - O driver Postgres não tem teste automatizado; é exercitado pelo roteiro manual na prévia (login, criar, enviar foto, editar, pausar, excluir).
-- Todas as páginas são geradas no build (o build lê o banco) e regeradas quando alguém salva no painel. Depois de uma carga feita por script, faça um novo deploy.
+- Todas as páginas são geradas no build (o build lê o banco). Salvar no painel regera na hora a página do móvel, as listagens, a home, o sitemap e o `llms.txt`; o restante é regerado no máximo de hora em hora (os "Mais em <categoria>" das outras páginas de móvel podem levar até 1 h para refletir um preço novo). Depois de uma carga feita por script, faça um novo deploy.
 - O pedido guardado no navegador do cliente leva o preço do momento em que o item foi adicionado; a loja confirma os valores no atendimento.

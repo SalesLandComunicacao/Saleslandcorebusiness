@@ -14,8 +14,8 @@ import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 type Params = { slug: string };
 
 /**
- * Todas as páginas saem prontas do build, então sempre existe uma cópia para servir:
- * se o banco falhar ao regerar depois de um salvamento no painel, o site segue com a última versão boa.
+ * Todas as páginas saem prontas do build. Salvar no painel regera só a página do móvel alterado e as listagens;
+ * as outras seguem servidas do cache e são regeradas no máximo de hora em hora (revalidate do layout).
  */
 export async function generateStaticParams(): Promise<Params[]> {
   return (await listarProdutos()).map((p) => ({ slug: p.slug }));

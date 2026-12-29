@@ -3,6 +3,8 @@ import { AMBIENTES, CATEGORIAS, SITE_URL, catSlug } from "@/lib/products";
 import { listarProdutos } from "@/lib/dados";
 import { ultimaAlteracao } from "@/lib/catalogo";
 
+export const revalidate = 3600;
+
 /** Só páginas públicas com conteúdo. A data é a da última alteração real dos produtos, não a do deploy. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const produtos = await listarProdutos();

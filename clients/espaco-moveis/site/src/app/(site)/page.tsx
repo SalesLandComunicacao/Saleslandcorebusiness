@@ -5,21 +5,13 @@ import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 import Processo from "@/components/Processo";
 import MapaEntrega from "@/components/MapaEntrega";
 import type { Metadata } from "next";
-import { AMBIENTES, MAX_DESTAQUES, imagem, preco, resumo, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
+import { AMBIENTES, MAX_DESTAQUES, aPartirDe, imagem, preco, resumo, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
 import { listarProdutos } from "@/lib/dados";
 import { FAQ } from "@/content/faq";
 import JsonLd from "@/components/JsonLd";
 import { ldFaq, ldLoja, ldSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const ACESSORIO = /travesseiro|saia |protetor|opcionais|acess[oó]rio|capa |kit higiene|lençol/i;
-
-function aPartirDe(ps: Product[]) {
-  const moveis = ps.filter((p) => !ACESSORIO.test(p.name));
-  const base = moveis.length ? moveis : ps;
-  return base.length ? Math.min(...base.map((p) => p.avista)) : 0;
-}
 
 /** Foto de capa de cada ambiente; se o móvel sair do catálogo, entra o primeiro do ambiente. */
 const AMBIENTE_IMG: Record<string, string> = {

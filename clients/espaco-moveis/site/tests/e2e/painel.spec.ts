@@ -56,6 +56,10 @@ test('editar nome e preço reflete na página do móvel, na categoria e no sitem
   const sm = await (await request.get('/sitemap.xml')).text();
   const bloco = sm.split('<url>').find((u) => u.includes('/produtos/cama-de-madeira-casal-cama-casal-mena-2<'));
   expect(bloco).not.toContain('<lastmod>2026-10-12');
+  // Home (ambientes), catálogo e llms.txt também saem do cache.
+  await page.goto('/produtos');
+  await page.getByLabel('Buscar móvel').fill('mena premium');
+  await expect(page.getByRole('link', { name: 'Cama Casal Mena Premium' }).first()).toBeVisible();
 });
 
 test('validação: erros aparecem e o que foi digitado continua no formulário', async ({ page }) => {

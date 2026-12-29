@@ -32,6 +32,10 @@ test('categoria: título, descrição e H1 próprios, todos os móveis no HTML e
   await expect(page.locator('h1')).toHaveText('Guarda-roupas em Fortaleza');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/moveis/guarda-roupas`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Guarda-roupas em Fortaleza: 55 modelos a partir de R\$/);
+  // "A partir de" não conta acessório: o travesseiro de R$ 20 fica de fora.
+  await page.goto('/moveis/cama-box-casal');
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /R\$\s20,00/);
+  await page.goto('/moveis/guarda-roupas');
   const t = tipos(await page.locator('script[type="application/ld+json"]').allTextContents());
   expect(t).toEqual(expect.arrayContaining(['BreadcrumbList', 'ItemList']));
 

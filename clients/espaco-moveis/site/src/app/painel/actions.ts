@@ -11,13 +11,23 @@ import { devLiberado, naPrevia } from "@/lib/ambiente";
 import { getStore } from "@/lib/store";
 import { validarProduto } from "@/lib/produto-form";
 import { hostDoBlob, urlsDoBlob, validarFotos } from "@/lib/fotos";
+import type { Product } from "@/lib/products";
 
 export type EstadoLogin = { erro?: string };
 /** `valores`: o que foi digitado, devolvido quando há erro. `n` muda a cada envio e remonta o formulário. */
 export type EstadoProduto = { erros?: Record<string, string>; ok?: boolean; valores?: Record<string, string>; n?: number };
 
-/** Todo o site público é regerado: o produto aparece em home, catálogo, categoria, ambiente, sitemap e llms.txt. */
-const publicar = () => revalidatePath("/", "layout");
+/**
+ * Regera só o que mostra os móveis alterados: a página de cada um, as listagens, a home, o sitemap e o llms.txt.
+ * As demais páginas de móvel seguem servidas do cache (os "relacionados" delas se atualizam na revalidação por tempo).
+ */
+function publicar(...alterados: (Pick<Product, "slug"> | null | undefined)[]) {
+  for (const p of alterados) if (p) revalidatePath(`/produtos/${p.slug}`);
+  for (const c of ["/", "/produtos", "/sitemap.xml", "/llms.txt"]) revalidatePath(c);
+  // Todas as categorias e ambientes: os atalhos mostram a contagem de cada categoria.
+  revalidatePath("/(site)/moveis/[categoria]", "page");
+  revalidatePath("/(site)/ambientes/[ambiente]", "page");
+}
 
 /** Remove do Blob as fotos que saíram do catálogo. Falha aqui não desfaz o que já foi salvo. */
 async function apagarDoBlob(fotos: string[]) {
@@ -66,11 +76,11 @@ export async function salvarProduto(id: string | null, _: EstadoProduto, form: F
   if (id) {
     const p = await store.atualizar(id, r.dados);
     if (!p) return { erros: { name: "Este móvel não existe mais. Volte para a lista." }, valores: digitado, n: Date.now() };
-    publicar();
+    publicar(p);
     return { ok: true, n: Date.now() };
   }
   const novo = await store.criar(r.dados);
-  publicar();
+  publicar(novo);
   redirect(`/painel/produtos/${novo.id}?novo=1`);
 }
 
@@ -91,14 +101,13 @@ export async function salvarFotos(id: string, fotos: unknown, base: unknown): Pr
   const p = await store.definirFotos(id, lista);
   if (!p) return { ok: false, erro: "Este móvel não existe mais." };
   await apagarDoBlob(antes.images.filter((f) => !lista.includes(f)));
-  publicar();
+  publicar(p);
   return { ok: true };
 }
 
 export async function alternarAtivo(id: string, ativo: boolean) {
   await exigirSessao();
-  await getStore().atualizar(id, { ativo: ativo === true });
-  publicar();
+  publicar(await getStore().atualizar(id, { ativo: ativo === true }));
 }
 
 export async function excluirProduto(id: string) {
@@ -106,6 +115,6 @@ export async function excluirProduto(id: string) {
   const store = getStore();
   const p = await store.porId(id);
   if (p && (await store.excluir(id))) await apagarDoBlob(p.images);
-  publicar();
+  publicar(p);
   redirect("/painel?excluido=1");
 }
