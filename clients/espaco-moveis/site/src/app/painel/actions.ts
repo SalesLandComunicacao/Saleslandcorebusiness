@@ -18,11 +18,17 @@ export type EstadoLogin = { erro?: string };
 export type EstadoProduto = { erros?: Record<string, string>; ok?: boolean; valores?: Record<string, string>; n?: number };
 
 /**
- * Regera só o que mostra os móveis alterados: a página de cada um, as listagens, a home, o sitemap e o llms.txt.
- * As demais páginas de móvel seguem servidas do cache (os "relacionados" delas se atualizam na revalidação por tempo).
+ * Regera só o que mostra os móveis alterados: a página de cada um, as páginas dos móveis da mesma categoria
+ * (que o exibem em "Mais em <categoria>"), as listagens, a home, o sitemap e o llms.txt.
+ * Passe o móvel como estava antes e como ficou: se mudou de categoria, as duas são regeradas.
  */
-function publicar(...alterados: (Pick<Product, "slug"> | null | undefined)[]) {
-  for (const p of alterados) if (p) revalidatePath(`/produtos/${p.slug}`);
+async function publicar(...alterados: (Pick<Product, "slug" | "cat"> | null | undefined)[]) {
+  const ps = alterados.filter((p) => !!p);
+  const slugs = new Set(ps.map((p) => p.slug));
+  for (const cat of new Set(ps.map((p) => p.cat))) {
+    for (const irmao of await getStore().listar({ categoria: cat, incluirInativos: true })) slugs.add(irmao.slug);
+  }
+  for (const s of slugs) revalidatePath(`/produtos/${s}`);
   for (const c of ["/", "/produtos", "/sitemap.xml", "/llms.txt"]) revalidatePath(c);
   // Todas as categorias e ambientes: os atalhos mostram a contagem de cada categoria.
   revalidatePath("/(site)/moveis/[categoria]", "page");
@@ -74,13 +80,14 @@ export async function salvarProduto(id: string | null, _: EstadoProduto, form: F
   if (!r.ok) return { erros: r.erros, valores: digitado, n: Date.now() };
   const store = getStore();
   if (id) {
-    const p = await store.atualizar(id, r.dados);
+    const antes = await store.porId(id);
+    const p = antes && (await store.atualizar(id, r.dados));
     if (!p) return { erros: { name: "Este móvel não existe mais. Volte para a lista." }, valores: digitado, n: Date.now() };
-    publicar(p);
+    await publicar(antes, p);
     return { ok: true, n: Date.now() };
   }
   const novo = await store.criar(r.dados);
-  publicar(novo);
+  await publicar(novo);
   redirect(`/painel/produtos/${novo.id}?novo=1`);
 }
 
@@ -101,13 +108,13 @@ export async function salvarFotos(id: string, fotos: unknown, base: unknown): Pr
   const p = await store.definirFotos(id, lista);
   if (!p) return { ok: false, erro: "Este móvel não existe mais." };
   await apagarDoBlob(antes.images.filter((f) => !lista.includes(f)));
-  publicar(p);
+  await publicar(p);
   return { ok: true };
 }
 
 export async function alternarAtivo(id: string, ativo: boolean) {
   await exigirSessao();
-  publicar(await getStore().atualizar(id, { ativo: ativo === true }));
+  await publicar(await getStore().atualizar(id, { ativo: ativo === true }));
 }
 
 export async function excluirProduto(id: string) {
@@ -115,6 +122,6 @@ export async function excluirProduto(id: string) {
   const store = getStore();
   const p = await store.porId(id);
   if (p && (await store.excluir(id))) await apagarDoBlob(p.images);
-  publicar(p);
+  await publicar(p);
   redirect("/painel?excluido=1");
 }

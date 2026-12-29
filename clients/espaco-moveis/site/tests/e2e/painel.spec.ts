@@ -123,6 +123,40 @@ test('criar, enviar foto, pausar e excluir um móvel', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Sofá de Teste 3 lugares' })).toHaveCount(0);
 });
 
+test('pausar um móvel tira o cartão dele de "Mais em…" nas páginas dos outros móveis da categoria; mudar de categoria regera as duas', async ({ page }) => {
+  const irma = '/produtos/sofas-conjunto-plutao-2-e-3-lugares-4';
+  await page.goto(irma);
+  const mais = page.locator('section', { has: page.getByRole('heading', { name: 'Mais em Sofás' }) });
+  const primeiro = (await mais.locator('article a').first().getAttribute('href'))!;
+  const nome = (await mais.locator('article').first().getByRole('link').nth(1).innerText()).trim();
+
+  await entrar(page);
+  await abrir(page, nome);
+  await page.getByLabel('Aparece no site').uncheck();
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+  await expect(page.getByText('Salvo. O site já foi atualizado.')).toBeVisible();
+  await page.goto(irma);
+  await expect(mais.locator(`a[href="${primeiro}"]`)).toHaveCount(0);
+
+  await abrir(page, nome);
+  await page.getByLabel('Aparece no site').check();
+  await page.getByLabel('Categoria').selectOption('Cabeceiras');
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+  await expect(page.getByText('Salvo. O site já foi atualizado.')).toBeVisible();
+  await page.goto(irma);
+  await expect(mais.locator(`a[href="${primeiro}"]`)).toHaveCount(0);
+  await page.goto('/moveis/cabeceiras');
+  await expect(page.locator(`a[href="${primeiro}"]`).first()).toBeVisible();
+
+  // Volta para Sofás: o catálogo em memória é o mesmo para os outros testes.
+  await abrir(page, nome);
+  await page.getByLabel('Categoria').selectOption('Sofás');
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+  await expect(page.getByText('Salvo. O site já foi atualizado.')).toBeVisible();
+  await page.goto(irma);
+  await expect(mais.locator(`a[href="${primeiro}"]`).first()).toBeVisible();
+});
+
 test('categoria sem nenhum móvel no ar responde 404 e sai do sitemap', async ({ page, request }) => {
   await entrar(page);
   await page.getByLabel('Filtrar por categoria').selectOption('Cabeceiras');

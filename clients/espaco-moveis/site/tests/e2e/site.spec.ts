@@ -107,12 +107,12 @@ test('busca do catálogo encontra pela cor', async ({ page }) => {
 });
 
 test('pedido guardado: móvel que saiu do site é removido e o preço é atualizado ao abrir', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => localStorage.setItem('espaco-moveis-pedido-v2', JSON.stringify([
+  // Antes de qualquer script da página: se gravar depois, a hidratação pode sobrescrever com o pedido vazio.
+  await page.addInitScript(() => localStorage.setItem('espaco-moveis-pedido-v2', JSON.stringify([
     { slug: 'movel-que-nao-existe', qty: 1, name: 'Fantasma', avista: 10, n: 12, parcel: 1, image: '/x.webp' },
     { slug: 'aparadores-e-buffets-aparador-cairo-3', qty: 1, name: 'Aparador Cairo', avista: 1, n: 12, parcel: 1, image: '/x.webp' },
   ])));
-  await page.reload();
+  await page.goto('/');
   await page.getByRole('button', { name: /Abrir meu pedido, 2 itens/ }).click();
   await expect(page.getByRole('dialog').getByText('Fantasma')).toHaveCount(0);
   await expect(page.getByRole('dialog').getByText('R$ 810,00').first()).toBeVisible();

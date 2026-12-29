@@ -1,6 +1,12 @@
-import { neon } from "@neondatabase/serverless";
+import { neon, neonConfig } from "@neondatabase/serverless";
+import { fetch as fetchDireto } from "undici";
 import type { Store } from "./types";
 import { parcela, slugify, type Dims, type Product, type ProdutoDados } from "@/lib/products";
+
+// O Next intercepta o `fetch` global e, em página estática com `revalidate`, guarda a resposta por esse tempo
+// (inclusive entre dois builds, em .next/cache/fetch-cache). Consulta ao banco não pode ser reaproveitada assim:
+// o driver usa o fetch do undici, que o Next não intercepta. As páginas continuam estáticas.
+neonConfig.fetchFunction = fetchDireto;
 
 type Row = Record<string, unknown>;
 const lista = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);

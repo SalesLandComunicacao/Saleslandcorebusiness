@@ -50,6 +50,7 @@ npm run db:carga     # insere os 538 móveis de data/carga.json; não sobrescrev
 - Com `DATABASE_URL` definido (inclusive em `.env.local`), o login de desenvolvimento deixa de valer: defina `PAINEL_USER`, `PAINEL_PASS` e `SESSION_SECRET`. Os testes ponta a ponta zeram `DATABASE_URL` e nunca tocam o banco real.
 - **Sair** apaga o cookie do aparelho. Para derrubar todas as sessões, troque `PAINEL_PASS`.
 - `atualizar` no Postgres lê e regrava o móvel inteiro: com duas abas salvando o mesmo móvel, vale a última.
+- As consultas ao Neon usam o `fetch` do `undici`, não o global: o Next guarda por 1 h (e entre builds) as respostas do `fetch` global em página estática, e o site sairia com o catálogo antigo.
 - O driver Postgres não tem teste automatizado; é exercitado pelo roteiro manual na prévia (login, criar, enviar foto, editar, pausar, excluir).
-- Todas as páginas são geradas no build (o build lê o banco). Salvar no painel regera na hora a página do móvel, as listagens, a home, o sitemap e o `llms.txt`; o restante é regerado no máximo de hora em hora (os "Mais em <categoria>" das outras páginas de móvel podem levar até 1 h para refletir um preço novo). Depois de uma carga feita por script, faça um novo deploy.
+- Todas as páginas são geradas no build (o build lê o banco). Salvar no painel regera na hora a página do móvel, as listagens, a home, o sitemap e o `llms.txt`; as páginas dos outros móveis da mesma categoria também (mostram o móvel em "Mais em <categoria>"); o restante tem revalidação de hora em hora como rede de segurança. Depois de uma carga feita por script, faça um novo deploy.
 - O pedido guardado no navegador do cliente leva o preço do momento em que o item foi adicionado; a loja confirma os valores no atendimento.
