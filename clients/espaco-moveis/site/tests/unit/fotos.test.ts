@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validarFotos, tipoDaImagem, MAX_FOTOS } from '@/lib/fotos';
+import { enquadrar } from '@/lib/fotos';
 
 describe('validarFotos', () => {
   it('aceita fotos do catálogo inicial e do Blob', () => {
@@ -59,5 +60,15 @@ describe('hostDoBlob', () => {
     expect(hostDoBlob('vercel_blob_rw_AbC123xyz_segredoSEGREDO')).toBe('abc123xyz.public.blob.vercel-storage.com');
     expect(hostDoBlob(undefined)).toBeNull();
     expect(hostDoBlob('qualquer')).toBeNull();
+  });
+});
+
+describe('enquadrar em 4:3', () => {
+  it('foto em pé ganha laterais brancas, sem perder altura', () => {
+    expect(enquadrar(1200, 1600)).toEqual({ w: 1200, h: 1600, quadroW: 2133, quadroH: 1600 });
+  });
+  it('foto 4:3 fica como está; panorâmica ganha faixas em cima e embaixo', () => {
+    expect(enquadrar(1600, 1200)).toEqual({ w: 1600, h: 1200, quadroW: 1600, quadroH: 1200 });
+    expect(enquadrar(1600, 900)).toEqual({ w: 1600, h: 900, quadroW: 1600, quadroH: 1200 });
   });
 });

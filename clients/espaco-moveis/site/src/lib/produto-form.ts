@@ -67,7 +67,9 @@ export function validarProduto(e: Entrada): Resultado {
     const v = umaLinha(texto(e[m]));
     if (!v) continue;
     if (v.length > LIMITES.medida) erros[m] = "Medida longa demais.";
-    else dims[m] = /^\d+(,\d+)?$/.test(v) ? `${v} cm` : v;
+    // "90" é centímetro; "1,60" pode ser metro (é como o catálogo escreve), então a unidade tem de vir junto.
+    else if (/^\d+[.,]\d+$/.test(v)) erros[m] = "Informe a unidade: 1,60 m ou 160 cm.";
+    else dims[m] = /^\d+$/.test(v) ? `${v} cm` : v;
   }
 
   if (Object.keys(erros).length) return { ok: false, erros };

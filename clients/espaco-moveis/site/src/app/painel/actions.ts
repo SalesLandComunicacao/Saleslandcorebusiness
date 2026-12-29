@@ -7,7 +7,7 @@ import { del } from "@vercel/blob";
 import { COOKIE, MAX_AGE, checkCredentials, createSession, hashIp } from "@/lib/auth/session";
 import { exigirSessao } from "@/lib/auth/guard";
 import { JANELA_MIN, tentarLogin } from "@/lib/auth/limite";
-import { devLiberado, naPrevia } from "@/lib/ambiente";
+import { devLiberado, painelLiberado } from "@/lib/ambiente";
 import { getStore } from "@/lib/store";
 import { validarProduto } from "@/lib/produto-form";
 import { hostDoBlob, urlsDoBlob, validarFotos } from "@/lib/fotos";
@@ -56,7 +56,7 @@ async function apagarDoBlob(fotos: string[]) {
 
 export async function entrar(_: EstadoLogin, form: FormData): Promise<EstadoLogin> {
   // A prévia grava no banco de produção mas não atualiza o cache do site oficial: o painel só abre nela com liberação explícita.
-  if (naPrevia() && process.env.PAINEL_NA_PREVIA !== "1") return { erro: "O painel funciona só no site oficial." };
+  if (!painelLiberado()) return { erro: "O painel funciona só no site oficial." };
   const h = await headers();
   // Na Vercel, x-real-ip é definido pela plataforma e não pode ser forjado pelo cliente.
   const ip = h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -87,15 +87,22 @@ export async function salvarProduto(id: string | null, _: EstadoProduto, form: F
   const r = validarProduto(digitado);
   if (!r.ok) return { erros: r.erros, valores: digitado, n: Date.now() };
   const store = getStore();
-  if (id) {
-    const antes = await store.porId(id);
-    const p = antes && (await store.atualizar(id, r.dados));
-    if (!p) return { erros: { name: "Este móvel não existe mais. Volte para a lista." }, valores: digitado, n: Date.now() };
-    await publicar(antes, p);
-    return { ok: true, n: Date.now() };
+  let novo: Product;
+  try {
+    if (id) {
+      const antes = await store.porId(id);
+      const p = antes && (await store.atualizar(id, r.dados));
+      if (!p) return { erros: { name: "Este móvel não existe mais. Volte para a lista." }, valores: digitado, n: Date.now() };
+      await publicar(antes, p);
+      return { ok: true, n: Date.now() };
+    }
+    novo = await store.criar(r.dados);
+    await publicar(novo);
+  } catch (e) {
+    // Banco fora do ar ou sem resposta: o que foi digitado volta para o formulário.
+    console.error("Falha ao salvar o móvel", e);
+    return { erros: { geral: "Não foi possível salvar agora. Tente de novo em instantes." }, valores: digitado, n: Date.now() };
   }
-  const novo = await store.criar(r.dados);
-  await publicar(novo);
   redirect(`/painel/produtos/${novo.id}?novo=1`);
 }
 

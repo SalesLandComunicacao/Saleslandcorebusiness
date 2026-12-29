@@ -68,16 +68,17 @@ export function FormProduto({ produto }: { produto?: Product }) {
       </Campo>
 
       <div className="flex flex-wrap gap-x-8 gap-y-3">
-        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="ativo" defaultChecked={marcado("ativo", true)} className="h-5 w-5 accent-[#e67a00]" /> Aparece no site</label>
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="ativo" defaultChecked={marcado("ativo", false)} className="h-5 w-5 accent-[#e67a00]" /> Aparece no site</label>
         <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="destaque" defaultChecked={marcado("destaque", false)} className="h-5 w-5 accent-[#e67a00]" /> Mais pedidos (página inicial)</label>
       </div>
 
+      {!produto && <p className="text-xs text-cinza">O móvel novo fica fora do site até você marcar &quot;Aparece no site&quot;. Crie, adicione as fotos e depois marque.</p>}
       <p className="text-xs text-cinza">A página inicial mostra os {MAX_DESTAQUES} &quot;mais pedidos&quot; marcados ou editados por último.</p>
 
       <div className="flex flex-wrap items-center gap-4 border-t border-cinza-claro pt-5">
         <button type="submit" disabled={enviando} className="painel-btn disabled:opacity-60">{enviando ? "Salvando…" : produto ? "Salvar alterações" : "Criar móvel"}</button>
         {estado.ok && !enviando && <p role="status" className="text-sm font-semibold text-verde-escuro">Salvo. O site já foi atualizado.</p>}
-        {estado.erros && <p role="alert" className="text-sm font-semibold text-red-700">Confira os campos marcados.</p>}
+        {estado.erros && <p role="alert" className="text-sm font-semibold text-red-700">{e.geral ?? "Confira os campos marcados."}</p>}
       </div>
     </form>
   );

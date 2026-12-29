@@ -1,8 +1,11 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { COOKIE, verifySession } from './session';
+import { painelLiberado } from '@/lib/ambiente';
 
 export async function sessao(): Promise<{ u: string } | null> {
+  // Vale para páginas, ações e upload: sessão nenhuma serve numa prévia sem liberação.
+  if (!painelLiberado()) return null;
   return verifySession((await cookies()).get(COOKIE)?.value);
 }
 

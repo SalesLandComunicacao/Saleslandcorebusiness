@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { devLiberado } from '@/lib/ambiente';
+import { devLiberado, painelLiberado } from '@/lib/ambiente';
 import { createSession, verifySession, checkCredentials } from '@/lib/auth/session';
 
 afterEach(() => vi.unstubAllEnvs());
@@ -30,6 +30,18 @@ describe('padrões de desenvolvimento', () => {
     vi.stubEnv('CATALOGO_LOCAL', '1');
     expect(devLiberado()).toBe(false);
     expect(checkCredentials('fernando', 'espaco123')).toBe(false);
+  });
+});
+
+describe('painel em prévia', () => {
+  it('fechado na prévia, salvo liberação explícita; aberto em produção e fora da Vercel', () => {
+    expect(painelLiberado()).toBe(true);
+    vi.stubEnv('VERCEL_ENV', 'production');
+    expect(painelLiberado()).toBe(true);
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    expect(painelLiberado()).toBe(false);
+    vi.stubEnv('PAINEL_NA_PREVIA', '1');
+    expect(painelLiberado()).toBe(true);
   });
 });
 

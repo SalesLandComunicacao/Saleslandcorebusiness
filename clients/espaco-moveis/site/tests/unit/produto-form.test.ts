@@ -57,6 +57,12 @@ describe('validarProduto', () => {
     const r = validarProduto({ ...base, largura: '90', altura: ' 1,80 m ', profundidade: '' });
     expect(r.ok && r.dados.dims).toEqual({ largura: '90 cm', altura: '1,80 m' });
   });
+  it('medida decimal sem unidade é recusada: "1,60" pode ser metro', () => {
+    for (const largura of ['1,60', '2.10']) {
+      const r = validarProduto({ ...base, largura });
+      expect(!r.ok && r.erros.largura).toMatch(/unidade/);
+    }
+  });
   it('recusa textos longos demais', () => {
     const r = validarProduto({ ...base, name: 'x'.repeat(200), largura: 'y'.repeat(60) });
     expect(!r.ok && r.erros.name).toBeTruthy();

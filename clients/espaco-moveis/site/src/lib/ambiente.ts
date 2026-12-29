@@ -4,6 +4,9 @@ export const temBanco = () => !!(process.env.DATABASE_URL || process.env.POSTGRE
 /** Prévia da Vercel: usa o banco de produção, mas o cache que ela revalida é só o dela. */
 export const naPrevia = () => process.env.VERCEL_ENV === 'preview';
 
+/** O painel grava no banco de produção: numa prévia só funciona com liberação explícita (roteiro manual). */
+export const painelLiberado = () => !naPrevia() || process.env.PAINEL_NA_PREVIA === '1';
+
 export const naVercel = () => process.env.VERCEL_ENV === 'production' || process.env.VERCEL_ENV === 'preview';
 
 /**

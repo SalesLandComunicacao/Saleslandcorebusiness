@@ -46,7 +46,7 @@ npm run db:carga     # insere os 538 móveis de data/carga.json; não sobrescrev
 
 ## Cuidados
 
-- **Prévia e produção usam o mesmo banco e o mesmo Blob**, mas a prévia só revalida o próprio cache. Por isso o login do painel é recusado em prévias. Para o roteiro manual antes do primeiro Go-Live do painel, defina `PAINEL_NA_PREVIA=1` só no ambiente Preview e remova depois.
+- **Prévia e produção usam o mesmo banco e o mesmo Blob**, mas a prévia só revalida o próprio cache. Por isso o login do painel é recusado em prévias. Para o roteiro manual antes do primeiro Go-Live do painel, defina `PAINEL_NA_PREVIA=1` só no ambiente Preview. Ao terminar, remova a variável **e apague o deployment de prévia usado** (`vercel rm <url>`): a variável fica gravada no deployment já criado, e ele continuaria aceitando o painel.
 - Com `DATABASE_URL` definido (inclusive em `.env.local`), o login de desenvolvimento deixa de valer: defina `PAINEL_USER`, `PAINEL_PASS` e `SESSION_SECRET`. Os testes ponta a ponta zeram `DATABASE_URL` e nunca tocam o banco real.
 - **Sair** apaga o cookie do aparelho. Para derrubar todas as sessões, troque `PAINEL_PASS`.
 - `atualizar` no Postgres lê e regrava o móvel inteiro: com duas abas salvando o mesmo móvel, vale a última.

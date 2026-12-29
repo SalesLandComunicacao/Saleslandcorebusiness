@@ -86,9 +86,15 @@ test('criar, enviar foto, pausar e excluir um móvel', async ({ page }) => {
   await page.getByLabel('Largura').fill('210');
   await page.getByLabel('Informações').fill('Tecido suede\nAssento retrátil');
   await page.getByRole('button', { name: 'Criar móvel' }).click();
-  await expect(page.getByText('Agora adicione as fotos')).toBeVisible();
+  await expect(page.getByText('ainda fora do site')).toBeVisible();
+  // Móvel novo nasce fora do site, para não ir ao ar sem foto.
+  expect((await page.goto('/produtos/sofa-de-teste-3-lugares'))!.status()).toBe(404);
+  await abrir(page, 'sofa de teste');
+  await page.getByLabel('Aparece no site').check();
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+  await expect(page.getByText('Salvo. O site já foi atualizado.')).toBeVisible();
 
-  // Sem foto, a página usa a imagem de reserva.
+  // No ar e sem foto, a página usa a imagem de reserva.
   await page.goto('/produtos/sofa-de-teste-3-lugares');
   await expect(page.locator('h1')).toHaveText('Sofá de Teste 3 lugares');
   await expect(page.locator('main img').first()).toHaveAttribute('src', '/brand/sem-foto.svg');

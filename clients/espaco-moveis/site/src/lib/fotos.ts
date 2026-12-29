@@ -37,3 +37,15 @@ export function tipoDaImagem(b: Uint8Array): "webp" | "jpg" | "png" | null {
   if (b.length >= 8 && eq(0, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "png";
   return null;
 }
+
+/**
+ * O site mostra as fotos em quadro 4:3 e corta o que sobra. Para a foto em pé do celular não perder o topo e a base,
+ * ela é centralizada num quadro 4:3 de fundo branco. Devolve o tamanho da foto e o do quadro, em pixels inteiros.
+ */
+export function enquadrar(largura: number, altura: number) {
+  const w = Math.max(1, Math.round(largura));
+  const h = Math.max(1, Math.round(altura));
+  const quadroW = Math.max(w, Math.round((h * 4) / 3));
+  const quadroH = Math.max(h, Math.round((quadroW * 3) / 4));
+  return { w, h, quadroW, quadroH };
+}

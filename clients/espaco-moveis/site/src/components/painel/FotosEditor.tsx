@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { salvarFotos } from '@/app/painel/actions';
-import { MAX_FOTOS } from '@/lib/fotos';
+import { MAX_FOTOS, enquadrar } from '@/lib/fotos';
 
 type Foto = string;
 
@@ -13,13 +13,14 @@ async function preparar(arquivo: File): Promise<Blob> {
   // Navegadores antigos recusam a opção de orientação (que hoje já é o padrão): tenta sem ela.
   const bitmap = await createImageBitmap(arquivo, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(arquivo));
   const escala = Math.min(1, LADO_MAX / Math.max(bitmap.width, bitmap.height));
+  const { w, h, quadroW, quadroH } = enquadrar(bitmap.width * escala, bitmap.height * escala);
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * escala);
-  canvas.height = Math.round(bitmap.height * escala);
+  canvas.width = quadroW;
+  canvas.height = quadroH;
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, quadroW, quadroH);
+  ctx.drawImage(bitmap, Math.round((quadroW - w) / 2), Math.round((quadroH - h) / 2), w, h);
   bitmap.close();
   const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/webp', 0.84));
   // Safari antigo não gera WebP e devolve PNG: nesse caso manda JPEG.

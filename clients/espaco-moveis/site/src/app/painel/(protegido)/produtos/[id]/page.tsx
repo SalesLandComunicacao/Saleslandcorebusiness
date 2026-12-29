@@ -22,7 +22,7 @@ export default async function Editar({ params, searchParams }: Props) {
           {p.ativo && <a href={`/produtos/${p.slug}`} target="_blank" rel="noopener" className="text-sm font-bold text-laranja-escuro hover:underline">Ver no site</a>}
         </div>
       </div>
-      {novo && <p role="status" className="rounded-lg bg-white px-4 py-3 text-sm font-semibold">Móvel criado. Agora adicione as fotos.</p>}
+      {novo && <p role="status" className="rounded-lg bg-white px-4 py-3 text-sm font-semibold">Móvel criado{p.ativo ? "" : ", ainda fora do site"}. Agora adicione as fotos{p.ativo ? "" : " e depois marque “Aparece no site”"}.</p>}
       <FotosEditor id={p.id} iniciais={p.images} />
       <FormProduto produto={p} />
       <div className="flex justify-end"><Excluir id={p.id} nome={p.name} /></div>
