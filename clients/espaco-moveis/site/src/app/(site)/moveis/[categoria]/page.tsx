@@ -10,6 +10,7 @@ import { contar } from "@/lib/catalogo";
 import { CATEGORIAS, ambienteDaCategoria, catFromSlug, catSlug, resumo } from "@/lib/products";
 import { ldLista, ldTrilha } from "@/lib/seo/jsonld";
 import { descricaoCategoria } from "@/lib/seo/textos";
+import { og } from "@/lib/seo/meta";
 
 type Params = { categoria: string };
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${cat} em Fortaleza`,
     description,
     alternates: { canonical: caminho },
-    openGraph: { title: `${cat} em Fortaleza | Espaço Móveis`, description, url: caminho },
+    ...og(`${cat} em Fortaleza`, description, caminho),
   };
 }
 
@@ -36,6 +37,8 @@ export default async function CategoriaPage({ params }: { params: Promise<Params
   if (!cat) notFound();
   const todos = await listarProdutos();
   const ps = todos.filter((p) => p.cat === cat);
+  // Categoria sem nenhum móvel no ar não vira página vazia indexável.
+  if (!ps.length) notFound();
   const ambiente = ambienteDaCategoria(cat);
   const caminho = `/moveis/${catSlug(cat)}`;
   const trilha = [

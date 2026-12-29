@@ -3,7 +3,7 @@ import { CATEGORIAS, type Dims, type ProdutoDados } from "@/lib/products";
 export type Entrada = Record<string, unknown>;
 export type Resultado = { ok: true; dados: ProdutoDados } | { ok: false; erros: Record<string, string> };
 
-export const LIMITES = { name: 120, linha: 200, cor: 60, medida: 30, cores: 12, info: 20, parcelas: 24 };
+export const LIMITES = { name: 120, linha: 400, cor: 60, medida: 30, cores: 12, info: 20, parcelas: 24 };
 export const MEDIDAS = ["largura", "altura", "profundidade", "comprimento"] as const;
 
 /** "1.599,90" → 1599.9. Vírgula é sempre o separador decimal; "1.599" é mil quinhentos e noventa e nove. */

@@ -57,6 +57,12 @@ describe('store em memória', () => {
     expect(await s.porId(a.id)).toBeNull();
     expect(await s.excluir(a.id)).toBe(false);
   });
+  it('porSlugs devolve só ativos; listar respeita o limite', async () => {
+    const [a, b] = await s.listar();
+    await s.atualizar(b.id, { ativo: false });
+    expect((await s.porSlugs([a.slug, b.slug, 'nao-existe'])).map((p) => p.slug)).toEqual([a.slug]);
+    expect(await s.listar({ categoria: 'Sofás', limite: 3 })).toHaveLength(3);
+  });
   it('o que sai do store é cópia: mexer nela não altera o catálogo', async () => {
     const [a] = await s.listar();
     a.images.push('x');

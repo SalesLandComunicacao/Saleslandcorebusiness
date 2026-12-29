@@ -119,6 +119,28 @@ test('criar, enviar foto, pausar e excluir um móvel', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Sofá de Teste 3 lugares' })).toHaveCount(0);
 });
 
+test('categoria sem nenhum móvel no ar responde 404 e sai do sitemap', async ({ page, request }) => {
+  await entrar(page);
+  await page.getByLabel('Filtrar por categoria').selectOption('Cabeceiras');
+  for (let i = 0; i < 7; i++) {
+    await page.getByRole('button', { name: /^Tirar / }).first().click();
+    await expect(page.getByRole('button', { name: /^Tirar / })).toHaveCount(6 - i);
+  }
+  expect((await page.goto('/moveis/cabeceiras'))!.status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/moveis/cabeceiras');
+  await page.goto('/produtos');
+  await expect(page.getByRole('navigation', { name: 'Categorias' }).getByRole('link', { name: /Cabeceiras/ })).toHaveCount(0);
+
+  // Volta tudo ao ar: o catálogo em memória é o mesmo para os outros testes.
+  await page.goto('/painel');
+  await page.getByLabel('Filtrar por categoria').selectOption('Cabeceiras');
+  for (let i = 0; i < 7; i++) {
+    await page.getByRole('button', { name: /^Mostrar / }).first().click();
+    await expect(page.getByRole('button', { name: /^Mostrar / })).toHaveCount(6 - i);
+  }
+  expect((await page.goto('/moveis/cabeceiras'))!.status()).toBe(200);
+});
+
 test('"Mais pedidos" do painel controla os destaques da página inicial', async ({ page }) => {
   await entrar(page);
   await abrir(page, 'armario petra');

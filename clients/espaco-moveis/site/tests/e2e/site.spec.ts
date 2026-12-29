@@ -85,6 +85,35 @@ test('pedido: adicionar ao pedido monta a mensagem com nome e preço', async ({ 
   await expect(page.getByRole('dialog').getByText('Total à vista')).toBeVisible();
 });
 
+test('páginas de listagem levam imagem e nome do site no Open Graph', async ({ page }) => {
+  for (const u of ['/moveis/guarda-roupas', '/ambientes/sala', '/produtos']) {
+    await page.goto(u);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /opengraph\.jpg$/);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Espaço Móveis');
+  }
+  await page.goto('/moveis/guarda-roupas');
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Guarda-roupas em Fortaleza | Espaço Móveis');
+});
+
+test('busca do catálogo encontra pela cor', async ({ page }) => {
+  await page.goto('/produtos');
+  await page.getByLabel('Buscar móvel').fill('off white');
+  await expect(page.locator('article').first()).toBeVisible();
+  await expect(page.getByText('Não achamos esse móvel')).toHaveCount(0);
+});
+
+test('pedido guardado: móvel que saiu do site é removido e o preço é atualizado ao abrir', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('espaco-moveis-pedido-v2', JSON.stringify([
+    { slug: 'movel-que-nao-existe', qty: 1, name: 'Fantasma', avista: 10, n: 12, parcel: 1, image: '/x.webp' },
+    { slug: 'aparadores-e-buffets-aparador-cairo-3', qty: 1, name: 'Aparador Cairo', avista: 1, n: 12, parcel: 1, image: '/x.webp' },
+  ])));
+  await page.reload();
+  await page.getByRole('button', { name: /Abrir meu pedido, 2 itens/ }).click();
+  await expect(page.getByRole('dialog').getByText('Fantasma')).toHaveCount(0);
+  await expect(page.getByRole('dialog').getByText('R$ 810,00').first()).toBeVisible();
+});
+
 test('404: só noindex, sem "index" junto', async ({ page }) => {
   const r = await page.goto('/pagina-que-nao-existe');
   expect(r!.status()).toBe(404);

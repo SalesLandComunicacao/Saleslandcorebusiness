@@ -29,7 +29,7 @@ export type Product = {
 export type ProdutoDados = Pick<Product, "name" | "cat" | "variants" | "avista" | "total" | "n" | "dims" | "info" | "ativo" | "destaque">;
 
 /** O que cartões, catálogo e carrinho precisam. É o que viaja para o navegador. */
-export type ProdutoResumo = Pick<Product, "id" | "slug" | "cat" | "name" | "avista" | "n" | "parcel"> & { image: string; cores: number };
+export type ProdutoResumo = Pick<Product, "id" | "slug" | "cat" | "name" | "avista" | "n" | "parcel"> & { image: string; cores: number; /** Nome, categoria e cores, sem acento, para a busca do catálogo. */ busca: string };
 
 export const SEM_FOTO = "/brand/sem-foto.svg";
 
@@ -38,7 +38,7 @@ export function parcela(total: number, n: number) {
 }
 
 export function resumo(p: Product): ProdutoResumo {
-  return { id: p.id, slug: p.slug, cat: p.cat, name: p.name, avista: p.avista, n: p.n, parcel: p.parcel, image: imagem(p), cores: p.variants.length };
+  return { id: p.id, slug: p.slug, cat: p.cat, name: p.name, avista: p.avista, n: p.n, parcel: p.parcel, image: imagem(p), cores: p.variants.length, busca: slugify(`${p.name} ${p.cat} ${p.variants.join(" ")}`) };
 }
 
 export type Ambiente = {

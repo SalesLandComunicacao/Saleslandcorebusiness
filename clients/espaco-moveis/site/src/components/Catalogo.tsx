@@ -34,7 +34,7 @@ export default function Catalogo({ produtos, titulo, intro, contagens, ambiente,
     let ps = produtos;
     if (busca.trim()) {
       const q = slugify(busca);
-      ps = ps.filter((p) => slugify(`${p.name} ${p.cat}`).includes(q));
+      ps = ps.filter((p) => p.busca.includes(q));
     }
     if (ordem === "menor") ps = [...ps].sort((a, b) => a.avista - b.avista);
     if (ordem === "maior") ps = [...ps].sort((a, b) => b.avista - a.avista);

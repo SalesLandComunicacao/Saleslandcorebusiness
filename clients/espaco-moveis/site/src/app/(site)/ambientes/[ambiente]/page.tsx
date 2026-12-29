@@ -9,6 +9,7 @@ import { listarProdutos } from "@/lib/dados";
 import { AMBIENTES, ambientePorSlug, catSlug, resumo } from "@/lib/products";
 import { ldTrilha } from "@/lib/seo/jsonld";
 import { descricaoAmbiente, tituloAmbiente } from "@/lib/seo/textos";
+import { og } from "@/lib/seo/meta";
 
 type Params = { ambiente: string };
 const POR_CATEGORIA = 8;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${tituloAmbiente(a)} em Fortaleza`,
     description,
     alternates: { canonical: caminho },
-    openGraph: { title: `${tituloAmbiente(a)} em Fortaleza | Espaço Móveis`, description, url: caminho },
+    ...og(`${tituloAmbiente(a)} em Fortaleza`, description, caminho),
   };
 }
 
@@ -36,6 +37,7 @@ export default async function AmbientePage({ params }: { params: Promise<Params>
   if (!a) notFound();
   const todos = await listarProdutos();
   const doAmbiente = todos.filter((p) => a.categorias.includes(p.cat));
+  if (!doAmbiente.length) notFound();
   const grupos = a.categorias.map((cat) => ({ cat, ps: doAmbiente.filter((p) => p.cat === cat) })).filter((g) => g.ps.length);
   const caminho = `/ambientes/${a.slug}`;
 
@@ -59,8 +61,6 @@ export default async function AmbientePage({ params }: { params: Promise<Params>
             </Link>
           ))}
         </nav>
-
-        {grupos.length === 0 && <p className="mt-10 rounded-2xl bg-creme p-10 text-center font-bold">Estamos atualizando este ambiente. Chama no WhatsApp que a gente mostra o que tem.</p>}
 
         {grupos.map((g, n) => (
           <section key={g.cat} className="mt-12">

@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { preco, type ProdutoResumo, SITE_URL_HUMANO } from "./products";
+import { MAX_CONFERIR } from "./cart-limites";
 
 /** O item guarda nome, preço e foto do momento em que entrou no pedido; a loja confirma os valores no atendimento. */
 export type CartItem = { slug: string; qty: number; variante?: string; name: string; avista: number; n: number; parcel: number; image: string };
@@ -33,6 +34,16 @@ type CartCtx = {
   mensagem: string;
 };
 
+/** Atualiza os itens conferidos com o catálogo atual e remove os que não estão mais no site. */
+export function conferir(itens: CartItem[], conferidos: string[], atuais: ProdutoResumo[]): CartItem[] {
+  const mapa = new Map(atuais.map((p) => [p.slug, p]));
+  return itens.flatMap((i) => {
+    if (!conferidos.includes(i.slug)) return [i];
+    const p = mapa.get(i.slug);
+    return p ? [{ ...i, name: p.name, avista: p.avista, n: p.n, parcel: p.parcel, image: p.image }] : [];
+  });
+}
+
 const Ctx = createContext<CartCtx | null>(null);
 const KEY = "espaco-moveis-pedido-v2";
 
@@ -54,6 +65,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {}
     setCarregado(true);
   }, []);
+
+  const itensRef = useRef(items);
+  useEffect(() => {
+    itensRef.current = items;
+  }, [items]);
+
+  // Ao abrir o pedido, confere com o catálogo de agora: sai o que a loja tirou do site e entram preço e foto atuais.
+  useEffect(() => {
+    if (!aberto) return;
+    let vivo = true;
+    const slugs = [...new Set(itensRef.current.map((i) => i.slug))].slice(0, MAX_CONFERIR);
+    if (slugs.length) {
+      fetch(`/api/pedido?slugs=${slugs.join(",")}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j: { produtos: ProdutoResumo[] }) => {
+          if (vivo) setItems((agora) => conferir(agora, slugs, j.produtos));
+        })
+        .catch(() => {}); // sem rede: o pedido segue como está
+    }
+    return () => {
+      vivo = false;
+    };
+  }, [aberto]);
 
   useEffect(() => {
     if (!carregado) return;

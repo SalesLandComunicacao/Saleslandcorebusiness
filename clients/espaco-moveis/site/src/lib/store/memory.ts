@@ -28,7 +28,11 @@ export function createMemoryStore(): Store {
       return [...itens]
         .sort((a, b) => a.ordem - b.ordem)
         .filter((p) => (f.incluirInativos || p.ativo) && (!f.categoria || p.cat === f.categoria))
+        .slice(0, f.limite ?? undefined)
         .map(copia);
+    },
+    async porSlugs(slugs) {
+      return itens.filter((p) => p.ativo && slugs.includes(p.slug)).map(copia);
     },
     async porSlug(slug, op = {}) {
       const p = itens.find((x) => x.slug === slug && (op.incluirInativos || x.ativo));

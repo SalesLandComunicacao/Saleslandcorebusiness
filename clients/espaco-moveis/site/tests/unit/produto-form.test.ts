@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validarProduto, lerNumero } from '@/lib/produto-form';
+import { produtosIniciais } from '@/lib/store/seed';
 
 const base = { name: 'Guarda-roupa Teste', cat: 'Guarda-roupas', avista: '1.000,00', total: '1.200,00', n: '12', ativo: 'on' };
 
@@ -64,5 +65,16 @@ describe('validarProduto', () => {
   it('nome fica em uma linha só', () => {
     const r = validarProduto({ ...base, name: 'Mesa\nde  centro' });
     expect(r.ok && r.dados.name).toBe('Mesa de centro');
+  });
+});
+
+describe('catálogo inicial', () => {
+  it('os 538 móveis da carga passam pela validação do painel sem mudar, salvo linha repetida (senão a loja não consegue editá-los)', () => {
+    const num = (v: number) => String(v).replace('.', ',');
+    for (const p of produtosIniciais()) {
+      const r = validarProduto({ name: p.name, cat: p.cat, avista: num(p.avista), total: num(p.total), n: String(p.n), variants: p.variants.join('\n'), info: p.info.join('\n'), ...p.dims, ativo: 'on', destaque: p.destaque ? 'on' : '' });
+      expect(r.ok, `${p.slug}: ${JSON.stringify(!r.ok && r.erros)}`).toBe(true);
+      if (r.ok) expect(r.dados, p.slug).toEqual({ name: p.name, cat: p.cat, variants: p.variants, avista: p.avista, total: p.total, n: p.n, dims: p.dims, info: [...new Set(p.info)], ativo: true, destaque: p.destaque });
+    }
   });
 });

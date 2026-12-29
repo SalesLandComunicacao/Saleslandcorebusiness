@@ -72,10 +72,16 @@ export function FotosEditor({ id, iniciais }: { id: string; iniciais: Foto[] }) 
 
   async function salvar() {
     setOcupado(true);
-    const r = await salvarFotos(id, fotos);
-    setOcupado(false);
-    if (r.ok) { setAlterado(false); setMsg({ tipo: 'ok', texto: 'Fotos salvas. O site já foi atualizado.' }); }
-    else setMsg({ tipo: 'erro', texto: r.erro || 'Não foi possível salvar.' });
+    try {
+      const r = await salvarFotos(id, fotos);
+      if (r.ok) { setAlterado(false); setMsg({ tipo: 'ok', texto: 'Fotos salvas. O site já foi atualizado.' }); }
+      else setMsg({ tipo: 'erro', texto: r.erro || 'Não foi possível salvar.' });
+    } catch {
+      // Queda de rede ou erro do servidor: as fotos continuam na tela para tentar de novo.
+      setMsg({ tipo: 'erro', texto: 'Não foi possível salvar agora. Confira a internet e tente de novo.' });
+    } finally {
+      setOcupado(false);
+    }
   }
 
   return (

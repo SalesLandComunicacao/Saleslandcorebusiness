@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ambienteDaCategoria, catSlug, imagem, preco, resumo } from "@/lib/products";
-import { listarProdutos } from "@/lib/dados";
+import { produtoPorSlug, relacionados as buscarRelacionados } from "@/lib/dados";
+import { og } from "@/lib/seo/meta";
 import JsonLd from "@/components/JsonLd";
 import { ldProduto, ldTrilha } from "@/lib/seo/jsonld";
 import ProductCard from "@/components/ProductCard";
@@ -19,14 +20,14 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = (await listarProdutos()).find((x) => x.slug === slug);
+  const p = await produtoPorSlug(slug);
   if (!p) return {};
   const desc = `${p.name} por ${preco(p.avista)} à vista ou ${p.n}x de ${preco(p.parcel)}. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.`;
   return {
     title: p.name,
     description: desc,
     alternates: { canonical: `/produtos/${p.slug}` },
-    openGraph: { title: `${p.name} | Espaço Móveis`, description: desc, url: `/produtos/${p.slug}`, images: [{ url: imagem(p) }] },
+    ...og(p.name, desc, `/produtos/${p.slug}`, p.images.length ? imagem(p) : undefined),
   };
 }
 
@@ -34,11 +35,11 @@ const DIM_LABEL: Record<string, string> = { largura: "Largura", altura: "Altura"
 
 export default async function ProdutoPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const todos = await listarProdutos();
-  const p = todos.find((x) => x.slug === slug);
+  // Lê só este móvel e os 4 relacionados, não o catálogo inteiro.
+  const p = await produtoPorSlug(slug);
   if (!p) notFound();
 
-  const relacionados = todos.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
+  const relacionados = await buscarRelacionados(p.cat, p.slug);
   const dims = Object.entries(p.dims).filter(([, v]) => v);
   const ambiente = ambienteDaCategoria(p.cat);
   const trilha = [

@@ -42,7 +42,14 @@ export function createPostgresStore(url: string): Store {
         SELECT * FROM produtos
         WHERE (${f.incluirInativos ?? false} OR ativo)
           AND (${f.categoria ?? null}::text IS NULL OR categoria = ${f.categoria ?? null})
-        ORDER BY ordem, nome`) as Row[];
+        ORDER BY ordem, nome
+        LIMIT ${f.limite ?? null}`) as Row[];
+      return rows.map(paraProduto);
+    },
+
+    async porSlugs(slugs) {
+      if (!slugs.length) return [];
+      const rows = (await sql`SELECT * FROM produtos WHERE ativo AND slug = ANY(${slugs}::text[])`) as Row[];
       return rows.map(paraProduto);
     },
 
