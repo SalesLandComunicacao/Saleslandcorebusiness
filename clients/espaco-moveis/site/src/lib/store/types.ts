@@ -11,7 +11,8 @@ export interface Store {
   porId(id: string): Promise<Product | null>;
   criar(d: ProdutoDados): Promise<Product>;
   atualizar(id: string, d: Partial<ProdutoDados>): Promise<Product | null>;
-  definirFotos(id: string, fotos: string[]): Promise<Product | null>;
+  /** Troca as fotos só se as gravadas ainda forem `base` (quando informada). Devolve null se o móvel não existe ou se mudou. */
+  definirFotos(id: string, fotos: string[], base?: string[]): Promise<Product | null>;
   excluir(id: string): Promise<boolean>;
   recordLoginAttempt(ipHash: string, ok: boolean): Promise<void>;
   countRecentFailures(ipHash: string, windowMin: number): Promise<number>;

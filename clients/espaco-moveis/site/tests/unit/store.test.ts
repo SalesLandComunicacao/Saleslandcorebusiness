@@ -53,6 +53,10 @@ describe('store em memória', () => {
     const a = await s.criar(novo);
     const fotos = ['/produtos/b.webp', '/produtos/a.webp'];
     expect((await s.definirFotos(a.id, fotos))?.images).toEqual(fotos);
+    // Com base: só troca se as fotos gravadas ainda forem as que a tela viu.
+    expect(await s.definirFotos(a.id, ['/produtos/c.webp'], ['/produtos/a.webp'])).toBeNull();
+    expect((await s.porId(a.id))?.images).toEqual(fotos);
+    expect((await s.definirFotos(a.id, ['/produtos/c.webp'], fotos))?.images).toEqual(['/produtos/c.webp']);
     expect(await s.excluir(a.id)).toBe(true);
     expect(await s.porId(a.id)).toBeNull();
     expect(await s.excluir(a.id)).toBe(false);

@@ -18,7 +18,12 @@ type Params = { slug: string };
  * as outras seguem servidas do cache e são regeradas no máximo de hora em hora (revalidate do layout).
  */
 export async function generateStaticParams(): Promise<Params[]> {
-  return (await listarProdutos()).map((p) => ({ slug: p.slug }));
+  const produtos = await listarProdutos();
+  // Catálogo vazio em produção é banco sem carga ou variável apontando para o banco errado: melhor falhar o deploy.
+  if (!produtos.length && process.env.VERCEL_ENV === "production") {
+    throw new Error("O banco não tem nenhum móvel ativo. Rode `npm run db:carga` (ou confira DATABASE_URL) antes do deploy de produção.");
+  }
+  return produtos.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

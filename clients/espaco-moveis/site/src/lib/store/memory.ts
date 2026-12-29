@@ -61,9 +61,10 @@ export function createMemoryStore(): Store {
       tocar(p);
       return copia(p);
     },
-    async definirFotos(id, fotos) {
+    async definirFotos(id, fotos, base) {
       const p = itens.find((x) => x.id === id);
       if (!p) return null;
+      if (base && JSON.stringify(base) !== JSON.stringify(p.images)) return null;
       p.images = [...fotos];
       tocar(p);
       return copia(p);

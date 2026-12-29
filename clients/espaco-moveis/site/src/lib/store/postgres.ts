@@ -100,11 +100,13 @@ export function createPostgresStore(url: string): Store {
       return rows[0] ? paraProduto(rows[0]) : null;
     },
 
-    async definirFotos(id, fotos) {
+    async definirFotos(id, fotos, base) {
       if (!UUID.test(id)) return null;
+      // A conferência da base é feita no próprio UPDATE: dois salvamentos simultâneos não passam os dois.
       const rows = (await sql`
         UPDATE produtos SET fotos = ${j(fotos)}::jsonb, atualizado_em = now()
-        WHERE id = ${id}::uuid RETURNING *`) as Row[];
+        WHERE id = ${id}::uuid AND (${base ? j(base) : null}::jsonb IS NULL OR fotos = ${base ? j(base) : null}::jsonb)
+        RETURNING *`) as Row[];
       return rows[0] ? paraProduto(rows[0]) : null;
     },
 

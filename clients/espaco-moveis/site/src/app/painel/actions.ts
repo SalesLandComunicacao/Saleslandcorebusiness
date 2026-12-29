@@ -24,11 +24,19 @@ export type EstadoProduto = { erros?: Record<string, string>; ok?: boolean; valo
  */
 async function publicar(...alterados: (Pick<Product, "slug" | "cat"> | null | undefined)[]) {
   const ps = alterados.filter((p) => !!p);
-  const slugs = new Set(ps.map((p) => p.slug));
-  for (const cat of new Set(ps.map((p) => p.cat))) {
-    for (const irmao of await getStore().listar({ categoria: cat, incluirInativos: true })) slugs.add(irmao.slug);
+  // Primeiro o que não depende do banco: o dado já foi gravado e o site precisa refletir.
+  for (const p of ps) revalidatePath(`/produtos/${p.slug}`);
+  try {
+    const irmaos = new Set<string>();
+    for (const cat of new Set(ps.map((p) => p.cat))) {
+      for (const irmao of await getStore().listar({ categoria: cat, incluirInativos: true })) irmaos.add(irmao.slug);
+    }
+    for (const s of irmaos) revalidatePath(`/produtos/${s}`);
+  } catch (e) {
+    // Sem a lista da categoria, regera todas as páginas de móvel.
+    console.error("Falha ao listar a categoria para revalidar", e);
+    revalidatePath("/(site)/produtos/[slug]", "page");
   }
-  for (const s of slugs) revalidatePath(`/produtos/${s}`);
   for (const c of ["/", "/produtos", "/sitemap.xml", "/llms.txt"]) revalidatePath(c);
   // Todas as categorias e ambientes: os atalhos mostram a contagem de cada categoria.
   revalidatePath("/(site)/moveis/[categoria]", "page");
@@ -102,11 +110,11 @@ export async function salvarFotos(id: string, fotos: unknown, base: unknown): Pr
   const store = getStore();
   const antes = await store.porId(id);
   if (!antes) return { ok: false, erro: "Este móvel não existe mais." };
-  if (!Array.isArray(base) || JSON.stringify(base) !== JSON.stringify(antes.images)) {
-    return { ok: false, erro: "As fotos deste móvel foram alteradas em outra tela. Recarregue a página e refaça a mudança." };
-  }
-  const p = await store.definirFotos(id, lista);
-  if (!p) return { ok: false, erro: "Este móvel não existe mais." };
+  const mudou = { ok: false, erro: "As fotos deste móvel foram alteradas em outra tela. Recarregue a página e refaça a mudança." };
+  if (!Array.isArray(base) || JSON.stringify(base) !== JSON.stringify(antes.images)) return mudou;
+  // A troca só acontece se as fotos gravadas ainda forem as que esta tela viu; só então algo é apagado do Blob.
+  const p = await store.definirFotos(id, lista, antes.images);
+  if (!p) return mudou;
   await apagarDoBlob(antes.images.filter((f) => !lista.includes(f)));
   await publicar(p);
   return { ok: true };
