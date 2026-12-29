@@ -4,19 +4,24 @@ import ProductCard from "@/components/ProductCard";
 import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 import Processo from "@/components/Processo";
 import MapaEntrega from "@/components/MapaEntrega";
-import { AMBIENTES, PRODUCTS, catSlug, imagem, preco, produto, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
+import type { Metadata } from "next";
+import { AMBIENTES, imagem, preco, resumo, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
+import { listarProdutos } from "@/lib/dados";
+import { FAQ } from "@/content/faq";
+import JsonLd from "@/components/JsonLd";
+import { ldFaq, ldLoja, ldSite } from "@/lib/seo/jsonld";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const ACESSORIO = /travesseiro|saia |protetor|opcionais|acess[oó]rio|capa |kit higiene|lençol/i;
 
-function aPartirDe(cats: string[]) {
-  const ps = PRODUCTS.filter((p) => cats.includes(p.cat) && !ACESSORIO.test(p.name));
-  return ps.length ? Math.min(...ps.map((p) => p.avista)) : 0;
+function aPartirDe(ps: Product[]) {
+  const moveis = ps.filter((p) => !ACESSORIO.test(p.name));
+  const base = moveis.length ? moveis : ps;
+  return base.length ? Math.min(...base.map((p) => p.avista)) : 0;
 }
 
-function pegar(slugs: string[]): Product[] {
-  return slugs.map((s) => produto(s)).filter((p): p is Product => Boolean(p));
-}
-
+/** Foto de capa de cada ambiente; se o móvel sair do catálogo, entra o primeiro do ambiente. */
 const AMBIENTE_IMG: Record<string, string> = {
   quarto: "guarda-roupas-guarda-roupas-eliza-com-espelho-12",
   sala: "racks-homes-e-paineis-home-nobre-2-2-1",
@@ -25,49 +30,14 @@ const AMBIENTE_IMG: Record<string, string> = {
   infantil: "linha-infantil-berco-clara-4",
 };
 
-const DESTAQUES = pegar([
-  "guarda-roupas-roupeiro-maya-3-portas-105",
-  "cama-box-casal-cama-box-casal-elegant-superpocket-19",
-  "cozinhas-armario-petra-1",
-  "sofas-conjunto-plutao-2-e-3-lugares-4",
-  "racks-homes-e-paineis-home-nobre-2-2-1",
-  "penteadeiras-penteadeira-camarim-glitter-3",
-  "home-office-escrivaninha-jb-6055-1",
-  "mesa-de-jantar-mesa-fortaleza-c-6-cadeiras-8",
-]);
-
 const MARCAS = ["Ortobom", "ACP Móveis", "Notável", "Permobili", "Topázio", "MRP Móveis", "Artely", "Poliman", "Salleto", "Valdemóveis", "Peroba", "Móvel Bento", "Cell Móveis", "Qmovi", "Rio Doce", "Kappesberg", "Albatroz", "Cimol"];
 
-const FAQ = [
-  {
-    q: "Onde fica a loja? Posso visitar?",
-    a: "Não temos showroom aberto ao público. Nosso escritório de vendas e depósito ficam no bairro Serrinha, pertinho do Aeroporto de Fortaleza. Todo o atendimento é feito pelo WhatsApp, com agilidade e segurança, e o móvel vai até você.",
-  },
-  {
-    q: "Como funciona o pagamento na entrega?",
-    a: "Você escolhe o móvel, confirma o pedido no WhatsApp e paga apenas quando o produto chegar na sua casa: dinheiro, Pix, cartão de débito ou crédito em até 12x.",
-  },
-  {
-    q: "Vocês têm crediário?",
-    a: "Sim. Trabalhamos com crediário pela conta de energia, através de uma financeira parceira, em até 24x com juros. O valor consultado é o nosso preço à vista; o juros é da financeira. Para a pré-análise, o cliente precisa ser o titular da conta e informar CPF, nome completo, data de nascimento, CEP, telefone e o número de cliente da conta de energia.",
-  },
-  {
-    q: "Qual a diferença entre MDF e MDP?",
-    a: "Cada um tem sua função. O MDF é liso e sem camadas, ideal para portas, gavetas e acabamentos com recorte. O MDP é feito de partículas prensadas em camadas, suporta mais peso e resiste melhor à umidade, por isso é comum em prateleiras e estruturas. Não confunda MDP com aglomerado comum, que esfarela com facilidade.",
-  },
-  {
-    q: "O preço do site é o mesmo do WhatsApp?",
-    a: "Sim. Os preços são do catálogo vigente, com valor à vista e parcelado. Promoções pontuais podem aparecer primeiro no Instagram e no WhatsApp.",
-  },
-  {
-    q: "E se eu não encontrar o modelo que quero?",
-    a: "Manda a foto no WhatsApp. Trabalhamos com mais de 20 fabricantes e cotamos o mesmo modelo ou um equivalente para você.",
-  },
-];
-
-export default function Home() {
+export default async function Home() {
+  const produtos = await listarProdutos();
+  const DESTAQUES = produtos.filter((p) => p.destaque).slice(0, 8);
   return (
     <main>
+      <JsonLd data={[ldLoja(), ldSite(), ldFaq(FAQ)]} />
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-preto text-white">
         <picture>
@@ -135,12 +105,13 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AMBIENTES.map((a, i) => {
-            const img = produto(AMBIENTE_IMG[a.slug]);
-            const total = PRODUCTS.filter((p) => a.categorias.includes(p.cat)).length;
+            const doAmbiente = produtos.filter((p) => a.categorias.includes(p.cat));
+            const img = doAmbiente.find((p) => p.slug === AMBIENTE_IMG[a.slug]) ?? doAmbiente[0];
+            const total = doAmbiente.length;
             return (
               <Link
                 key={a.slug}
-                href={`/produtos?ambiente=${a.slug}`}
+                href={`/ambientes/${a.slug}`}
                 className={`group relative overflow-hidden rounded-3xl bg-preto text-white ${i === 0 ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[22rem]" : "min-h-[15rem]"}`}
               >
                 {img && <img src={imagem(img)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" loading="lazy" />}
@@ -149,7 +120,7 @@ export default function Home() {
                   <p className="text-xs font-bold uppercase tracking-widest text-laranja">{total} móveis</p>
                   <h3 className="mt-1 text-2xl font-extrabold">{a.nome}</h3>
                   <p className="mt-1 max-w-sm text-sm text-white/80">{a.descricao}</p>
-                  <p className="mt-3 text-sm font-bold">A partir de {preco(aPartirDe(a.categorias))}</p>
+                  <p className="mt-3 text-sm font-bold">A partir de {preco(aPartirDe(doAmbiente))}</p>
                 </div>
               </Link>
             );
@@ -214,7 +185,7 @@ export default function Home() {
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
             {DESTAQUES.map((p) => (
-              <ProductCard key={p.slug} p={p} />
+              <ProductCard key={p.slug} p={resumo(p)} />
             ))}
           </div>
         </div>

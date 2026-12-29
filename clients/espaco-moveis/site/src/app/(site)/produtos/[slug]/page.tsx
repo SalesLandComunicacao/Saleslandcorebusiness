@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PRODUCTS, catSlug, imagem, preco, produto, produtosPorCategoria, SITE_URL } from "@/lib/products";
+import { ambienteDaCategoria, catSlug, imagem, preco, resumo } from "@/lib/products";
+import { listarProdutos } from "@/lib/dados";
+import JsonLd from "@/components/JsonLd";
+import { ldProduto, ldTrilha } from "@/lib/seo/jsonld";
 import ProductCard from "@/components/ProductCard";
 import ProdutoAcoes from "@/components/ProdutoAcoes";
 import Galeria from "@/components/Galeria";
@@ -9,20 +12,21 @@ import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 
 type Params = { slug: string };
 
+/** As páginas são geradas no primeiro acesso e ficam em cache até a loja salvar algo no painel. */
 export function generateStaticParams(): Params[] {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = produto(slug);
+  const p = (await listarProdutos()).find((x) => x.slug === slug);
   if (!p) return {};
   const desc = `${p.name} por ${preco(p.avista)} à vista ou ${p.n}x de ${preco(p.parcel)}. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.`;
   return {
     title: p.name,
     description: desc,
-    alternates: { canonical: `${SITE_URL}/produtos/${p.slug}` },
-    openGraph: { title: `${p.name} | Espaço Móveis`, description: desc, images: [{ url: imagem(p) }] },
+    alternates: { canonical: `/produtos/${p.slug}` },
+    openGraph: { title: `${p.name} | Espaço Móveis`, description: desc, url: `/produtos/${p.slug}`, images: [{ url: imagem(p) }] },
   };
 }
 
@@ -30,37 +34,32 @@ const DIM_LABEL: Record<string, string> = { largura: "Largura", altura: "Altura"
 
 export default async function ProdutoPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const p = produto(slug);
+  const todos = await listarProdutos();
+  const p = todos.find((x) => x.slug === slug);
   if (!p) notFound();
 
-  const relacionados = produtosPorCategoria(p.cat).filter((x) => x.slug !== p.slug).slice(0, 4);
+  const relacionados = todos.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
   const dims = Object.entries(p.dims).filter(([, v]) => v);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    image: p.images.map((i) => `${SITE_URL}/produtos/${i}`),
-    description: p.info.join(". "),
-    category: p.cat,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "BRL",
-      price: p.avista.toFixed(2),
-      availability: "https://schema.org/InStock",
-      url: `${SITE_URL}/produtos/${p.slug}`,
-      seller: { "@type": "Organization", name: "Espaço Móveis" },
-    },
-  };
+  const ambiente = ambienteDaCategoria(p.cat);
+  const trilha = [
+    { nome: "Início", caminho: "/" },
+    { nome: "Catálogo", caminho: "/produtos" },
+    ...(ambiente ? [{ nome: ambiente.nome, caminho: `/ambientes/${ambiente.slug}` }] : []),
+    { nome: p.cat, caminho: `/moveis/${catSlug(p.cat)}` },
+    { nome: p.name, caminho: `/produtos/${p.slug}` },
+  ];
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[ldProduto(p), ldTrilha(trilha)]} />
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6">
         <nav className="text-xs text-cinza" aria-label="Você está em">
-          <Link href="/" className="hover:text-laranja">Início</Link> <span aria-hidden="true">›</span>{" "}
-          <Link href="/produtos" className="hover:text-laranja">Produtos</Link> <span aria-hidden="true">›</span>{" "}
-          <Link href={`/produtos?cat=${catSlug(p.cat)}`} className="hover:text-laranja">{p.cat}</Link>
+          {trilha.slice(0, -1).map((t) => (
+            <span key={t.caminho}>
+              <Link href={t.caminho} className="hover:text-laranja-escuro">{t.nome}</Link> <span aria-hidden="true">›</span>{" "}
+            </span>
+          ))}
+          <span aria-current="page">{p.name}</span>
         </nav>
 
         <div className="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
@@ -119,13 +118,13 @@ export default async function ProdutoPage({ params }: { params: Promise<Params> 
           <section className="mt-16">
             <div className="flex items-end justify-between">
               <h2 className="text-2xl font-extrabold">Mais em {p.cat}</h2>
-              <Link href={`/produtos?cat=${catSlug(p.cat)}`} className="text-sm font-bold text-laranja-escuro hover:underline">
+              <Link href={`/moveis/${catSlug(p.cat)}`} className="text-sm font-bold text-laranja-escuro hover:underline">
                 Ver todos
               </Link>
             </div>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
               {relacionados.map((r) => (
-                <ProductCard key={r.id} p={r} />
+                <ProductCard key={r.id} p={resumo(r)} />
               ))}
             </div>
           </section>

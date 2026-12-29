@@ -20,7 +20,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {AMBIENTES.map((a) => (
               <li key={a.slug}>
-                <Link href={`/produtos?ambiente=${a.slug}`} className="text-white/85 hover:text-laranja">
+                <Link href={`/ambientes/${a.slug}`} className="text-white/85 hover:text-laranja">
                   {a.nome}
                 </Link>
               </li>

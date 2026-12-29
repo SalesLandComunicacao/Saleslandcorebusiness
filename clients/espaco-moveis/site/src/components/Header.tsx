@@ -86,7 +86,7 @@ export default function Header() {
           <p className="mt-4 text-xs font-bold uppercase tracking-widest text-cinza">Ambientes</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {AMBIENTES.map((a) => (
-              <Link key={a.slug} href={`/produtos?ambiente=${a.slug}`} onClick={() => setMenu(false)} className="rounded-full bg-creme px-3.5 py-2 text-sm font-semibold text-grafite">
+              <Link key={a.slug} href={`/ambientes/${a.slug}`} onClick={() => setMenu(false)} className="rounded-full bg-creme px-3.5 py-2 text-sm font-semibold text-grafite">
                 {a.nome}
               </Link>
             ))}

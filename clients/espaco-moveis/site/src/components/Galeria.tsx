@@ -8,10 +8,10 @@ export default function Galeria({ p }: { p: Product }) {
   return (
     <div>
       <div className="overflow-hidden rounded-3xl bg-creme">
-        <img src={imagem(p, i)} alt={`${p.name}${p.variants[i] ? `, ${p.variants[i]}` : ""}`} className="aspect-[4/3] w-full object-cover" />
+        <img src={imagem(p, i)} alt={`${p.name}${p.variants[i] ? `, ${p.variants[i]}` : ""}`} width={800} height={600} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
       </div>
       {p.images.length > 1 && (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {p.images.map((img, idx) => (
             <button
               key={img}
@@ -21,7 +21,7 @@ export default function Galeria({ p }: { p: Product }) {
               aria-label={`Foto ${idx + 1}${p.variants[idx] ? `: ${p.variants[idx]}` : ""}`}
               aria-pressed={idx === i}
             >
-              <img src={`/produtos/${img}`} alt="" className="h-full w-full object-cover" />
+              <img src={img} alt="" width={80} height={80} loading="lazy" className="h-full w-full object-cover" />
             </button>
           ))}
         </div>

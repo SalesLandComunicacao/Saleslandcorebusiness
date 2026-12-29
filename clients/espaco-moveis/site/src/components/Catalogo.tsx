@@ -1,47 +1,48 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { AMBIENTES, CATEGORIAS, PRODUCTS, catSlug, contagem, slugify } from "@/lib/products";
+import Link from "next/link";
+import { AMBIENTES, catSlug, slugify, type ProdutoResumo } from "@/lib/products";
 import ProductCard from "./ProductCard";
 
 type Ordem = "relevancia" | "menor" | "maior";
 
-export default function Catalogo() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const cat = params.get("cat") ?? "";
-  const ambiente = params.get("ambiente") ?? "";
+type Props = {
+  produtos: ProdutoResumo[];
+  titulo: string;
+  /** Texto de apresentação, logo abaixo do título. */
+  intro?: string;
+  /** Quantos móveis ativos há em cada categoria (para os atalhos). */
+  contagens: Record<string, number>;
+  ambiente?: string;
+  categoria?: string;
+  /** Quantos cartões por vez. 0 mostra todos (páginas de categoria: todos os links no HTML). */
+  porPagina?: number;
+};
+
+const chip = (ativo: boolean) =>
+  `shrink-0 rounded-full px-4 py-2 text-sm font-bold transition-colors ${ativo ? "bg-preto text-white" : "bg-creme text-grafite hover:bg-cinza-claro"}`;
+
+/** Lista de móveis com busca e ordenação. A primeira página e os atalhos de categoria já saem prontos no HTML. */
+export default function Catalogo({ produtos, titulo, intro, contagens, ambiente, categoria, porPagina = 36 }: Props) {
+  const PAGINA = porPagina || Number.MAX_SAFE_INTEGER;
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("relevancia");
-  const [limite, setLimite] = useState(36);
-
-  const categoriaAtiva = CATEGORIAS.find((c) => catSlug(c) === cat) ?? null;
-  const ambienteAtivo = AMBIENTES.find((a) => a.slug === ambiente) ?? null;
+  const [limite, setLimite] = useState(PAGINA);
 
   const lista = useMemo(() => {
-    let ps = PRODUCTS;
-    if (categoriaAtiva) ps = ps.filter((p) => p.cat === categoriaAtiva);
-    else if (ambienteAtivo) ps = ps.filter((p) => ambienteAtivo.categorias.includes(p.cat));
+    let ps = produtos;
     if (busca.trim()) {
       const q = slugify(busca);
-      ps = ps.filter((p) => slugify(`${p.name} ${p.cat} ${p.variants.join(" ")}`).includes(q));
+      ps = ps.filter((p) => slugify(`${p.name} ${p.cat}`).includes(q));
     }
     if (ordem === "menor") ps = [...ps].sort((a, b) => a.avista - b.avista);
     if (ordem === "maior") ps = [...ps].sort((a, b) => b.avista - a.avista);
     return ps;
-  }, [categoriaAtiva, ambienteAtivo, busca, ordem]);
+  }, [produtos, busca, ordem]);
 
-  const categoriasVisiveis = ambienteAtivo ? ambienteAtivo.categorias.filter((c) => CATEGORIAS.includes(c)) : CATEGORIAS;
-
-  function irPara(q: Record<string, string>) {
-    const sp = new URLSearchParams();
-    Object.entries(q).forEach(([k, v]) => v && sp.set(k, v));
-    router.push(`/produtos${sp.toString() ? `?${sp}` : ""}`, { scroll: false });
-    setLimite(36);
-  }
-
-  const titulo = categoriaAtiva ?? ambienteAtivo?.nome ?? "Todos os móveis";
+  const ambienteAtivo = AMBIENTES.find((a) => a.slug === ambiente) ?? null;
+  const categorias = (ambienteAtivo ? ambienteAtivo.categorias : AMBIENTES.flatMap((a) => a.categorias)).filter((c) => contagens[c] > 0 || c === categoria);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
@@ -49,6 +50,7 @@ export default function Catalogo() {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-laranja">Catálogo</p>
           <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">{titulo}</h1>
+          {intro && <p className="mt-3 max-w-3xl text-grafite">{intro}</p>}
           <p className="mt-2 text-sm text-cinza">
             {lista.length} {lista.length === 1 ? "móvel" : "móveis"} · escolha o produto e receba o orçamento no WhatsApp em poucos minutos · pague só na entrega
           </p>
@@ -58,7 +60,7 @@ export default function Catalogo() {
             <span className="sr-only">Buscar móvel</span>
             <input
               value={busca}
-              onChange={(e) => setBusca(e.target.value)}
+              onChange={(e) => { setBusca(e.target.value); setLimite(PAGINA); }}
               placeholder="Buscar: guarda-roupa, cozinha, rack…"
               className="h-12 w-full rounded-full border border-cinza-claro bg-white pl-11 pr-4 text-[0.95rem] outline-none focus:border-laranja focus:ring-2 focus:ring-laranja/30"
             />
@@ -71,7 +73,7 @@ export default function Catalogo() {
             <span className="sr-only">Ordenar</span>
             <select
               value={ordem}
-              onChange={(e) => setOrdem(e.target.value as Ordem)}
+              onChange={(e) => { setOrdem(e.target.value as Ordem); setLimite(PAGINA); }}
               className="h-12 rounded-full border border-cinza-claro bg-white px-4 text-sm font-semibold outline-none focus:border-laranja"
             >
               <option value="relevancia">Relevância</option>
@@ -82,38 +84,27 @@ export default function Catalogo() {
         </div>
       </div>
 
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-        <button
-          type="button"
-          onClick={() => irPara({})}
-          className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold transition-colors ${!ambienteAtivo && !categoriaAtiva ? "bg-preto text-white" : "bg-creme text-grafite hover:bg-cinza-claro"}`}
-        >
-          Tudo
-        </button>
+      <nav aria-label="Ambientes" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        <Link href="/produtos" className={chip(!ambiente && !categoria)}>Tudo</Link>
         {AMBIENTES.map((a) => (
-          <button
-            key={a.slug}
-            type="button"
-            onClick={() => irPara({ ambiente: a.slug })}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold transition-colors ${ambienteAtivo?.slug === a.slug && !categoriaAtiva ? "bg-preto text-white" : "bg-creme text-grafite hover:bg-cinza-claro"}`}
-          >
+          <Link key={a.slug} href={`/ambientes/${a.slug}`} className={chip(ambiente === a.slug && !categoria)}>
             {a.nome}
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
 
-      <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-4 sm:mx-0 sm:flex-wrap sm:px-0">
-        {categoriasVisiveis.map((c) => (
-          <button
+      <nav aria-label="Categorias" className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-4 sm:mx-0 sm:flex-wrap sm:px-0">
+        {categorias.map((c) => (
+          <Link
             key={c}
-            type="button"
-            onClick={() => irPara(categoriaAtiva === c ? { ambiente } : { cat: catSlug(c) })}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[0.82rem] font-semibold transition-colors ${categoriaAtiva === c ? "border-laranja bg-laranja text-white" : "border-cinza-claro bg-white text-grafite hover:border-laranja hover:text-laranja-escuro"}`}
+            href={`/moveis/${catSlug(c)}`}
+            aria-current={categoria === c ? "page" : undefined}
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[0.82rem] font-semibold transition-colors ${categoria === c ? "border-laranja-escuro bg-laranja-escuro text-white" : "border-cinza-claro bg-white text-grafite hover:border-laranja hover:text-laranja-escuro"}`}
           >
-            {c} <span className={categoriaAtiva === c ? "text-white/80" : "text-cinza"}>{contagem(c)}</span>
-          </button>
+            {c} <span className={categoria === c ? "text-white/85" : "text-cinza"}>{contagens[c] ?? 0}</span>
+          </Link>
         ))}
-      </div>
+      </nav>
 
       {lista.length === 0 ? (
         <div className="rounded-2xl bg-creme p-10 text-center">
@@ -130,7 +121,7 @@ export default function Catalogo() {
 
       {lista.length > limite && (
         <div className="mt-10 text-center">
-          <button type="button" onClick={() => setLimite((l) => l + 36)} className="rounded-full bg-preto px-7 py-3.5 text-sm font-bold text-white hover:bg-grafite">
+          <button type="button" onClick={() => setLimite((l) => l + PAGINA)} className="rounded-full bg-preto px-7 py-3.5 text-sm font-bold text-white hover:bg-grafite">
             Ver mais móveis ({lista.length - limite} restantes)
           </button>
         </div>
