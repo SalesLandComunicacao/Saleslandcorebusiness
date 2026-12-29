@@ -4,19 +4,19 @@ Loja de móveis online de Fortaleza (Serrinha, ao lado do Aeroporto). Instagram:
 
 ## Pastas
 
-- `site/` — Next.js 16 + Tailwind 4, estático (469 páginas). No ar em https://espaco-moveis-ten.vercel.app (projeto Vercel `espaco-moveis`; o alias espaco-moveis.vercel.app é de outra empresa). Deploy: `cd site && vercel deploy --prod`. Domínio alvo `lojaespacomoveis.com.br`.
-- `catalogos/` — PDFs do Drive "CATALOGO IA" da loja (fonte atual, definida pelo Ives em 12/10/2026); `catalogos/antigo/` guarda o Drive "PDF's - Espaço móveis" + `FAQ/FAQ.xlsx` com as respostas padrão da loja (localização, pagamento, crediário, MDF x MDP).
+- `site/` — Next.js 16 + Tailwind 4. Catálogo em banco (Neon Postgres) e fotos novas no Vercel Blob, com painel da loja em `/painel`. Projeto Vercel `espaco-moveis` (o alias espaco-moveis.vercel.app é de outra empresa). Domínio: `lojaespacomoveis.com.br`. Detalhes em `site/README.md`.
+- `seo-geo/` — diagnóstico e registros técnicos da skill `seo-geo-salesland`.
+- `catalogos/` — PDFs do Drive "CATALOGO IA" da loja (fora do git); `catalogos/antigo/` guarda o Drive "PDF's - Espaço móveis" + `FAQ/FAQ.xlsx` com as respostas padrão da loja.
 
 ## Dados dos produtos
 
-`site/src/data/products.json` — 538 produtos únicos em 20 categorias, extraídos dos PDFs (template Canva 810x1440, parser `scripts/parse_c2.py`). Campos: `name`, `cat`, `variants` (cores), `images`, `avista`, `parcel`, `n` (parcelas), `total`, `dims`, `info`.
+Desde a entrega do painel (dez/2026) **o banco é a fonte da verdade**: o Fernando edita nome, preços, cores, medidas, informações e fotos em `/painel`, e o site se atualiza na hora.
 
-Fotos recortadas das páginas dos catálogos em `site/public/produtos/*.webp` (até 4 por produto, uma por variante de cor).
+`site/src/data/products.json` (538 produtos extraídos dos PDFs em 12/10/2026 pelo parser `scripts/parse_c2.py`) é só a carga inicial do banco e o catálogo de desenvolvimento. Rodar o pipeline de PDFs de novo **não** atualiza o site.
 
-Regras usadas na extração:
-- Preço à vista = valor "R$" da coluna direita (À VISTA); total no cartão = coluna esquerda (12X). Selo promocional (fonte menor, desenhado por cima) tem prioridade sobre o preço base.
+Regras usadas na extração original:
+- Preço à vista = valor "R$" da coluna direita (À VISTA); total no cartão = coluna esquerda (12X). Selo promocional tem prioridade sobre o preço base.
 - Páginas duplicadas (mesmo nome + preço) viraram variantes de cor com galeria.
-- Para atualizar: trocar os PDFs em `catalogos/`, rodar `scripts/fetch_all.py` → `parse_c2.py` → `finalize.py` → `clean_badge.py` e copiar `products.json` + imagens.
 
 ## Pendências com o cliente
 

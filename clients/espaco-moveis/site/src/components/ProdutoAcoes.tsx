@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { linkWhats, mensagemProduto, type Product } from "@/lib/products";
+import { linkWhats, mensagemProduto, resumo, type Product } from "@/lib/products";
 import CtaWhats from "./CtaWhats";
 import AddButton from "./AddButton";
 
@@ -28,7 +28,7 @@ export default function ProdutoAcoes({ p }: { p: Product }) {
         </fieldset>
       )}
       <CtaWhats texto="Pedir este móvel no WhatsApp" href={linkWhats(mensagemProduto(p, variante))} bloco tamanho="lg" />
-      <AddButton p={p} variante={variante} grande className="mt-3" />
+      <AddButton p={resumo(p)} variante={variante} grande className="mt-3" />
       <p className="mt-3 text-center text-xs text-cinza">Orçamento no seu WhatsApp em poucos minutos. Atendimento todos os dias, das 8h às 20h.</p>
     </div>
   );

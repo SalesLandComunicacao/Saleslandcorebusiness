@@ -1,0 +1,455 @@
+{
+  "versao": "1.0.0",
+  "data": "2026-12-27T18:02-03:00",
+  "site": "https://lojaespacomoveis.com.br/",
+  "pedidos": 53,
+  "interrompida": "",
+  "interrompida_em": "",
+  "sitemap": {
+    "arquivos": [
+      "https://lojaespacomoveis.com.br/sitemap.xml"
+    ],
+    "urls": 560,
+    "nao_lidos": 0
+  },
+  "links_internos": {
+    "encontrados": 39,
+    "conferidos": 25,
+    "quebrados": 0,
+    "sem_resposta": 0,
+    "nao_testados": 14
+  },
+  "robos": {
+    "Googlebot": true,
+    "Bingbot": true,
+    "OAI-SearchBot": true,
+    "PerplexityBot": true,
+    "Claude-SearchBot": true,
+    "ChatGPT-User": true,
+    "Claude-User": true,
+    "GPTBot": true,
+    "ClaudeBot": true,
+    "Google-Extended": true
+  },
+  "robos_simulados": {
+    "Googlebot": true,
+    "Bingbot": true,
+    "OAI-SearchBot": true,
+    "PerplexityBot": true,
+    "Claude-SearchBot": true
+  },
+  "paginas": [
+    {
+      "url": "https://lojaespacomoveis.com.br/",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/",
+      "titulo": "Espaço Móveis / Móveis em Fortaleza com entrega e pagamento só na entrega",
+      "descricao": "Mobiliário para toda casa com preço de fábrica em Fortaleza: guarda-roupas, camas box, cozinhas, racks e sofás. Escolha no site, peça pelo WhatsApp e pague somente quando o móvel chegar na sua casa.",
+      "palavras": 1481,
+      "h1": [
+        "Mobiliário para toda casa"
+      ],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/aparadores-e-buffets-adega-jb-4009-luxo-1",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/aparadores-e-buffets-adega-jb-4009-luxo-1",
+      "titulo": "Adega JB 4009 Luxo / Espaço Móveis",
+      "descricao": "Adega JB 4009 Luxo por R$ 540,00 à vista ou 12x de R$ 50,00. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 362,
+      "h1": [
+        "Adega JB 4009 Luxo"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/cama-box-casal-cama-box-bau-casal-laca-8",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/cama-box-casal-cama-box-bau-casal-laca-8",
+      "titulo": "Cama BOX BAÚ Casal Laca / Espaço Móveis",
+      "descricao": "Cama BOX BAÚ Casal Laca por R$ 1.970,00 à vista ou 12x de R$ 182,50. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 376,
+      "h1": [
+        "Cama BOX BAÚ Casal Laca"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/cama-box-casal-cama-box-king-star-black-43",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/cama-box-casal-cama-box-king-star-black-43",
+      "titulo": "Cama BOX King Star Black / Espaço Móveis",
+      "descricao": "Cama BOX King Star Black por R$ 2.649,00 à vista ou 12x de R$ 245,83. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 411,
+      "h1": [
+        "Cama BOX King Star Black"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/cama-de-madeira-casal-cama-casal-mena-2",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/cama-de-madeira-casal-cama-casal-mena-2",
+      "titulo": "Cama Casal Mena / Espaço Móveis",
+      "descricao": "Cama Casal Mena por R$ 860,00 à vista ou 12x de R$ 80,00. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 371,
+      "h1": [
+        "Cama Casal Mena"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/colchao-casal-colchao-casal-light-superpocket-molas-12",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/colchao-casal-colchao-casal-light-superpocket-molas-12",
+      "titulo": "Colchão Casal Light Superpocket Molas / Espaço Móveis",
+      "descricao": "Colchão Casal Light Superpocket Molas por R$ 1.370,00 à vista ou 12x de R$ 130,00. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 366,
+      "h1": [
+        "Colchão Casal Light Superpocket Molas"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/colchao-casal-base-sommier-camurca-king-48",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/colchao-casal-base-sommier-camurca-king-48",
+      "titulo": "Base Sommier Camurça King / Espaço Móveis",
+      "descricao": "Base Sommier Camurça King por R$ 810,00 à vista ou 12x de R$ 75,00. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 352,
+      "h1": [
+        "Base Sommier Camurça King"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/colchao-solteiro-base-box-solteiro-camurca-27",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/colchao-solteiro-base-box-solteiro-camurca-27",
+      "titulo": "Base BOX Solteiro Camurça / Espaço Móveis",
+      "descricao": "Base BOX Solteiro Camurça por R$ 420,00 à vista ou 12x de R$ 39,17. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 351,
+      "h1": [
+        "Base BOX Solteiro Camurça"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+      "titulo": "Catálogo de móveis / Espaço Móveis",
+      "descricao": "Móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. Entrega em Fortaleza e pagamento só na entrega.",
+      "palavras": 188,
+      "h1": [],
+      "tipos": []
+    },
+    {
+      "url": "https://lojaespacomoveis.com.br/produtos/cozinhas-cozinha-sao-luiz-4-modulos-58",
+      "status": 200,
+      "no_sitemap": true,
+      "indexavel": true,
+      "final": "https://lojaespacomoveis.com.br/produtos/cozinhas-cozinha-sao-luiz-4-modulos-58",
+      "titulo": "Cozinha SÃO Luiz 4 Módulos / Espaço Móveis",
+      "descricao": "Cozinha SÃO Luiz 4 Módulos por R$ 1.560,00 à vista ou 12x de R$ 144,58. Entrega em Fortaleza e pagamento só na entrega. Peça pelo WhatsApp.",
+      "palavras": 350,
+      "h1": [
+        "Cozinha SÃO Luiz 4 Módulos"
+      ],
+      "tipos": [
+        "Offer",
+        "Organization",
+        "Product"
+      ]
+    }
+  ],
+  "achados": [
+    {
+      "id": "titulo-repetido",
+      "nivel": "importante",
+      "titulo": "Páginas diferentes chegam com o mesmo título no HTML",
+      "correcao": "Abra duas delas no navegador. Se os títulos já mudarem depois de carregar, entregue esses mesmos títulos no HTML. Se continuarem iguais, dê a cada página um título próprio, com as palavras que a pessoa usaria para achá-la.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+          "prova": "“catálogo de móveis / espaço móveis” em 6 páginas"
+        }
+      ]
+    },
+    {
+      "id": "dominio-duplicado",
+      "nivel": "importante",
+      "titulo": "O site abre em mais de um endereço principal",
+      "correcao": "Escolha uma versão (com ou sem www, sempre https) e redirecione as outras com 301.",
+      "casos": [
+        {
+          "onde": "https://www.lojaespacomoveis.com.br/",
+          "prova": "Responde 200 sem ir para https://lojaespacomoveis.com.br/"
+        }
+      ]
+    },
+    {
+      "id": "canonical-ausente",
+      "nivel": "melhoria",
+      "titulo": "Página sem endereço oficial (canonical)",
+      "correcao": "Declare o próprio endereço. Ajuda quando a página abre com parâmetros de campanha.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+          "prova": ""
+        }
+      ]
+    },
+    {
+      "id": "h1-ausente",
+      "nivel": "melhoria",
+      "titulo": "Página sem título principal (H1) no HTML",
+      "correcao": "Use um H1 que diga o assunto da página.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+          "prova": ""
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+          "prova": ""
+        }
+      ]
+    },
+    {
+      "id": "descricao-repetida",
+      "nivel": "melhoria",
+      "titulo": "Páginas diferentes com a mesma descrição",
+      "correcao": "Escreva uma descrição própria para as páginas mais importantes.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=guarda-roupas",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-casal",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=cama-box-solteiro",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-casal",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        },
+        {
+          "onde": "https://lojaespacomoveis.com.br/produtos?cat=colchao-solteiro",
+          "prova": "“móveis para quarto, sala, cozinha, home office e infantil com preço à vista e em até 12x. entrega em fortaleza e pagamento só na entrega.” em 6 páginas"
+        }
+      ]
+    },
+    {
+      "id": "erro404-sinais-trocados",
+      "nivel": "melhoria",
+      "titulo": "A página de erro manda indexar e não indexar ao mesmo tempo",
+      "correcao": "Deixe só uma instrução robots, com noindex.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/pagina-que-nao-existe-teste-seo-geo-7391",
+          "prova": "noindex,index, follow"
+        }
+      ]
+    },
+    {
+      "id": "titulo-longo",
+      "nivel": "melhoria",
+      "titulo": "Título longo, que pode aparecer cortado",
+      "correcao": "Coloque o essencial no começo. Não há limite oficial; cerca de 60 caracteres costuma caber.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/",
+          "prova": "73 caracteres: Espaço Móveis / Móveis em Fortaleza com entrega e pagamento só na entrega"
+        }
+      ]
+    },
+    {
+      "id": "llms",
+      "nivel": "info",
+      "titulo": "llms.txt: não existe",
+      "correcao": "O Google diz que ignora esse arquivo. Não encontramos prova de que ele traga citações; é opcional, mas barato e útil para reunir os fatos do site.",
+      "casos": [
+        {
+          "onde": "https://lojaespacomoveis.com.br/llms.txt",
+          "prova": ""
+        }
+      ]
+    }
+  ]
+}

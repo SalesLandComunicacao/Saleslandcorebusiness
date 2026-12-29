@@ -1,20 +1,48 @@
-import data from "@/data/products.json";
+export type Dims = Partial<Record<"largura" | "altura" | "profundidade" | "comprimento", string>>;
 
 export type Product = {
   id: string;
+  /** Endereço da página. Criado uma vez; renomear o móvel não muda. */
   slug: string;
   cat: string;
-  section: string | null;
   name: string;
+  /** Cores e opções. */
   variants: string[];
+  /** Endereços das fotos, na ordem de exibição: /produtos/arquivo.webp (catálogo inicial) ou Vercel Blob. */
   images: string[];
   avista: number;
-  parcel: number;
+  /** Total no cartão de crédito. */
   total: number;
+  /** Número de parcelas. */
   n: number;
-  dims: Partial<Record<"largura" | "altura" | "profundidade" | "comprimento", string>>;
+  /** Valor da parcela: total ÷ n. */
+  parcel: number;
+  dims: Dims;
   info: string[];
+  ativo: boolean;
+  destaque: boolean;
+  ordem: number;
+  atualizadoEm: string;
 };
+
+/** Campos que o painel edita. Slug, fotos, ordem e datas têm caminho próprio. */
+export type ProdutoDados = Pick<Product, "name" | "cat" | "variants" | "avista" | "total" | "n" | "dims" | "info" | "ativo" | "destaque">;
+
+/** O que cartões, catálogo e carrinho precisam. É o que viaja para o navegador. */
+export type ProdutoResumo = Pick<Product, "id" | "slug" | "cat" | "name" | "avista" | "n" | "parcel"> & { image: string; cores: number; /** Nome, categoria e cores, sem acento, para a busca do catálogo. */ busca: string };
+
+/** Quantos "mais pedidos" cabem na página inicial. */
+export const MAX_DESTAQUES = 8;
+
+export const SEM_FOTO = "/brand/sem-foto.svg";
+
+export function parcela(total: number, n: number) {
+  return Math.round((total / n) * 100) / 100;
+}
+
+export function resumo(p: Product): ProdutoResumo {
+  return { id: p.id, slug: p.slug, cat: p.cat, name: p.name, avista: p.avista, n: p.n, parcel: p.parcel, image: imagem(p), cores: p.variants.length, busca: slugify(`${p.name} ${p.cat} ${p.variants.join(" ")}`) };
+}
 
 export type Ambiente = {
   slug: string;
@@ -68,11 +96,8 @@ export const AMBIENTES: Ambiente[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = data as Product[];
-
-export const CATEGORIAS: string[] = AMBIENTES.flatMap((a) => a.categorias).filter((c) =>
-  PRODUCTS.some((p) => p.cat === c),
-);
+/** Todas as categorias, na ordem dos ambientes. */
+export const CATEGORIAS: string[] = AMBIENTES.flatMap((a) => a.categorias);
 
 export function slugify(s: string) {
   return s
@@ -95,16 +120,8 @@ export function ambienteDaCategoria(cat: string) {
   return AMBIENTES.find((a) => a.categorias.includes(cat)) ?? null;
 }
 
-export function produtosPorCategoria(cat: string) {
-  return PRODUCTS.filter((p) => p.cat === cat);
-}
-
-export function produto(slug: string) {
-  return PRODUCTS.find((p) => p.slug === slug) ?? null;
-}
-
-export function contagem(cat: string) {
-  return PRODUCTS.filter((p) => p.cat === cat).length;
+export function ambientePorSlug(slug: string) {
+  return AMBIENTES.find((a) => a.slug === slug) ?? null;
 }
 
 export const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -113,13 +130,17 @@ export function preco(v: number) {
   return brl.format(v);
 }
 
-export function menorPreco(cat: string) {
-  const ps = produtosPorCategoria(cat);
-  return ps.length ? Math.min(...ps.map((p) => p.avista)) : 0;
+const ACESSORIO = /travesseiro|saia |protetor|opcionais|acess[oó]rio|capa |kit higiene|lençol/i;
+
+/** Menor preço à vista entre os móveis, sem contar acessórios (travesseiro, protetor, saia de box…). 0 se a lista é vazia. */
+export function aPartirDe(ps: Pick<Product, "name" | "avista">[]) {
+  const moveis = ps.filter((p) => !ACESSORIO.test(p.name));
+  const base = moveis.length ? moveis : ps;
+  return base.length ? Math.min(...base.map((p) => p.avista)) : 0;
 }
 
-export function imagem(p: Product, i = 0) {
-  return `/produtos/${p.images[i] ?? p.images[0]}`;
+export function imagem(p: Pick<Product, "images">, i = 0) {
+  return p.images[i] ?? p.images[0] ?? SEM_FOTO;
 }
 
 export const WHATSAPP = "5585920058385";
@@ -132,7 +153,7 @@ export function linkWhats(msg: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
-export function mensagemProduto(p: Product, variante?: string) {
+export function mensagemProduto(p: Pick<Product, "name" | "avista" | "n" | "parcel" | "slug">, variante?: string) {
   const v = variante ? ` (${variante})` : "";
   return (
     `Olá, Espaço Móveis! Vi no site e quero este móvel:\n\n` +

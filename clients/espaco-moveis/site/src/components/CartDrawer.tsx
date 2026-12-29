@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
-import { PRODUCTS, imagem, linkWhats, preco } from "@/lib/products";
+import { linkWhats, preco } from "@/lib/products";
 import CtaWhats from "./CtaWhats";
 
 export default function CartDrawer() {
@@ -22,9 +22,7 @@ export default function CartDrawer() {
 
   if (!aberto) return null;
 
-  const linhas = items
-    .map((i) => ({ ...i, p: PRODUCTS.find((p) => p.slug === i.slug) }))
-    .filter((i) => i.p);
+  const linhas = items;
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo">
@@ -54,11 +52,11 @@ export default function CartDrawer() {
             <ul className="space-y-4">
               {linhas.map((i) => (
                 <li key={`${i.slug}|${i.variante ?? ""}`} className="flex gap-3">
-                  <img src={imagem(i.p!)} alt="" className="h-20 w-20 shrink-0 rounded-xl bg-creme object-cover" />
+                  <img src={i.image} alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-xl bg-creme object-cover" />
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 text-sm font-bold leading-snug">{i.p!.name}</p>
+                    <p className="line-clamp-2 text-sm font-bold leading-snug">{i.name}</p>
                     {i.variante && <p className="text-xs text-cinza">{i.variante}</p>}
-                    <p className="mt-1 text-sm font-extrabold text-laranja-escuro">{preco(i.p!.avista)}</p>
+                    <p className="mt-1 text-sm font-extrabold text-laranja-escuro">{preco(i.avista)}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <div className="inline-flex items-center rounded-full border border-cinza-claro">
                         <button type="button" className="h-9 w-9 text-lg" onClick={() => alterar(i.slug, i.variante, i.qty - 1)} aria-label="Diminuir">−</button>

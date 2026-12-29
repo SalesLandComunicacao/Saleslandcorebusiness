@@ -98,3 +98,33 @@ h1, h2, h3, h4, .display {
   .cta-pulse, .reveal, .marquee { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Painel da loja */
+.painel-campo {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.6rem;
+  background: #fff;
+  padding: 0.55rem 0.8rem;
+  font-size: 1rem;
+  font-weight: 400;
+  outline: none;
+}
+.painel-campo:focus { border-color: var(--laranja); box-shadow: 0 0 0 3px rgb(255 145 24 / 0.25); }
+.painel-campo[aria-invalid="true"] { border-color: #b91c1c; }
+.painel-btn, .painel-btn-claro {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.painel-btn { background: var(--preto); color: #fff; }
+.painel-btn:hover { background: var(--grafite); }
+.painel-btn-claro { border: 1px solid #d9d9d9; background: #fff; }
+.painel-btn-claro:hover { border-color: var(--preto); }
