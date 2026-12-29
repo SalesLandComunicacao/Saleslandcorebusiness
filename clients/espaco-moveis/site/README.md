@@ -23,6 +23,7 @@ npm run e2e        # Playwright: sobe o build local e testa site e painel
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob, fotos enviadas pelo painel |
 | `PAINEL_USER`, `PAINEL_PASS` | Login do painel |
 | `SESSION_SECRET` | Assinatura do cookie de sessão (32+ caracteres aleatórios) |
+| `PAINEL_NA_PREVIA` | `1` só em Preview e só durante o roteiro manual: libera o login do painel numa prévia |
 
 Sem `DATABASE_URL` em preview ou produção o site falha de propósito: o catálogo em memória é só para desenvolvimento.
 
@@ -45,9 +46,10 @@ npm run db:carga     # insere os 538 móveis de data/carga.json; não sobrescrev
 
 ## Cuidados
 
-- **Prévia e produção usam o mesmo banco e o mesmo Blob.** Editar ou excluir no painel de uma prévia altera o catálogo real.
+- **Prévia e produção usam o mesmo banco e o mesmo Blob**, mas a prévia só revalida o próprio cache. Por isso o login do painel é recusado em prévias. Para o roteiro manual antes do primeiro Go-Live do painel, defina `PAINEL_NA_PREVIA=1` só no ambiente Preview e remova depois.
+- Com `DATABASE_URL` definido (inclusive em `.env.local`), o login de desenvolvimento deixa de valer: defina `PAINEL_USER`, `PAINEL_PASS` e `SESSION_SECRET`. Os testes ponta a ponta zeram `DATABASE_URL` e nunca tocam o banco real.
 - **Sair** apaga o cookie do aparelho. Para derrubar todas as sessões, troque `PAINEL_PASS`.
 - `atualizar` no Postgres lê e regrava o móvel inteiro: com duas abas salvando o mesmo móvel, vale a última.
 - O driver Postgres não tem teste automatizado; é exercitado pelo roteiro manual na prévia (login, criar, enviar foto, editar, pausar, excluir).
-- As páginas de móvel são geradas no primeiro acesso e ficam em cache até alguém salvar no painel. Depois de uma carga feita por script, faça um novo deploy.
+- Todas as páginas são geradas no build (o build lê o banco) e regeradas quando alguém salva no painel. Depois de uma carga feita por script, faça um novo deploy.
 - O pedido guardado no navegador do cliente leva o preço do momento em que o item foi adicionado; a loja confirma os valores no atendimento.

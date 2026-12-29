@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ambienteDaCategoria, catSlug, imagem, preco, resumo } from "@/lib/products";
-import { produtoPorSlug, relacionados as buscarRelacionados } from "@/lib/dados";
+import { listarProdutos, produtoPorSlug, relacionados as buscarRelacionados } from "@/lib/dados";
 import { og } from "@/lib/seo/meta";
 import JsonLd from "@/components/JsonLd";
 import { ldProduto, ldTrilha } from "@/lib/seo/jsonld";
@@ -13,9 +13,12 @@ import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 
 type Params = { slug: string };
 
-/** As páginas são geradas no primeiro acesso e ficam em cache até a loja salvar algo no painel. */
-export function generateStaticParams(): Params[] {
-  return [];
+/**
+ * Todas as páginas saem prontas do build, então sempre existe uma cópia para servir:
+ * se o banco falhar ao regerar depois de um salvamento no painel, o site segue com a última versão boa.
+ */
+export async function generateStaticParams(): Promise<Params[]> {
+  return (await listarProdutos()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

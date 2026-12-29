@@ -31,6 +31,9 @@ export type ProdutoDados = Pick<Product, "name" | "cat" | "variants" | "avista" 
 /** O que cartões, catálogo e carrinho precisam. É o que viaja para o navegador. */
 export type ProdutoResumo = Pick<Product, "id" | "slug" | "cat" | "name" | "avista" | "n" | "parcel"> & { image: string; cores: number; /** Nome, categoria e cores, sem acento, para a busca do catálogo. */ busca: string };
 
+/** Quantos "mais pedidos" cabem na página inicial. */
+export const MAX_DESTAQUES = 8;
+
 export const SEM_FOTO = "/brand/sem-foto.svg";
 
 export function parcela(total: number, n: number) {

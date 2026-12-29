@@ -7,7 +7,7 @@ import { del } from "@vercel/blob";
 import { COOKIE, MAX_AGE, checkCredentials, createSession, hashIp } from "@/lib/auth/session";
 import { exigirSessao } from "@/lib/auth/guard";
 import { JANELA_MIN, tentarLogin } from "@/lib/auth/limite";
-import { devLiberado } from "@/lib/ambiente";
+import { devLiberado, naPrevia } from "@/lib/ambiente";
 import { getStore } from "@/lib/store";
 import { validarProduto } from "@/lib/produto-form";
 import { hostDoBlob, urlsDoBlob, validarFotos } from "@/lib/fotos";
@@ -31,6 +31,8 @@ async function apagarDoBlob(fotos: string[]) {
 }
 
 export async function entrar(_: EstadoLogin, form: FormData): Promise<EstadoLogin> {
+  // A prévia grava no banco de produção mas não atualiza o cache do site oficial: o painel só abre nela com liberação explícita.
+  if (naPrevia() && process.env.PAINEL_NA_PREVIA !== "1") return { erro: "O painel funciona só no site oficial." };
   const h = await headers();
   // Na Vercel, x-real-ip é definido pela plataforma e não pode ser forjado pelo cliente.
   const ip = h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -72,7 +74,8 @@ export async function salvarProduto(id: string | null, _: EstadoProduto, form: F
   redirect(`/painel/produtos/${novo.id}?novo=1`);
 }
 
-export async function salvarFotos(id: string, fotos: unknown): Promise<{ ok: boolean; erro?: string }> {
+/** `base`: a lista que a tela tinha ao abrir. Se o banco já mudou (outra aba ou aparelho), nada é gravado nem apagado. */
+export async function salvarFotos(id: string, fotos: unknown, base: unknown): Promise<{ ok: boolean; erro?: string }> {
   await exigirSessao();
   const blobHost = hostDoBlob(process.env.BLOB_READ_WRITE_TOKEN);
   // Fora de desenvolvimento, sem saber qual é o Blob da loja não se aceita foto de Blob nenhum.
@@ -81,8 +84,12 @@ export async function salvarFotos(id: string, fotos: unknown): Promise<{ ok: boo
   if (!lista) return { ok: false, erro: "Lista de fotos inválida. Recarregue a página e tente de novo." };
   const store = getStore();
   const antes = await store.porId(id);
-  const p = antes && (await store.definirFotos(id, lista));
-  if (!antes || !p) return { ok: false, erro: "Este móvel não existe mais." };
+  if (!antes) return { ok: false, erro: "Este móvel não existe mais." };
+  if (!Array.isArray(base) || JSON.stringify(base) !== JSON.stringify(antes.images)) {
+    return { ok: false, erro: "As fotos deste móvel foram alteradas em outra tela. Recarregue a página e refaça a mudança." };
+  }
+  const p = await store.definirFotos(id, lista);
+  if (!p) return { ok: false, erro: "Este móvel não existe mais." };
   await apagarDoBlob(antes.images.filter((f) => !lista.includes(f)));
   publicar();
   return { ok: true };

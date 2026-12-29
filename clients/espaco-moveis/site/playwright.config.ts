@@ -19,6 +19,7 @@ export default defineConfig({
     url: `http://localhost:${PORTA}/robots.txt`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { CATALOGO_LOCAL: "1" },
+    // Banco zerado de propósito: os testes editam e excluem móveis e nunca podem tocar o banco real.
+    env: { CATALOGO_LOCAL: "1", DATABASE_URL: "", POSTGRES_URL: "" },
   },
 });

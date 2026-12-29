@@ -1,3 +1,9 @@
+/** Com banco configurado, nada de padrão de desenvolvimento: login e segredo têm de vir das variáveis. */
+export const temBanco = () => !!(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+
+/** Prévia da Vercel: usa o banco de produção, mas o cache que ela revalida é só o dela. */
+export const naPrevia = () => process.env.VERCEL_ENV === 'preview';
+
 export const naVercel = () => process.env.VERCEL_ENV === 'production' || process.env.VERCEL_ENV === 'preview';
 
 /**
@@ -5,4 +11,4 @@ export const naVercel = () => process.env.VERCEL_ENV === 'production' || process
  * Nunca na Vercel. Em um build de produção fora dela (ex.: `next start` em outro servidor),
  * só com CATALOGO_LOCAL=1: sem a flag, a falta de configuração derruba o site em vez de abrir o painel.
  */
-export const devLiberado = () => !naVercel() && (process.env.NODE_ENV !== 'production' || process.env.CATALOGO_LOCAL === '1');
+export const devLiberado = () => !naVercel() && !temBanco() && (process.env.NODE_ENV !== 'production' || process.env.CATALOGO_LOCAL === '1');

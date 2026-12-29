@@ -5,7 +5,7 @@ import GarantiaUmMinuto from "@/components/GarantiaUmMinuto";
 import Processo from "@/components/Processo";
 import MapaEntrega from "@/components/MapaEntrega";
 import type { Metadata } from "next";
-import { AMBIENTES, imagem, preco, resumo, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
+import { AMBIENTES, MAX_DESTAQUES, imagem, preco, resumo, type Product, WHATSAPP_HUMANO, INSTAGRAM } from "@/lib/products";
 import { listarProdutos } from "@/lib/dados";
 import { FAQ } from "@/content/faq";
 import JsonLd from "@/components/JsonLd";
@@ -34,7 +34,12 @@ const MARCAS = ["Ortobom", "ACP Móveis", "Notável", "Permobili", "Topázio", "
 
 export default async function Home() {
   const produtos = await listarProdutos();
-  const DESTAQUES = produtos.filter((p) => p.destaque).slice(0, 8);
+  // Os 8 marcados mais recentemente no painel.
+  const DESTAQUES = produtos.filter((p) => p.destaque).sort((a, b) => b.atualizadoEm.localeCompare(a.atualizadoEm) || a.ordem - b.ordem).slice(0, MAX_DESTAQUES);
+  // Colagem de "Quem somos": destaques com foto; se faltar, completa com outros móveis com foto.
+  const comFoto = (p: Product) => p.images.length > 0;
+  const COLAGEM = [...DESTAQUES.filter(comFoto), ...produtos.filter((p) => comFoto(p) && !p.destaque)].slice(0, 4);
+  const ambientes = AMBIENTES.map((a) => ({ a, doAmbiente: produtos.filter((p) => a.categorias.includes(p.cat)) })).filter((x) => x.doAmbiente.length);
   return (
     <main>
       <JsonLd data={[ldLoja(), ldSite(), ldFaq(FAQ)]} />
@@ -104,8 +109,7 @@ export default async function Home() {
           </Link>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {AMBIENTES.map((a, i) => {
-            const doAmbiente = produtos.filter((p) => a.categorias.includes(p.cat));
+          {ambientes.map(({ a, doAmbiente }, i) => {
             const img = doAmbiente.find((p) => p.slug === AMBIENTE_IMG[a.slug]) ?? doAmbiente[0];
             const total = doAmbiente.length;
             return (
@@ -140,7 +144,7 @@ export default async function Home() {
       <section id="quem-somos" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
         <div className="relative">
           <div className="grid grid-cols-2 gap-3">
-            {DESTAQUES.slice(0, 4).map((p, i) => (
+            {COLAGEM.map((p, i) => (
               <img key={p.slug} src={imagem(p)} alt="" className={`aspect-square w-full rounded-2xl object-cover ${i % 3 === 0 ? "mt-6" : ""}`} loading="lazy" />
             ))}
           </div>
@@ -173,6 +177,7 @@ export default async function Home() {
       </section>
 
       {/* DESTAQUES */}
+      {DESTAQUES.length > 0 && (
       <section className="bg-creme">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-col items-center gap-2 text-center">
@@ -190,6 +195,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* CONDIÇÕES */}
       <section id="condicoes" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">

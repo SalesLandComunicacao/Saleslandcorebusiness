@@ -10,7 +10,8 @@ const LADO_MAX = 1600;
 
 /** Reduz e converte para WebP no navegador, para a foto do celular não pesar no site. */
 async function preparar(arquivo: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(arquivo, { imageOrientation: 'from-image' });
+  // Navegadores antigos recusam a opção de orientação (que hoje já é o padrão): tenta sem ela.
+  const bitmap = await createImageBitmap(arquivo, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(arquivo));
   const escala = Math.min(1, LADO_MAX / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * escala);
@@ -28,6 +29,8 @@ async function preparar(arquivo: File): Promise<Blob> {
 
 export function FotosEditor({ id, iniciais }: { id: string; iniciais: Foto[] }) {
   const [fotos, setFotos] = useState<Foto[]>(iniciais);
+  // O que está gravado no banco, até onde esta tela sabe.
+  const [base, setBase] = useState<Foto[]>(iniciais);
   const [msg, setMsg] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [alterado, setAlterado] = useState(false);
@@ -53,7 +56,8 @@ export function FotosEditor({ id, iniciais }: { id: string; iniciais: Foto[] }) 
     for (const arquivo of Array.from(lista).slice(0, vagas)) {
       try {
         const corpo = new FormData();
-        corpo.append('arquivo', await preparar(arquivo), 'foto');
+        // Se o navegador não conseguir reduzir a foto, vai o arquivo original (o servidor confere tipo e tamanho).
+        corpo.append('arquivo', await preparar(arquivo).catch(() => arquivo), 'foto');
         const r = await fetch('/api/upload', { method: 'POST', body: corpo });
         const j = (await r.json().catch(() => ({}))) as { url?: string; erro?: string };
         if (!r.ok || !j.url) throw new Error(j.erro || (r.status === 413 ? 'A foto é grande demais.' : 'O envio falhou. Tente de novo.'));
@@ -73,8 +77,8 @@ export function FotosEditor({ id, iniciais }: { id: string; iniciais: Foto[] }) 
   async function salvar() {
     setOcupado(true);
     try {
-      const r = await salvarFotos(id, fotos);
-      if (r.ok) { setAlterado(false); setMsg({ tipo: 'ok', texto: 'Fotos salvas. O site já foi atualizado.' }); }
+      const r = await salvarFotos(id, fotos, base);
+      if (r.ok) { setBase(fotos); setAlterado(false); setMsg({ tipo: 'ok', texto: 'Fotos salvas. O site já foi atualizado.' }); }
       else setMsg({ tipo: 'erro', texto: r.erro || 'Não foi possível salvar.' });
     } catch {
       // Queda de rede ou erro do servidor: as fotos continuam na tela para tentar de novo.
@@ -106,9 +110,9 @@ export function FotosEditor({ id, iniciais }: { id: string; iniciais: Foto[] }) 
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold text-cinza">{i === 0 ? 'Capa' : `Foto ${i + 1}`}</p>
               <div className="mt-2 flex gap-2 text-xs font-semibold">
-                <button type="button" onClick={() => mover(i, -1)} disabled={i === 0} aria-label={`Mover foto ${i + 1} para antes`} className="rounded-md border border-cinza-claro px-2 py-1 disabled:opacity-40">↑</button>
-                <button type="button" onClick={() => mover(i, 1)} disabled={i === fotos.length - 1} aria-label={`Mover foto ${i + 1} para depois`} className="rounded-md border border-cinza-claro px-2 py-1 disabled:opacity-40">↓</button>
-                <button type="button" onClick={() => mudar(fotos.filter((_, n) => n !== i))} className="rounded-md border border-cinza-claro px-2 py-1 text-red-700">Remover</button>
+                <button type="button" onClick={() => mover(i, -1)} disabled={ocupado || i === 0} aria-label={`Mover foto ${i + 1} para antes`} className="rounded-md border border-cinza-claro px-2 py-1 disabled:opacity-40">↑</button>
+                <button type="button" onClick={() => mover(i, 1)} disabled={ocupado || i === fotos.length - 1} aria-label={`Mover foto ${i + 1} para depois`} className="rounded-md border border-cinza-claro px-2 py-1 disabled:opacity-40">↓</button>
+                <button type="button" onClick={() => mudar(fotos.filter((_, n) => n !== i))} disabled={ocupado} className="rounded-md border border-cinza-claro px-2 py-1 text-red-700 disabled:opacity-40">Remover</button>
               </div>
             </div>
           </li>

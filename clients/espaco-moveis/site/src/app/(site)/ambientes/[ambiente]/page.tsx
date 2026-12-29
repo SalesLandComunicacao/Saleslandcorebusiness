@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${tituloAmbiente(a)} em Fortaleza`,
     description,
     alternates: { canonical: caminho },
+    // Ambiente sem móvel no ar continua no menu, mas não é indexado.
+    ...(ps.length ? {} : { robots: { index: false, follow: true } }),
     ...og(`${tituloAmbiente(a)} em Fortaleza`, description, caminho),
   };
 }
@@ -37,7 +39,6 @@ export default async function AmbientePage({ params }: { params: Promise<Params>
   if (!a) notFound();
   const todos = await listarProdutos();
   const doAmbiente = todos.filter((p) => a.categorias.includes(p.cat));
-  if (!doAmbiente.length) notFound();
   const grupos = a.categorias.map((cat) => ({ cat, ps: doAmbiente.filter((p) => p.cat === cat) })).filter((g) => g.ps.length);
   const caminho = `/ambientes/${a.slug}`;
 
@@ -61,6 +62,8 @@ export default async function AmbientePage({ params }: { params: Promise<Params>
             </Link>
           ))}
         </nav>
+
+        {grupos.length === 0 && <p className="mt-10 rounded-2xl bg-creme p-10 text-center font-bold">Estamos atualizando este ambiente. Chama no WhatsApp que a gente mostra o que tem.</p>}
 
         {grupos.map((g, n) => (
           <section key={g.cat} className="mt-12">

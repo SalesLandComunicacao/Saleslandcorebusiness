@@ -16,6 +16,15 @@ describe('padrões de desenvolvimento', () => {
     vi.stubEnv('CATALOGO_LOCAL', '1');
     expect(devLiberado()).toBe(true);
   });
+  it('nunca valem com banco configurado: login e segredo têm de vir das variáveis', () => {
+    vi.stubEnv('DATABASE_URL', 'postgres://exemplo');
+    expect(devLiberado()).toBe(false);
+    expect(checkCredentials('fernando', 'espaco123')).toBe(false);
+    expect(() => createSession('fernando')).toThrow(/SESSION_SECRET/);
+    vi.stubEnv('DATABASE_URL', '');
+    vi.stubEnv('POSTGRES_URL', 'postgres://exemplo');
+    expect(devLiberado()).toBe(false);
+  });
   it('nunca valem na Vercel, mesmo com a flag', () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
     vi.stubEnv('CATALOGO_LOCAL', '1');
