@@ -19,6 +19,7 @@ describe('diferenciais da loja', () => {
   });
   it('a loja tem 26 anos', () => {
     expect(SITE.numeros.anos).toBe(26);
+    expect(SITE.historia).toContain(`Há ${SITE.numeros.anos} anos`);
   });
   it('as dúvidas respondem sobre pronta entrega e desconto à vista', () => {
     const pronta = FAQ.find((f) => /pronta entrega/i.test(f.pergunta));
@@ -44,9 +45,10 @@ describe('prazo de entrega', () => {
         const p = path.join(dir, e.name);
         if (e.isDirectory()) varre(p);
         else if (/\.(tsx?|json)$/.test(e.name)) {
-          fs.readFileSync(p, 'utf8').split('\n').forEach((l, i) => {
-            if (/(?<!até )\b24 ?(h\b|horas)/.test(l) && !/viewBox|width|height|h-24|w-24|scroll-mt-24|py-24/.test(l)) ruins.push(`${path.relative(raiz, p)}:${i + 1}`);
-          });
+          const texto = fs.readFileSync(p, 'utf8');
+          for (const m of texto.matchAll(/(?<!até\s+)\b24 ?(h(s|rs)?\b|horas?)/g)) {
+            ruins.push(`${path.relative(raiz, p)}:${texto.slice(0, m.index).split('\n').length}`);
+          }
         }
       }
     };
