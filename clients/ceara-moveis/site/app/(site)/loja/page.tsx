@@ -23,7 +23,7 @@ export default function PaginaLoja() {
       <div className="container-x">
         <section className="grid gap-8 pt-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
-            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis, no Jangurussu, em Fortaleza" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" priority unoptimized />
+            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis, no Jangurussu, em Fortaleza" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover object-[50%_40%]" priority unoptimized />
           </div>
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight">Venha ver os móveis de perto</h2>

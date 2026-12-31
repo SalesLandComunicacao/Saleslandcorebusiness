@@ -14,7 +14,8 @@ const cabecalho = () => [
   `- Horário: ${SITE.horario.map((h) => `${h.dias}, ${h.horas}`).join('; ')}`,
   `- WhatsApp para pedidos: ${SITE.whatsappExibicao} (https://wa.me/${SITE.whatsapp})`,
   `- Instagram: ${SITE.instagram}`,
-  `- Condições: ${Object.values(SITE.condicoes).join('; ')}.`,
+  `- Diferenciais: ${SITE.diferenciais.map((d) => d.titulo).join('; ')}. ${SITE.entregaArea}.`,
+  `- História: ${SITE.numeros.anos} anos de loja e mais de ${SITE.numeros.clientes} clientes atendidos.`,
   `- Avaliação no Google: ${String(SITE.google.nota).replace('.', ',')} de 5, com ${SITE.google.avaliacoes} avaliações (em ${SITE.google.data}).`,
   '',
 ];
@@ -31,8 +32,8 @@ export function llmsTxt(produtos: Produto[]): string {
   }
   l.push('', '## Informações da loja', '');
   l.push(`- [A loja](${SITE.url}/loja): endereço, horário e como chegar`);
-  l.push(`- [Entrega e montagem](${SITE.url}/entrega-e-montagem): entrega grátis em Fortaleza e montagem em até 24 horas`);
-  l.push(`- [Formas de pagamento](${SITE.url}/formas-de-pagamento): até 12x sem juros e pagamento somente na entrega`);
+  l.push(`- [Entrega e montagem](${SITE.url}/entrega-e-montagem): pronta entrega, com entrega e montagem grátis em até 24 horas em Fortaleza`);
+  l.push(`- [Formas de pagamento](${SITE.url}/formas-de-pagamento): até 12x sem juros, desconto especial à vista e pagamento somente na entrega`);
   l.push(`- [Dúvidas frequentes](${SITE.url}/duvidas)`);
   l.push('', '## Blog', '');
   for (const a of ARTIGOS) l.push(`- [${a.titulo}](${SITE.url}/blog/${a.slug}): ${a.resumo}`);

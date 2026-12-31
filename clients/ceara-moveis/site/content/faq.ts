@@ -10,15 +10,23 @@ export const FAQ: Pergunta[] = [
   },
   {
     pergunta: 'Em quanto tempo o móvel chega e é montado?',
-    resposta: 'A entrega e a montagem são feitas em até 24 horas depois do pedido confirmado. A montagem é grátis e feita na sua casa.',
+    resposta: 'A entrega e a montagem são grátis e feitas em até 24 horas depois do pedido confirmado. O móvel chega e já é montado na sua casa, sem esperar o montador em outro dia.',
+  },
+  {
+    pergunta: 'Os móveis são de pronta entrega?',
+    resposta: 'Sim. A loja trabalha com pronta entrega: o móvel que você escolhe já está na loja, sem encomenda e sem espera. A equipe confirma a cor pelo WhatsApp na hora do pedido.',
   },
   {
     pergunta: 'Como funciona o pagamento na entrega?',
-    resposta: 'Você escolhe o móvel, recebe em casa e paga somente na hora da entrega. Não é preciso pagar antes.',
+    resposta: 'Você escolhe o móvel, recebe em casa e só paga quando ele estiver montado e conferido. Não é preciso pagar antes.',
   },
   {
     pergunta: 'Posso parcelar?',
     resposta: 'Sim, em até 12x sem juros no cartão. O valor da parcela aparece na página de cada móvel.',
+  },
+  {
+    pergunta: 'Tem desconto para pagamento à vista?',
+    resposta: 'Sim, a loja dá desconto especial à vista. Quando o móvel tem preço à vista cadastrado, ele aparece na página; nos demais, pergunte o valor pelo WhatsApp.',
   },
   {
     pergunta: 'Como faço o pedido pelo site?',

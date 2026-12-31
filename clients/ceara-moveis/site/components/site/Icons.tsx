@@ -4,14 +4,17 @@ const base = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke
 export const IconTruck = ({ className }: P) => (
   <svg {...base} className={className}><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z" /><circle cx="7.5" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" /></svg>
 );
-export const IconTools = ({ className }: P) => (
-  <svg {...base} className={className}><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z" /><path d="M5 4l3 3M4 8l2-2" /></svg>
-);
 export const IconCard = ({ className }: P) => (
   <svg {...base} className={className}><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="M3 10h18M7 15h4" /></svg>
 );
 export const IconHand = ({ className }: P) => (
   <svg {...base} className={className}><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>
+);
+export const IconBox = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.500z" /><path d="M3.500 7.500L12 12l8.500-4.500M12 12v9" /></svg>
+);
+export const IconTag = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.500" cy="8.500" r="1.400" /></svg>
 );
 export const IconPin = ({ className }: P) => (
   <svg {...base} className={className}><path d="M12 21s7-6.2 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></svg>

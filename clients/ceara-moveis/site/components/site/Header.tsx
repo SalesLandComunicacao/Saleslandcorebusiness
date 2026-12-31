@@ -10,7 +10,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
         <Link href="/" aria-label="Ceará Móveis, página inicial" className="shrink-0">
-          <Image src="/img/logo.svg" alt="Ceará Móveis" width={130} height={50} priority unoptimized />
+          <Image src="/img/logo.svg" alt="Ceará Móveis" width={184} height={40} priority unoptimized />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">

@@ -102,3 +102,16 @@ test('menu do celular fecha depois de navegar', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/loja$/);
   await expect(page.getByRole('navigation', { name: 'Menu' })).toBeHidden();
 });
+
+test('diferenciais e logo oficial aparecem na home, no produto e no biolink', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('header img[src="/img/logo.svg"]')).toBeVisible();
+  const secao = page.locator('section[aria-labelledby="diferenciais-titulo"]');
+  for (const t of ['Entrega e montagem grátis em até 24h', 'Pronta entrega', 'Pague só na entrega', 'Até 12x sem juros no cartão', 'Desconto especial à vista']) {
+    await expect(secao.getByRole('heading', { name: t })).toBeVisible();
+  }
+  await expect(page.locator('footer img[src="/img/logo-branca.svg"]')).toBeVisible();
+  await page.goto('/links');
+  await expect(page.getByText('Desconto à vista')).toBeVisible();
+  await expect(page.locator('img[src="/img/logo-empilhada.svg"]')).toBeVisible();
+});

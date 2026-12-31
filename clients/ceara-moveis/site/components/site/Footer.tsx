@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="mt-20 bg-ink text-white/80">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <Image src="/img/logo.svg" alt="Ceará Móveis" width={150} height={58} unoptimized />
+          <Image src="/img/logo-branca.svg" alt="Ceará Móveis" width={202} height={44} unoptimized />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{SITE.descricao}</p>
         </div>
         <div>

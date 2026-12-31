@@ -10,7 +10,7 @@ import { meta } from '@/lib/seo/meta';
 import { listaLd } from '@/lib/seo/jsonld';
 import { HeroProduto, type CorHero } from '@/components/site/HeroProduto';
 import { GradeProdutos } from '@/components/site/ProdutoCard';
-import { Avaliacoes, Beneficios, ChamadaWhatsApp, ListaFaq } from '@/components/site/Blocos';
+import { Avaliacoes, Beneficios, ChamadaWhatsApp, Diferenciais, ListaFaq } from '@/components/site/Blocos';
 import { JsonLd } from '@/components/site/JsonLd';
 import { IconArrow, IconPin } from '@/components/site/Icons';
 
@@ -84,13 +84,15 @@ export default async function Home() {
         </ul>
       </section>
 
+      <div className="container-x pt-16"><Diferenciais /></div>
+
       <section className="container-x pt-16">
         <div className="grid overflow-hidden rounded-3xl bg-ink text-white md:grid-cols-2">
           <div className="p-8 sm:p-12">
             <p className="text-xs font-bold uppercase tracking-widest text-sun">Sem risco para você</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Receba primeiro. Pague só na entrega.</h2>
             <p className="mt-4 max-w-md text-white/80">
-              Você escolhe o móvel, recebe com entrega e montagem em até 24 horas em Fortaleza e paga somente quando o móvel está na sua casa.
+              Você escolhe o móvel, recebe com entrega e montagem grátis em até 24 horas em Fortaleza e paga somente quando o móvel está na sua casa, montado e conferido.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/formas-de-pagamento" className="btn bg-sun !text-ink hover:brightness-95">Como funciona o pagamento</Link>
@@ -98,7 +100,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="relative min-h-64">
-            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis, no Jangurussu, em Fortaleza" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" unoptimized />
+            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis, no Jangurussu, em Fortaleza" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover object-[50%_40%]" unoptimized />
           </div>
         </div>
       </section>
@@ -117,7 +119,7 @@ export default async function Home() {
             <p className="eyebrow">A loja</p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{SITE.numeros.anos} anos mobiliando casas em Fortaleza</h2>
             <p className="mt-4 leading-relaxed text-[#3d2f2a]">
-              A Ceará Móveis fica no Jangurussu e já atendeu mais de {SITE.numeros.clientes} clientes. Venha ver os móveis de perto ou peça pelo WhatsApp e receba em casa.
+              {SITE.historia} A Ceará Móveis fica no Jangurussu e já atendeu mais de {SITE.numeros.clientes} clientes. Venha ver os móveis de perto ou peça pelo WhatsApp e receba em casa.
             </p>
             <p className="mt-5 flex items-start gap-2 font-semibold"><IconPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" /> {enderecoLinha()}</p>
             <ul className="mt-2 pl-7 text-sm text-muted">

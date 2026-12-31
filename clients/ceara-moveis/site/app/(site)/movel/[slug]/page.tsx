@@ -9,9 +9,9 @@ import { meta } from '@/lib/seo/meta';
 import { breadcrumbLd, produtoLd } from '@/lib/seo/jsonld';
 import { Galeria } from '@/components/site/Galeria';
 import { GradeProdutos } from '@/components/site/ProdutoCard';
-import { Breadcrumbs } from '@/components/site/Blocos';
+import { Breadcrumbs, ICONE_DIFERENCIAL } from '@/components/site/Blocos';
 import { JsonLd } from '@/components/site/JsonLd';
-import { IconCard, IconHand, IconTools, IconTruck, IconWhats } from '@/components/site/Icons';
+import { IconWhats } from '@/components/site/Icons';
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
   return meta({
     // Nome longo: fica sem "em Fortaleza" para o título não ser cortado no Google.
     titulo: titulo.length > 45 ? p.nome : titulo,
-    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Entrega e montagem em 24h em Fortaleza.`,
+    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega, com entrega e montagem grátis em 24h em Fortaleza.`,
     path: `/movel/${p.slug}`,
     imagem: p.fotos[0]?.url,
   });
@@ -79,10 +79,10 @@ export default async function PaginaProduto({ params }: Props) {
           </div>
 
           <ul className="mt-5 grid grid-cols-2 gap-3 text-sm">
-            <li className="flex items-center gap-2"><IconTruck className="h-5 w-5 text-brand" /> Entrega grátis em Fortaleza</li>
-            <li className="flex items-center gap-2"><IconTools className="h-5 w-5 text-brand" /> Montagem em até 24h</li>
-            <li className="flex items-center gap-2"><IconHand className="h-5 w-5 text-brand" /> Pagamento na entrega</li>
-            <li className="flex items-center gap-2"><IconCard className="h-5 w-5 text-brand" /> Até 12x sem juros</li>
+            {SITE.diferenciais.map((d) => {
+              const Icon = ICONE_DIFERENCIAL[d.id];
+              return <li key={d.id} className="flex items-center gap-2"><Icon className="h-5 w-5 shrink-0 text-brand" /> {d.id === 'entrega' ? 'Entrega e montagem grátis em 24h' : d.curto}</li>;
+            })}
           </ul>
 
           {p.descricao && (

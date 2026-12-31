@@ -13,8 +13,8 @@ const PASSOS = [
   ['Escolha o móvel', 'Veja medidas, material e preço no catálogo do site.'],
   ['Peça pelo WhatsApp', 'A mensagem já vai com o nome e o valor do móvel. A equipe confirma a cor e a disponibilidade.'],
   ['Combine o endereço', 'Informe o endereço e o melhor horário para receber.'],
-  ['Receba montado', 'A entrega e a montagem são grátis e saem em até 24 horas.'],
-  ['Pague na entrega', 'O pagamento é feito somente quando o móvel chega na sua casa.'],
+  ['Receba montado', 'A entrega e a montagem são grátis e saem em até 24 horas: o móvel chega e já é montado, sem esperar o montador em outro dia.'],
+  ['Pague na entrega', 'O pagamento é feito somente quando o móvel está na sua casa, montado e conferido.'],
 ];
 
 export default function Pagina() {
@@ -23,7 +23,7 @@ export default function Pagina() {
       <Cabecalho
         trilha={[{ nome: 'Entrega e montagem', path: '/entrega-e-montagem' }]}
         titulo="Entrega e montagem de móveis em até 24 horas em Fortaleza"
-        resumo="A entrega é grátis em toda Fortaleza e a montagem, também grátis, sai em até 24 horas. Você só paga quando recebe."
+        resumo="Os móveis são de pronta entrega. A entrega é grátis em toda Fortaleza e a montagem, também grátis, sai em até 24 horas. Você só paga quando recebe."
       />
       <div className="container-x max-w-3xl">
         <section className="pt-10">

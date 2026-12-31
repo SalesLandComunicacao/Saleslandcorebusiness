@@ -23,7 +23,7 @@ export default function Biolink() {
     <main className="mx-auto min-h-dvh w-full max-w-md px-5 pb-12 pt-10">
       <header className="text-center">
         <div className="mx-auto grid h-24 w-24 place-items-center overflow-hidden rounded-full border border-line bg-white shadow-sm">
-          <Image src="/img/logo.svg" alt="Ceará Móveis" width={78} height={30} priority unoptimized />
+          <Image src="/img/logo-empilhada.svg" alt="Ceará Móveis" width={76} height={34} priority unoptimized />
         </div>
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight">{SITE.nome}</h1>
         <p className="mt-1 text-sm text-muted">{SITE.slogan}</p>
@@ -46,10 +46,9 @@ export default function Biolink() {
       </nav>
 
       <ul className="mt-6 grid grid-cols-2 gap-2 text-center text-xs font-semibold">
-        <li className="rounded-xl bg-sand px-2 py-3">Entrega grátis em Fortaleza</li>
-        <li className="rounded-xl bg-sand px-2 py-3">Montagem em até 24h</li>
-        <li className="rounded-xl bg-sand px-2 py-3">Pague só na entrega</li>
-        <li className="rounded-xl bg-sand px-2 py-3">Até 12x sem juros</li>
+        {SITE.diferenciais.map((d, i) => (
+          <li key={d.id} className={`rounded-xl bg-sand px-2 py-3 ${i === 0 ? 'col-span-2' : ''}`}>{i === 0 ? d.titulo : d.curto}</li>
+        ))}
       </ul>
 
       <section className="mt-9">
@@ -69,7 +68,7 @@ export default function Biolink() {
         <h2 className="text-center text-sm font-bold uppercase tracking-widest text-muted">A loja</h2>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-2xl bg-sand">
-            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis" fill sizes="420px" className="object-cover" unoptimized />
+            <Image src="/img/fachada.webp" alt="Fachada da loja Ceará Móveis" fill sizes="420px" className="object-cover object-[50%_40%]" unoptimized />
           </div>
           {['loja-1', 'loja-2'].map((f) => (
             <div key={f} className="relative aspect-square overflow-hidden rounded-2xl bg-sand">
