@@ -46,7 +46,7 @@ describe('prazo de entrega', () => {
         if (e.isDirectory()) varre(p);
         else if (/\.(tsx?|json)$/.test(e.name)) {
           const texto = fs.readFileSync(p, 'utf8');
-          for (const m of texto.matchAll(/(?<!até\s+)\b24 ?(h(s|rs)?\b|horas?)/g)) {
+          for (const m of texto.matchAll(/(?<!\bat[ée]\s+)(?<![-\w])24 ?(h(s|rs)?\b(?!-)|horas?)/gi)) {
             ruins.push(`${path.relative(raiz, p)}:${texto.slice(0, m.index).split('\n').length}`);
           }
         }
