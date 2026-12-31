@@ -21,10 +21,10 @@ describe('diferenciais da loja', () => {
     expect(SITE.numeros.anos).toBe(26);
   });
   it('as dúvidas respondem sobre pronta entrega e desconto à vista', () => {
-    const t = FAQ.map((f) => `${f.pergunta} ${f.resposta}`).join(' ').toLowerCase();
-    expect(t).toContain('pronta entrega');
-    expect(t).toContain('desconto');
-    expect(t).toContain('à vista');
+    const pronta = FAQ.find((f) => /pronta entrega/i.test(f.pergunta));
+    const vista = FAQ.find((f) => /desconto/i.test(f.pergunta) && /à vista/i.test(f.pergunta));
+    expect(pronta?.resposta).toMatch(/sem encomenda/);
+    expect(vista?.resposta).toMatch(/desconto especial à vista/);
   });
   it('o llms.txt e o llms-full.txt citam todos os diferenciais', () => {
     const produtos = produtosIniciais();
@@ -32,6 +32,26 @@ describe('diferenciais da loja', () => {
       for (const d of SITE.diferenciais) expect(t, d.id).toContain(d.titulo);
       expect(t).toContain('26 anos');
     }
+  });
+});
+
+describe('prazo de entrega', () => {
+  it('nenhum texto do site promete "em 24h" sem o "até" informado pela loja', () => {
+    const raiz = path.resolve(import.meta.dirname, '../..');
+    const ruins: string[] = [];
+    const varre = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) varre(p);
+        else if (/\.(tsx?|json)$/.test(e.name)) {
+          fs.readFileSync(p, 'utf8').split('\n').forEach((l, i) => {
+            if (/(?<!até )\b24 ?(h\b|horas)/.test(l) && !/viewBox|width|height|h-24|w-24|scroll-mt-24|py-24/.test(l)) ruins.push(`${path.relative(raiz, p)}:${i + 1}`);
+          });
+        }
+      }
+    };
+    for (const d of ['app', 'components', 'content', 'lib']) varre(path.join(raiz, d));
+    expect(ruins).toEqual([]);
   });
 });
 

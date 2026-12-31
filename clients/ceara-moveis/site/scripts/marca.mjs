@@ -1,6 +1,8 @@
 // Gera as peças da marca a partir dos SVGs oficiais (public/img/logo*.svg, extraídos do
 // PDF do logotipo) e da foto da fachada:
 //   node scripts/marca.mjs <fachada.jpg>
+// Os originais (PDF do logotipo e foto da fachada) ficam fora do git, em clients/ceara-moveis/catalogo/marca.
+// O texto da imagem Open Graph usa a fonte Arial da máquina; rode no macOS.
 // Saídas: public/img/fachada.webp, public/img/logo.png, app/icon.png, app/apple-icon.png,
 // app/opengraph-image.jpg.
 import sharp from 'sharp';

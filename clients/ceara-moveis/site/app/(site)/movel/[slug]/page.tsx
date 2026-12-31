@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
   return meta({
     // Nome longo: fica sem "em Fortaleza" para o título não ser cortado no Google.
     titulo: titulo.length > 45 ? p.nome : titulo,
-    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega, com entrega e montagem grátis em até 24h em Fortaleza.`,
+    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega e montagem grátis em até 24h em Fortaleza.`,
     path: `/movel/${p.slug}`,
     imagem: p.fotos[0]?.url,
   });
@@ -75,7 +75,7 @@ export default async function PaginaProduto({ params }: Props) {
             <a href={linkPedido(p)} target="_blank" rel="noopener" data-track="produto-whatsapp" className="btn btn-zap mt-5 w-full text-base">
               <IconWhats className="h-5 w-5" /> Pedir pelo WhatsApp
             </a>
-            <p className="mt-3 text-center text-xs text-muted">Você só paga quando o móvel chega na sua casa.</p>
+            <p className="mt-3 text-center text-xs text-muted">Você só paga quando o móvel está na sua casa, montado e conferido.</p>
           </div>
 
           <ul className="mt-5 grid grid-cols-2 gap-3 text-sm">

@@ -17,7 +17,7 @@ import { IconArrow, IconPin } from '@/components/site/Icons';
 export const revalidate = 3600;
 
 export const metadata = meta({
-  titulo: 'Ceará Móveis | Loja de móveis em Fortaleza, entrega em 24h',
+  titulo: 'Ceará Móveis | Loja de móveis em Fortaleza, entrega em até 24h',
   descricao: SITE.descricao,
   path: '/',
   absoluto: true,

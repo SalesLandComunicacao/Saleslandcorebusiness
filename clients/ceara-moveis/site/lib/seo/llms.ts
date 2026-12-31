@@ -45,7 +45,7 @@ export function llmsFullTxt(produtos: Produto[]): string {
   const l = cabecalho();
   l.push('## Perguntas frequentes', '');
   for (const f of FAQ) l.push(`### ${f.pergunta}`, '', f.resposta, '');
-  l.push('## Catálogo completo', '', 'Preços informados pela loja; valor e disponibilidade são confirmados no WhatsApp.', '');
+  l.push('## Catálogo completo', '', 'Preços informados pela loja; valor e cores são confirmados no WhatsApp.', '');
   for (const c of CATEGORIAS) {
     const itens = produtos.filter((p) => p.categoria === c.slug);
     if (!itens.length) continue;

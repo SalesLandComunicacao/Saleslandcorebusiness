@@ -18,7 +18,7 @@ export default function Pagina() {
         resumo="Você não paga nada antes. O pagamento é feito somente quando o móvel chega na sua casa, e pode ser parcelado em até 12x sem juros no cartão ou à vista, com desconto especial."
       />
       <div className="container-x max-w-3xl">
-        <section className="grid gap-4 pt-10 sm:grid-cols-3">
+        <section className="grid gap-4 pt-10 md:grid-cols-3">
           <div className="rounded-2xl border border-line bg-white p-6">
             <h2 className="text-xl font-extrabold tracking-tight">Pagamento na entrega</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#3d2f2a]">Você só paga quando o móvel estiver na sua casa, montado e conferido. Não é preciso pagar nada antes.</p>
