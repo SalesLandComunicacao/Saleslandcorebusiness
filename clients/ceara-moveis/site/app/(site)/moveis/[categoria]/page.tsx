@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   if (!c) return {};
   return meta({
     titulo: c.titulo,
-    descricao: `${c.intro} 12x sem juros, entrega e montagem em 24h. Pague na entrega.`,
+    descricao: `${c.intro} Até 12x sem juros, entrega e montagem grátis em até 24h. Pague na entrega.`,
     path: `/moveis/${c.slug}`,
   });
 }

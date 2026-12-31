@@ -11,7 +11,8 @@
     "e2e": "playwright test",
     "db:migrate": "node --env-file=.vercel/.env.local scripts/db-migrate.mjs",
     "db:carga": "node --env-file=.vercel/.env.local scripts/carga-inicial.mjs",
-    "midia": "node scripts/midia.mjs"
+    "midia": "node scripts/midia.mjs",
+    "marca": "node scripts/marca.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

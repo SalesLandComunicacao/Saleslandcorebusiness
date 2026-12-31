@@ -101,10 +101,10 @@ export function HeroProduto({ cores, produto }: Props) {
         <div className="order-1">
           <p className="eyebrow">Ceará Móveis · Jangurussu</p>
           <h1 className="mt-3 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[2.9rem]">
-            Loja de móveis em Fortaleza com entrega e montagem em 24h
+            Loja de móveis em Fortaleza com entrega e montagem grátis em até 24h
           </h1>
           <p className="mt-4 max-w-md text-[17px] leading-relaxed text-[#3d2f2a]">
-            Roupeiros, cozinhas, camas box, sofás e painéis em até 12x sem juros. Você só paga quando o móvel chega na sua casa.
+            Roupeiros, cozinhas, camas box, sofás e painéis em até 12x sem juros. Você só paga quando o móvel está na sua casa, montado e conferido.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="#categorias" className="btn btn-brand">Ver o catálogo <IconArrow className="h-4 w-4" /></Link>

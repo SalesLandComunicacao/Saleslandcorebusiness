@@ -10,7 +10,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
         <Link href="/" aria-label="Ceará Móveis, página inicial" className="shrink-0">
-          <Image src="/img/logo.svg" alt="Ceará Móveis" width={130} height={50} priority unoptimized />
+          <Image src="/img/logo.svg" alt="Ceará Móveis" width={184} height={40} priority unoptimized className="h-7 w-auto sm:h-10" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
@@ -36,7 +36,7 @@ export function Header() {
           <a href={linkWhatsApp(MSG_GERAL)} target="_blank" rel="noopener" data-track="header-whatsapp" className="btn btn-zap !min-h-11 !px-4 text-sm">
             <IconWhats className="h-5 w-5" />
             <span className="hidden sm:inline">Pedir pelo WhatsApp</span>
-            <span className="sm:hidden">WhatsApp</span>
+            <span className="max-[359px]:sr-only sm:hidden">WhatsApp</span>
           </a>
           <details data-menu className="relative lg:hidden">
             <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line bg-white [&::-webkit-details-marker]:hidden" aria-label="Abrir menu">

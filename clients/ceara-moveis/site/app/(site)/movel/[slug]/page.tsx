@@ -9,9 +9,9 @@ import { meta } from '@/lib/seo/meta';
 import { breadcrumbLd, produtoLd } from '@/lib/seo/jsonld';
 import { Galeria } from '@/components/site/Galeria';
 import { GradeProdutos } from '@/components/site/ProdutoCard';
-import { Breadcrumbs } from '@/components/site/Blocos';
+import { Breadcrumbs, ICONE_DIFERENCIAL } from '@/components/site/Blocos';
 import { JsonLd } from '@/components/site/JsonLd';
-import { IconCard, IconHand, IconTools, IconTruck, IconWhats } from '@/components/site/Icons';
+import { IconWhats } from '@/components/site/Icons';
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
   return meta({
     // Nome longo: fica sem "em Fortaleza" para o título não ser cortado no Google.
     titulo: titulo.length > 45 ? p.nome : titulo,
-    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Entrega e montagem em 24h em Fortaleza.`,
+    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega e montagem grátis em até 24h em Fortaleza.`,
     path: `/movel/${p.slug}`,
     imagem: p.fotos[0]?.url,
   });
@@ -75,14 +75,14 @@ export default async function PaginaProduto({ params }: Props) {
             <a href={linkPedido(p)} target="_blank" rel="noopener" data-track="produto-whatsapp" className="btn btn-zap mt-5 w-full text-base">
               <IconWhats className="h-5 w-5" /> Pedir pelo WhatsApp
             </a>
-            <p className="mt-3 text-center text-xs text-muted">Você só paga quando o móvel chega na sua casa.</p>
+            <p className="mt-3 text-center text-xs text-muted">Você só paga quando o móvel está na sua casa, montado e conferido.</p>
           </div>
 
           <ul className="mt-5 grid grid-cols-2 gap-3 text-sm">
-            <li className="flex items-center gap-2"><IconTruck className="h-5 w-5 text-brand" /> Entrega grátis em Fortaleza</li>
-            <li className="flex items-center gap-2"><IconTools className="h-5 w-5 text-brand" /> Montagem em até 24h</li>
-            <li className="flex items-center gap-2"><IconHand className="h-5 w-5 text-brand" /> Pagamento na entrega</li>
-            <li className="flex items-center gap-2"><IconCard className="h-5 w-5 text-brand" /> Até 12x sem juros</li>
+            {SITE.diferenciais.map((d) => {
+              const Icon = ICONE_DIFERENCIAL[d.id];
+              return <li key={d.id} className={`flex items-center gap-2 ${d.id === 'entrega' ? 'col-span-2' : ''}`}><Icon className="h-5 w-5 shrink-0 text-brand" /> {d.id === 'entrega' ? d.titulo : d.curto}</li>;
+            })}
           </ul>
 
           {p.descricao && (
@@ -105,7 +105,7 @@ export default async function PaginaProduto({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs text-muted">Confira as medidas do seu espaço antes de pedir. Cores e disponibilidade são confirmadas no WhatsApp {SITE.whatsappExibicao}.</p>
+              <p className="mt-3 text-xs text-muted">Confira as medidas do seu espaço antes de pedir. As cores são confirmadas no WhatsApp {SITE.whatsappExibicao}.</p>
             </section>
           )}
         </div>

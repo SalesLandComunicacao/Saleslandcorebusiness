@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="mt-20 bg-ink text-white/80">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <Image src="/img/logo.svg" alt="Ceará Móveis" width={150} height={58} unoptimized />
+          <Image src="/img/logo-branca.svg" alt="Ceará Móveis" width={202} height={44} unoptimized />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{SITE.descricao}</p>
         </div>
         <div>
@@ -44,7 +44,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-1 py-5 text-xs text-white/55 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {SITE.nome}. Preços e disponibilidade sujeitos a confirmação no WhatsApp.</p>
+          <p>© {new Date().getFullYear()} {SITE.nome}. Preços e cores sujeitos a confirmação no WhatsApp.</p>
           <p>Site por Sales Land</p>
         </div>
       </div>

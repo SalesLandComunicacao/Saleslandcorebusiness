@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SITE } from '@/content/site';
 import avaliacoes from '@/content/avaliacoes.json';
 import { linkWhatsApp, MSG_GERAL } from '@/lib/whatsapp';
-import { Estrelas, IconCard, IconHand, IconTools, IconTruck, IconWhats } from './Icons';
+import { Estrelas, IconBox, IconCard, IconHand, IconTag, IconTruck, IconWhats } from './Icons';
 import type { Pergunta } from '@/content/faq';
 import { mesAno } from '@/lib/datas';
 
@@ -21,26 +21,58 @@ export function Breadcrumbs({ trilha }: { trilha: { nome: string; path: string }
   );
 }
 
-const BENEFICIOS = [
-  { Icon: IconTruck, titulo: 'Entrega grátis', texto: 'Em toda Fortaleza' },
-  { Icon: IconTools, titulo: 'Montagem em 24h', texto: 'Grátis, junto com a entrega' },
-  { Icon: IconHand, titulo: 'Pague na entrega', texto: 'Só depois de receber' },
-  { Icon: IconCard, titulo: '12x sem juros', texto: 'No cartão' },
-];
+type Diferencial = (typeof SITE.diferenciais)[number];
+export const ICONE_DIFERENCIAL: Record<Diferencial['id'], typeof IconTruck> = {
+  entrega: IconTruck,
+  'pronta-entrega': IconBox,
+  pagamento: IconHand,
+  parcelas: IconCard,
+  'a-vista': IconTag,
+};
 
+/** Faixa compacta com os cinco diferenciais. */
 export function Beneficios() {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4">
-      {BENEFICIOS.map(({ Icon, titulo, texto }) => (
-        <li key={titulo} className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm"><Icon className="h-5 w-5" /></span>
-          <span>
-            <span className="block text-sm font-bold leading-tight">{titulo}</span>
-            <span className="block text-xs text-muted">{texto}</span>
-          </span>
-        </li>
-      ))}
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 lg:grid-cols-5">
+      {SITE.diferenciais.map((d) => {
+        const Icon = ICONE_DIFERENCIAL[d.id];
+        return (
+          <li key={d.id} className={`flex items-center gap-3 ${d.id === 'entrega' ? 'col-span-2 md:col-span-1' : ''}`}>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm"><Icon className="h-5 w-5" /></span>
+            <span>
+              <span className="block text-sm font-bold leading-tight">{d.curto}</span>
+              <span className="block text-xs text-muted">{d.sub}</span>
+            </span>
+          </li>
+        );
+      })}
     </ul>
+  );
+}
+
+/** Seção completa dos diferenciais, com o texto de cada um. */
+export function Diferenciais() {
+  return (
+    <section aria-labelledby="diferenciais-titulo">
+      <p className="eyebrow">Diferenciais Ceará Móveis</p>
+      <h2 id="diferenciais-titulo" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Comprar ficou muito mais fácil</h2>
+      <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SITE.diferenciais.map((d) => {
+          const Icon = ICONE_DIFERENCIAL[d.id];
+          return (
+            <li key={d.id} className="rounded-2xl border border-line bg-white p-5">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-sand text-brand"><Icon className="h-5 w-5" /></span>
+              <h3 className="mt-4 text-lg font-extrabold leading-tight tracking-tight">{d.titulo}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#3d2f2a]">{d.texto}</p>
+            </li>
+          );
+        })}
+        <li className="flex flex-col justify-center rounded-2xl bg-brand p-5 text-white">
+          <p className="text-lg font-extrabold leading-tight tracking-tight">{SITE.assinatura}</p>
+          <p className="mt-2 text-sm text-white/90">{SITE.historia}</p>
+        </li>
+      </ul>
+    </section>
   );
 }
 
@@ -93,7 +125,7 @@ export function ListaFaq({ itens }: { itens: Pergunta[] }) {
   );
 }
 
-export function ChamadaWhatsApp({ titulo = 'Achou o seu móvel?', texto = 'Chame no WhatsApp, confirme a cor e o endereço e receba montado em até 24 horas. Você só paga na entrega.' }: { titulo?: string; texto?: string }) {
+export function ChamadaWhatsApp({ titulo = 'Achou o seu móvel?', texto = 'Chame no WhatsApp, confirme a cor e o endereço e receba montado em até 24 horas, com entrega e montagem grátis. Você só paga na entrega.' }: { titulo?: string; texto?: string }) {
   return (
     <section className="overflow-hidden rounded-3xl bg-brand px-6 py-10 text-white sm:px-12 sm:py-12">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
