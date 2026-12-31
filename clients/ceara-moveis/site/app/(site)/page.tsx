@@ -119,7 +119,7 @@ export default async function Home() {
             <p className="eyebrow">A loja</p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{SITE.numeros.anos} anos mobiliando casas em Fortaleza</h2>
             <p className="mt-4 leading-relaxed text-[#3d2f2a]">
-              {SITE.historia} A Ceará Móveis fica no Jangurussu e já atendeu mais de {SITE.numeros.clientes} clientes. Venha ver os móveis de perto ou peça pelo WhatsApp e receba em casa.
+              A Ceará Móveis fica no Jangurussu e já atendeu mais de {SITE.numeros.clientes} clientes. Venha ver os móveis de perto ou peça pelo WhatsApp e receba em casa.
             </p>
             <p className="mt-5 flex items-start gap-2 font-semibold"><IconPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" /> {enderecoLinha()}</p>
             <ul className="mt-2 pl-7 text-sm text-muted">

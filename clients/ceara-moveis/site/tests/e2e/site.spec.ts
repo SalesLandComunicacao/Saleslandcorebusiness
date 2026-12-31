@@ -111,6 +111,9 @@ test('diferenciais e logo oficial aparecem na home, no produto e no biolink', as
     await expect(secao.getByRole('heading', { name: t })).toBeVisible();
   }
   await expect(page.locator('footer img[src="/img/logo-branca.svg"]')).toBeVisible();
+  await page.goto('/movel/armario-pilar');
+  await expect(page.getByText('Entrega e montagem grátis em até 24h', { exact: true })).toBeVisible();
+  await expect(page.getByText('Pronta entrega', { exact: true })).toBeVisible();
   await page.goto('/links');
   await expect(page.getByText('Desconto à vista')).toBeVisible();
   await expect(page.locator('img[src="/img/logo-empilhada.svg"]')).toBeVisible();

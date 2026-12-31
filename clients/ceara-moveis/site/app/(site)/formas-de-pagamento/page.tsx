@@ -4,7 +4,7 @@ import { Cabecalho } from '@/components/site/Pagina';
 import { ChamadaWhatsApp } from '@/components/site/Blocos';
 
 export const metadata = meta({
-  titulo: 'Formas de pagamento: 12x sem juros, desconto à vista e pagamento na entrega',
+  titulo: 'Formas de pagamento: 12x sem juros e desconto à vista',
   descricao: 'Na Ceará Móveis você parcela em até 12x sem juros no cartão, tem desconto especial à vista e só paga na hora de receber o móvel em casa, em Fortaleza.',
   path: '/formas-de-pagamento',
 });

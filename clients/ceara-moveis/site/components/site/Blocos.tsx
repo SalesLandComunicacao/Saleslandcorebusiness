@@ -37,7 +37,7 @@ export function Beneficios() {
       {SITE.diferenciais.map((d) => {
         const Icon = ICONE_DIFERENCIAL[d.id];
         return (
-          <li key={d.id} className="flex items-center gap-3">
+          <li key={d.id} className={`flex items-center gap-3 ${d.id === 'entrega' ? 'col-span-2 md:col-span-1' : ''}`}>
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm"><Icon className="h-5 w-5" /></span>
             <span>
               <span className="block text-sm font-bold leading-tight">{d.curto}</span>

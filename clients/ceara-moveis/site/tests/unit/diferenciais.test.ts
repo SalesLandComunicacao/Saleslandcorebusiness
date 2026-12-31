@@ -36,12 +36,13 @@ describe('diferenciais da loja', () => {
 });
 
 describe('marca', () => {
-  it('as versões da logo oficial existem e são vetoriais, sem texto dependente de fonte', () => {
+  it('as versões da logo oficial existem, sem texto dependente de fonte nem recurso externo', () => {
     for (const f of ['logo.svg', 'logo-branca.svg', 'logo-empilhada.svg', 'logo-quadrada.svg']) {
       const s = fs.readFileSync(path.join(pub, 'img', f), 'utf8');
       expect(s, f).toContain('<svg');
       expect(s, f).not.toContain('<text');
       expect(s, f).not.toContain('inkscape');
+      expect(s, f).not.toMatch(/<script|href="(?!data:image\/png)/);
     }
   });
 });

@@ -9,7 +9,7 @@ export const SITE = {
   url: 'https://lojacearamoveis.com.br',
   slogan: 'Seu móvel chegando até você',
   descricao:
-    'Loja de móveis no Jangurussu, em Fortaleza: roupeiros, cozinhas, camas box, sofás, mesas e painéis para TV a pronta entrega, em até 12x sem juros, com entrega e montagem grátis em até 24 horas.',
+    'Loja de móveis no Jangurussu, em Fortaleza: roupeiros, cozinhas, camas box e sofás de pronta entrega, em até 12x sem juros, com entrega e montagem grátis em até 24h.',
   // Definido pelo Ives em 28/12/2026 (mesmo número do Instagram, da ficha do Google e do letreiro da fachada).
   whatsapp: '5585987861851',
   whatsappExibicao: '(85) 98786-1851',

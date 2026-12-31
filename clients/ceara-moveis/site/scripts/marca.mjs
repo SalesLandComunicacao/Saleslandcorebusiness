@@ -5,13 +5,14 @@
 // app/opengraph-image.jpg.
 import sharp from 'sharp';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const [fachada] = process.argv.slice(2);
 if (!fachada) {
   console.error('Uso: node scripts/marca.mjs <fachada.jpg>');
   process.exit(1);
 }
-const raiz = new URL('../', import.meta.url).pathname;
+const raiz = fileURLToPath(new URL('../', import.meta.url));
 const img = (f) => path.join(raiz, 'public/img', f);
 const app = (f) => path.join(raiz, 'app', f);
 
@@ -32,13 +33,14 @@ await sharp(quadrada).resize(180).png().toFile(app('apple-icon.png'));
 
 // Open Graph 1200x630: fachada com a faixa da marca.
 const faixa = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="450" width="1200" height="180" fill="#dd1f26"/><text x="1140" y="535" text-anchor="end" font-family="Arial" font-size="30" font-weight="700" fill="#fff">Móveis em Fortaleza</text><text x="1140" y="578" text-anchor="end" font-family="Arial" font-size="26" fill="#fff">12x sem juros · entrega e montagem grátis em 24h</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="450" width="1200" height="180" fill="#dd1f26"/><text x="1140" y="535" text-anchor="end" font-family="Arial" font-size="30" font-weight="700" fill="#fff">Móveis em Fortaleza</text><text x="1140" y="578" text-anchor="end" font-family="Arial" font-size="26" fill="#fff">12x sem juros · entrega e montagem grátis em até 24h</text></svg>`,
 );
 const logoBranca = await sharp(img('logo-branca.svg'), { density: 300 }).resize({ width: 470 }).png().toBuffer();
 const base = await sharp(fachada).rotate().resize({ width: 1200 }).toBuffer({ resolveWithObject: true });
-const topo = Math.min(Math.max(0, Math.round(base.info.height * 0.3)), base.info.height - 630);
+const topo = Math.max(0, Math.min(Math.round(base.info.height * 0.3), base.info.height - 630));
 await sharp(base.data)
-  .extract({ left: 0, top: topo, width: 1200, height: 630 })
+  .extract({ left: 0, top: topo, width: 1200, height: Math.min(630, base.info.height) })
+  .resize(1200, 630, { fit: 'cover' })
   .composite([{ input: faixa }, { input: logoBranca, left: 50, top: 488 }])
   .jpeg({ quality: 84 })
   .toFile(app('opengraph-image.jpg'));

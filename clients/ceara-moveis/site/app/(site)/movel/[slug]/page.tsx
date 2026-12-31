@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
   return meta({
     // Nome longo: fica sem "em Fortaleza" para o título não ser cortado no Google.
     titulo: titulo.length > 45 ? p.nome : titulo,
-    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega, com entrega e montagem grátis em 24h em Fortaleza.`,
+    descricao: `${c ? c.singular : 'Móvel'}${medidas ? ` com ${medidas}` : ''}. ${textoPreco(p)}. Pronta entrega, com entrega e montagem grátis em até 24h em Fortaleza.`,
     path: `/movel/${p.slug}`,
     imagem: p.fotos[0]?.url,
   });
@@ -81,7 +81,7 @@ export default async function PaginaProduto({ params }: Props) {
           <ul className="mt-5 grid grid-cols-2 gap-3 text-sm">
             {SITE.diferenciais.map((d) => {
               const Icon = ICONE_DIFERENCIAL[d.id];
-              return <li key={d.id} className="flex items-center gap-2"><Icon className="h-5 w-5 shrink-0 text-brand" /> {d.id === 'entrega' ? 'Entrega e montagem grátis em 24h' : d.curto}</li>;
+              return <li key={d.id} className={`flex items-center gap-2 ${d.id === 'entrega' ? 'col-span-2' : ''}`}><Icon className="h-5 w-5 shrink-0 text-brand" /> {d.id === 'entrega' ? d.titulo : d.curto}</li>;
             })}
           </ul>
 
@@ -105,7 +105,7 @@ export default async function PaginaProduto({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs text-muted">Confira as medidas do seu espaço antes de pedir. Cores e disponibilidade são confirmadas no WhatsApp {SITE.whatsappExibicao}.</p>
+              <p className="mt-3 text-xs text-muted">Confira as medidas do seu espaço antes de pedir. As cores são confirmadas no WhatsApp {SITE.whatsappExibicao}.</p>
             </section>
           )}
         </div>

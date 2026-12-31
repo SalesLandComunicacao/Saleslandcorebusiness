@@ -11,7 +11,7 @@ export const metadata = meta({
 
 const PASSOS = [
   ['Escolha o móvel', 'Veja medidas, material e preço no catálogo do site.'],
-  ['Peça pelo WhatsApp', 'A mensagem já vai com o nome e o valor do móvel. A equipe confirma a cor e a disponibilidade.'],
+  ['Peça pelo WhatsApp', 'A mensagem já vai com o nome e o valor do móvel. A equipe confirma a cor do móvel.'],
   ['Combine o endereço', 'Informe o endereço e o melhor horário para receber.'],
   ['Receba montado', 'A entrega e a montagem são grátis e saem em até 24 horas: o móvel chega e já é montado, sem esperar o montador em outro dia.'],
   ['Pague na entrega', 'O pagamento é feito somente quando o móvel está na sua casa, montado e conferido.'],
