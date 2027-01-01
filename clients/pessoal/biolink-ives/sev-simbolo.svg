@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+
+<defs>
+  <linearGradient id="sf-metal" x1="60" y1="40" x2="452" y2="472" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#6FA8FF"/>
+    <stop offset=".28" stop-color="#1F5EFF"/>
+    <stop offset=".55" stop-color="#0A2463"/>
+    <stop offset=".78" stop-color="#1F5EFF"/>
+    <stop offset="1" stop-color="#6FA8FF"/>
+  </linearGradient>
+  <linearGradient id="sf-chrome" x1="40" y1="30" x2="470" y2="480" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#F4F7FB"/>
+    <stop offset=".35" stop-color="#7D8796"/>
+    <stop offset=".5" stop-color="#F4F7FB"/>
+    <stop offset=".7" stop-color="#7D8796"/>
+    <stop offset="1" stop-color="#C9D1DC"/>
+  </linearGradient>
+  <linearGradient id="sf-metalR" x1="-215" y1="-90" x2="215" y2="90" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#6FA8FF"/>
+    <stop offset=".3" stop-color="#1F5EFF"/>
+    <stop offset=".62" stop-color="#0A2463"/>
+    <stop offset=".85" stop-color="#1F5EFF"/>
+    <stop offset="1" stop-color="#6FA8FF"/>
+  </linearGradient>
+  <linearGradient id="sf-chromeR" x1="-215" y1="-90" x2="215" y2="90" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#F4F7FB"/>
+    <stop offset=".4" stop-color="#7D8796"/>
+    <stop offset=".55" stop-color="#F4F7FB"/>
+    <stop offset="1" stop-color="#7D8796"/>
+  </linearGradient>
+  <linearGradient id="sf-flat" x1="-215" y1="0" x2="215" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FA8FF"/><stop offset="1" stop-color="#1F5EFF"/></linearGradient>
+  <linearGradient id="sf-sheen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+    <mask id="sf-mB" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <clipPath id="sf-c-45"><circle cx="150" cy="256" r="62"/><circle cx="362" cy="256" r="62"/></clipPath>
+      <g clip-path="url(#sf-c-45)"><path d="M -140 -75 H 140 A 75 75 0 0 1 140 75 H -140 A 75 75 0 0 1 -140 -75 Z" transform="translate(256 256) rotate(-45)" fill="none" stroke="#000" stroke-width="62"/></g>
+    </mask>
+    <mask id="sf-mA" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <clipPath id="sf-c45"><circle cx="256" cy="150" r="62"/><circle cx="256" cy="362" r="62"/></clipPath>
+      <g clip-path="url(#sf-c45)"><path d="M -105 -75 H 105 A 75 75 0 0 1 105 75 H -105 A 75 75 0 0 1 -105 -75 Z" transform="translate(256 256) rotate(45)" fill="none" stroke="#000" stroke-width="62"/></g>
+    </mask></defs>
+  <g>
+      <path d="M 56.5 158.7 A 222 222 0 0 0 56.5 353.3" fill="none" stroke="url(#sf-chrome)" stroke-width="36" stroke-linecap="butt"/>
+      <path d="M 56.5 158.7 A 222 222 0 0 0 56.5 353.3" fill="none" stroke="url(#sf-metal)" stroke-width="26" stroke-linecap="butt"/>
+      <path d="M 455.5 158.7 A 222 222 0 0 1 455.5 353.3" fill="none" stroke="url(#sf-chrome)" stroke-width="36" stroke-linecap="butt"/>
+      <path d="M 455.5 158.7 A 222 222 0 0 1 455.5 353.3" fill="none" stroke="url(#sf-metal)" stroke-width="26" stroke-linecap="butt"/><rect x="245" y="245" width="22" height="22" rx="3" transform="rotate(45 256 256)" fill="url(#sf-metal)" stroke="url(#sf-chrome)" stroke-width="4"/>
+    <g mask="url(#sf-mB)"><g transform="translate(256 256) rotate(45)">
+      <path d="M -105 -75 H 105 A 75 75 0 0 1 105 75 H -105 A 75 75 0 0 1 -105 -75 Z" fill="none" stroke="url(#sf-chromeR)" stroke-width="46" stroke-linejoin="round"/>
+      <path d="M -105 -75 H 105 A 75 75 0 0 1 105 75 H -105 A 75 75 0 0 1 -105 -75 Z" fill="none" stroke="url(#sf-metalR)" stroke-width="36" stroke-linejoin="round"/>
+      <path d="M -105 -75 H 105 A 75 75 0 0 1 105 75 H -105 A 75 75 0 0 1 -105 -75 Z" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10.080000000000002" transform="translate(0 -6.4799999999999995)"/>
+    </g></g>
+    <g mask="url(#sf-mA)"><g transform="translate(256 256) rotate(-45)">
+      <path d="M -140 -75 H 140 A 75 75 0 0 1 140 75 H -140 A 75 75 0 0 1 -140 -75 Z" fill="none" stroke="url(#sf-chromeR)" stroke-width="46" stroke-linejoin="round"/>
+      <path d="M -140 -75 H 140 A 75 75 0 0 1 140 75 H -140 A 75 75 0 0 1 -140 -75 Z" fill="none" stroke="url(#sf-metalR)" stroke-width="36" stroke-linejoin="round"/>
+      <path d="M -140 -75 H 140 A 75 75 0 0 1 140 75 H -140 A 75 75 0 0 1 -140 -75 Z" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10.080000000000002" transform="translate(0 -6.4799999999999995)"/>
+    </g></g></g>
+</svg>

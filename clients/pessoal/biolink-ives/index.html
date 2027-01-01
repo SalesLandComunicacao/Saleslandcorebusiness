@@ -271,6 +271,71 @@
   }
   .link:hover .link-arrow { transform: translateX(4px); }
 
+  /* ---------- Destaque: Sistema Efeito Viral ---------- */
+  .sev {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: rise .9s .22s var(--ease) both;
+  }
+  .sev-head {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .sev-head svg { display: block; width: 18px; height: 18px; margin: 6px auto 0; animation: quica 1.4s ease-in-out infinite; }
+  .sev-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 84px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1.5px solid #6FA8FF;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(111,168,255,.38), transparent 55%),
+      linear-gradient(135deg, #0A2463 0%, #1F5EFF 52%, #0B1222 100%);
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 14px 38px -14px rgba(31,94,255,.85);
+    animation: pulso 2.2s ease-out infinite;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .sev-btn::before {
+    content: "";
+    position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+    transform: skewX(-18deg);
+    animation: brilho 3.2s ease-in-out infinite;
+  }
+  .sev-btn > * { position: relative; z-index: 1; }
+  .sev-btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 18px 44px -12px rgba(31,94,255,.95); }
+  .sev-btn:active { transform: translateY(0) scale(.99); }
+  .sev-btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+  .sev-logo {
+    flex: 0 0 52px; width: 52px; height: 52px;
+    border-radius: 14px; background: #07090F; padding: 7px;
+    border: 1px solid rgba(255,255,255,.22);
+  }
+  .sev-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+  .sev-cta { font-size: 13.5px; font-weight: 500; line-height: 1.3; color: #DCE7FF; }
+  .sev-btn .link-arrow { width: 20px; height: 20px; }
+  .sev-btn:hover .link-arrow { transform: translateX(4px); }
+  @keyframes pulso {
+    0%   { box-shadow: 0 14px 38px -14px rgba(31,94,255,.85), 0 0 0 0 rgba(111,168,255,.6); }
+    70%  { box-shadow: 0 14px 38px -14px rgba(31,94,255,.85), 0 0 0 14px rgba(111,168,255,0); }
+    100% { box-shadow: 0 14px 38px -14px rgba(31,94,255,.85), 0 0 0 0 rgba(111,168,255,0); }
+  }
+  @keyframes brilho { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  @keyframes quica { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
   /* ---------- Footer ---------- */
   footer {
     margin-top: 8px;
@@ -304,6 +369,23 @@
       </div>
       <h1 class="wordmark">Ecossistema FNB</h1>
       <p class="handle">@ivesgabriell</p>
+    </section>
+
+    <section class="sev" aria-label="Sistema Efeito Viral">
+      <p class="sev-head">
+        Se você veio pelo Sistema Efeito Viral, clique abaixo
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 13l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+      <a class="sev-btn" href="https://sevorg.salesland.com.br/?utm_source=biolink&amp;utm_medium=organico&amp;utm_campaign=sev" target="_blank" rel="noopener" data-action="sistema-efeito-viral">
+        <img class="sev-logo" src="./sev-simbolo.svg" alt="" width="52" height="52" />
+        <span class="link-body">
+          <span class="sev-title">Sistema Efeito Viral</span>
+          <span class="sev-cta">A I.A cria efeitos do TikTok que pagam em dólar. Veja como.</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </section>
 
     <nav class="links" aria-label="Links principais">
